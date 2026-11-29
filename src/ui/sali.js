@@ -453,7 +453,7 @@ function passoAbilita(c, passo) {
 
 /** §8.3: perché un punto in più non si può spendere su un'Abilità già al limite. */
 export function motivoAlLimite(a, punti, dati) {
-  const cat = dati.regole.competenze.categorie[a.limiteCategoria]?.nome ?? a.limiteCategoria;
+  const cat = dati.regole.competenze?.categorie?.[a.limiteCategoria]?.nome ?? a.limiteCategoria;
   const va = Math.min(a.grezzo + punti, a.limite);
   return `VA ${va} già al limite ${a.limite} (${cat}${a.limiteDa?.length ? `, ${a.limiteDa.join(' e ')}` : ''}, §8.3): un punto in più non aumenta il VA personale.`;
 }
@@ -467,7 +467,7 @@ export function motivoAlLimite(a, punti, dati) {
  * aumentano più il VA (completamento, §8.3), tolti dall'evento alla conferma.
  */
 export function tabellaPuntiAbilita({ dati, abilita, rimasti, imposta }) {
-  const C = dati.regole.competenze.categorie;
+  const C = dati.regole.competenze?.categorie ?? {};
   const righe = (cat) => abilita.filter((a) => a.categoria === cat).map((a) => {
     const { punti, motivoPiu } = a;
     const avanz = a.avanzamento + punti;

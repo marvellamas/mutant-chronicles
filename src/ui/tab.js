@@ -361,9 +361,20 @@ function avvisoRegoleAggiornate(ctx, scheda, { eccesso = true } = {}) {
  * lotto 248: le righe dei dati delle regole che mancano (gruppo D del registro dei blocchi). Non fermano il calcolo:
  * la scheda si apre con il ripiego dichiarato, e qui si legge che cosa manca, con la chiave del file.
  */
+// lotto 259: ogni riga che manca arriva anche al diario del Direttore, una volta per sessione della pagina (la scheda si ridisegna spesso)
+const datiMancantiInviati = new Set();
+function segnalaDatiMancanti(righe) {
+  for (const r of righe) {
+    if (datiMancantiInviati.has(r.testo)) continue;
+    datiMancantiInviati.add(r.testo);
+    mandaAvviso({ chi: chiAvvisa(), cosa: `nei dati delle regole mancano ${r.dato}: la scheda usa ${r.come}`, numeri: r.chiave, motivo: r.testo.replace(/\.\s*Controllalo tu\.$/, ''), dove: 'riquadro in cima alla scheda', gravita: 'media' });
+  }
+}
+
 function avvisoDatiMancanti(scheda) {
   const righe = scheda?.datiMancanti ?? [];
   if (!righe.length) return null;
+  segnalaDatiMancanti(righe);
   return h('div', { class: 'riquadro attenzione avviso-dati-mancanti', role: 'status' },
     h('p', {}, h('strong', {}, righe.length === 1 ? 'Manca una riga nei dati delle regole' : `Mancano ${righe.length} righe nei dati delle regole`),
       ' — la scheda si calcola lo stesso con un ripiego, dichiarato qui sotto. Controllalo tu: i numeri che ne dipendono possono essere diversi da quelli del manuale.'),
@@ -932,11 +943,15 @@ function pannelloTrasformatore(ctx, r, tr) {
       piano?.ok && piano.preleva ? h('div', { class: 'scelta-pulsanti', role: 'group', 'aria-label': 'CEC da cui prelevare' }, fonti.map((f) => btn(`${f.nome}: ${f.cariche} → ${f.cariche - 1} cariche`, fonte?.chiave === f.chiave, scegli('fonte', f.chiave)))) : null,
       piano ? (piano.ok
         ? h('div', { class: 'riepilogo-trasformatore', role: 'status' },
-          h('p', {}, piano.preleva ? `Preleva 1 carica da ${piano.fonte.nome} (${piano.fonte.cariche} → ${piano.fonte.cariche - 1}): il tampone ${u.colore} sale a ${piano.tamponeInizio}.` : `Dal tampone ${u.colore}: ${piano.tamponeInizio} cariche.`),
+          h('p', {}, piano.senzaFonte ? `Il tampone ${u.colore} si riempie a ${piano.tamponeInizio} senza prelevare da nessuna CEC dell'Inventario.` : piano.preleva ? `Preleva 1 carica da ${piano.fonte.nome} (${piano.fonte.cariche} → ${piano.fonte.cariche - 1}): il tampone ${u.colore} sale a ${piano.tamponeInizio}.` : `Dal tampone ${u.colore}: ${piano.tamponeInizio} cariche.`),
           h('p', {}, h('strong', {}, `Trasferisce ${piano.trasferite} cariche`), ` a ${bersaglio.nome}; nel tampone restano ${piano.tamponeDopo}.`),
           h('p', {}, h('strong', {}, `Tempo: ${piano.durata}`), ` (${tr.impianto === 'industriale' ? 'una carica ogni 10 minuti' : 'una carica all’ora'}, velocità complessiva).`),
           piano.avvisi.map((a) => h('p', { class: 'nota motivo' }, a)),
-          h('button', { type: 'button', class: 'btn primario', onclick: () => { u.esito = `Ricaricate ${piano.trasferite} cariche di ${bersaglio.nome} in ${piano.durata}; tampone ${u.colore} ${piano.tamponeDopo}.`; u.bersaglio = null; ctx.azioni.trasformatore({ uid: tr.uid, colore: u.colore, bersaglio, piano }); } }, `Ricarica (${piano.durata})`))
+          h('button', { type: 'button', class: 'btn primario', onclick: () => {
+            const fai = () => { u.esito = `Ricaricate ${piano.trasferite} cariche di ${bersaglio.nome} in ${piano.durata}; tampone ${u.colore} ${piano.tamponeDopo}.`; u.bersaglio = null; ctx.azioni.trasformatore({ uid: tr.uid, colore: u.colore, bersaglio, piano }); };
+            // lotto 259: senza la CEC nell'Inventario si procede con l'avviso, lo storico e il diario del Direttore (conAvviso)
+            return piano.senzaFonte ? conAvviso(ctx.azioni.storico, { azione: `ricaricare ${bersaglio.nome} senza una CEC ${u.colore} nell'Inventario`, motivo: piano.avvisi[0], numeri: `${piano.trasferite} cariche, tampone ${u.colore} ${piano.tamponeInizio} → ${piano.tamponeDopo}`, fai }) : fai();
+          } }, `Ricarica (${piano.durata})`))
         : h('p', { class: 'nota motivo', role: 'status' }, piano.errore)) : null,
       u.esito ? h('p', { class: 'nota esito-aggiunta', role: 'status' }, u.esito) : null));
 }
@@ -3730,7 +3745,7 @@ function schedaDaOggetto(ctx, e) {
         inc ? etichettaMacro(inc.macrofamiglia) : null,
         h('span', { class: 'sigla' }, ` · livello ${e.livello} · da ${e.oggetto}${consumabile ? ` (× ${e.quantita})` : ''}`)),
       h('button', {
-        type: 'button', class: `btn primario btn-attacca${a?.motivo ? ' con-avviso' : ''}`, spento: !inc ? 'Incantesimo non più nel catalogo: la finestra del lancio non ha i suoi numeri.' : !riga ? `Manca la riga del livello ${e.livello} per questo oggetto nei dati: la finestra del lancio non ha i suoi numeri.` : null, title: a?.motivo ?? null,
+        type: 'button', class: `btn primario btn-attacca${a?.motivo || !riga ? ' con-avviso' : ''}`, title: a?.motivo ?? (!riga ? `Manca la riga del livello ${e.livello} per questo oggetto nei dati: si lancia lo stesso (senza scalare PM) e il Direttore lo legge nel diario.` : null),
         onclick: () => { ctx.ui.lancio = { nome: e.incantesimo, passo: 0, da: e.chiave }; ctx.azioni.ridisegna(); },
       }, 'Lancia!')),
     // lotto 243: anche la scheda di un incantesimo che arriva da un oggetto ha l'effetto per primo (lo stesso campo, lo stesso criterio)

@@ -1329,6 +1329,7 @@ async function movimentoDalTablet(req, res, cartelle) {
  * Linea di tiro dal tablet (08/10): POST /api/vista-giocatori/linea { scena, pg, token | q, scontro? }. Calcolata qui sulla
  * scena completa con i soli token che il giocatore vede (src/mappa/vista.js → vistaGiocatori); non scrive nulla.
  */
+const partenzeLineaAvvisate = new Set();
 async function lineaDalTablet(req, res, cartelle) {
   if (req.method === 'GET') return json(res, 200, { linee: cartelle.canale?.linee() ?? [] });
   if (req.method !== 'POST') return json(res, 405, { errore: 'metodo non ammesso' });
@@ -1343,7 +1344,22 @@ async function lineaDalTablet(req, res, cartelle) {
   if (!scena || scena.id !== d.scena) return json(res, 409, { errore: 'La mappa in gioco è cambiata: attendi un momento.' });
   const contesto = await contestoScena(scena, cartelle);
   const visibili = new Set(vistaGiocatori(scena, contesto).token.map((t) => t.id));
-  const r = lineaPerTablet({ scena, pezzi: contesto.pezzi, chiavePg: d.pg, verso: typeof d.token === 'string' ? { token: d.token } : { q: d.q }, visibili, dati });
+  const r = lineaPerTablet({ scena, pezzi: contesto.pezzi, chiavePg: d.pg, verso: typeof d.token === 'string' ? { token: d.token } : { q: d.q }, visibili, dati, partenza: d.partenza });
+  // lotto 259: una linea che non parte dalla pedina del PG (a bordo di un mezzo, o da un quadretto scelto a mano) va nel diario del Direttore,
+  // una volta per giocatore e per partenza (ogni tocco successivo non lo ripete)
+  if (r.ok && r.partenza) {
+    const nome = pezzoDelPg(contesto.pezzi, d.pg)?.nome ?? d.pg;
+    const chiave = `${scena.id}|${d.pg}|${r.partenza}|${r.da?.q}`;
+    if (!partenzeLineaAvvisate.has(chiave)) {
+      partenzeLineaAvvisate.add(chiave);
+      try {
+        await scriviAvvisoDirettore(cartelle.tavolo, {
+          chi: nome, cosa: r.partenza === 'veicolo' ? 'ha misurato una distanza dal mezzo su cui viaggia' : 'ha misurato una distanza senza la sua pedina sulla mappa, da un quadretto scelto a mano',
+          numeri: `${r.distanza} Q${r.da?.q ? `, partenza ${r.da.q.join(',')}` : ''}`, dove: 'mappa', da: 'dal tablet', gravita: 'piccola',
+        });
+      } catch { /* la linea resta: il diario non è parte dell'azione */ }
+    }
+  }
   // 12/10 (punto 5): la linea riuscita resta in memoria e arriva subito al master e allo schermo dei giocatori
   if (r.ok) {
     const { mini: _m, ...resto } = r;

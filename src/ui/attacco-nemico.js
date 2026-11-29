@@ -5,6 +5,8 @@
 // se colpisce, «Applica danno», che registra l'attacco e apre «Colpito» (pezzo 4) già compilata.
 // Il pannello sta fuori dalla plancia (che si ridisegna ogni pochi secondi), come «Colpito».
 import { h } from './dom.js';
+import { avviso as avvisoBreve } from './avvisi.js';
+import { mandaAvviso } from '../avvisi-invio.js';
 import { pannelloAttacco, pillola } from './attacco.js';
 import { attacchiDi, armaDaAttacco, attaccanteDa, conLuceNemico, propostaColpo, conStatiNemico } from '../nemico-attacco.js';
 import { esitoProva } from '../prova.js';
@@ -91,8 +93,9 @@ export const tiriPerRegistro = (tiri, st, e) => tiri.map((t, i) => ({ valore: st
  * @param bersagli [{ id, nome, descrizione, colpito: (proposta) → apre «Colpito» }] (l'attaccante escluso)
  * @param avviso (attacco) → testo o null: un avviso che non blocca, per esempio il limite «un Morso per Round» (A.288)
  * @param registra async ({ attaccante, bersaglio, arma, va, tiri, esito }) → true se scritto nel registro
+ * @param registraDescritto ({ attaccante, bersaglio, perche }) → scrive la riga «attacco descritto al tavolo» (lotto 259)
  */
-export function apriAttaccoNemico(ctx, p, { bersagli, registra, dichiarazione = {}, movimentoMappa = null, avviso = null }) {
+export function apriAttaccoNemico(ctx, p, { bersagli, registra, registraDescritto = null, dichiarazione = {}, movimentoMappa = null, avviso = null }) {
   const attacchi = attacchiDi(p);
   const contenitore = h('div', { class: 'attacco-nemico' });
   document.body.append(contenitore);
@@ -120,7 +123,17 @@ export function apriAttaccoNemico(ctx, p, { bersagli, registra, dichiarazione = 
         }, b.nome, b.descrizione ? h('small', { class: 'nota' }, ` · ${b.descrizione}`) : null)))
           : h('p', { class: 'nota' }, 'Nessun bersaglio: servono PG al tavolo o altri nemici nello scontro.')),
       h('div', { class: 'attacco-azioni' },
-        h('button', { type: 'button', class: 'btn primario btn-grande', spento: !attacchi[st.indice] ? 'Il profilo di questo nemico non ha attacchi nei dati: il pannello non avrebbe né VA né danno. Descrivi tu l’attacco e applica il danno con «Colpito».' : !st.bersaglio ? 'Scegli prima il bersaglio. Nessun bersaglio? Servono PG al tavolo o altri nemici nello scontro.' : null, onclick: () => {
+        h('button', { type: 'button', class: 'btn primario btn-grande', onclick: () => {
+          // lotto 259: niente attacco nei dati, o nessun bersaglio nell'elenco: il turno prosegue con una riga «attacco descritto al tavolo»
+          // (non si inventa un attacco), l'avviso lo dice e il Direttore applica il danno con «Colpito»
+          if (!attacchi[st.indice] || !st.bersaglio) {
+            const perche = !attacchi[st.indice] ? `il profilo di ${p.nome} non ha attacchi nei dati: non c’è né VA né danno da calcolare` : 'non c’è nessun bersaglio nell’elenco (servono PG al tavolo o altri nemici nello scontro)';
+            registraDescritto?.({ attaccante: p.nome, bersaglio: bersagli.find((x) => x.id === st.bersaglio)?.nome ?? null, perche });
+            avvisoBreve(`${perche[0].toUpperCase()}${perche.slice(1)}. Ho scritto una riga nel registro dello scontro («attacco descritto al tavolo»): il danno lo applichi tu con «Colpito» e il turno prosegue.`, { tipo: 'info', chiave: 'attacco-descritto', durata: 10000 });
+            mandaAvviso({ chi: p.nome, cosa: 'attacco descritto al tavolo', motivo: perche, dove: 'registro dello scontro', da: 'dal Tavolo', gravita: 'piccola' });
+            chiudi();
+            return;
+          }
           // sintesi A Terra: con il bersaglio A Terra (o Svenuto) la casella «Bersaglio A Terra» parte accesa
           const b = bersagli.find((x) => x.id === st.bersaglio);
           st.fase = 'pannello'; st.dichiarazione = { ...dichiarazione, ...(b?.aTerra ? { bersaglio: { ...(dichiarazione.bersaglio ?? {}), aTerra: true } } : {}) }; st.ui = {}; st.tiri = []; disegna();

@@ -284,7 +284,7 @@ export function descriviEccezioni(prima, dopo, dati, { quando = new Date().toISO
       if (!d || !Number.isInteger(d.oltreLimite) || d.oltreLimite <= 0) continue;
       // già scritta in una conferma precedente, e da allora non è cambiata nulla: non si ripete
       if (forzatePrima.has(a) && q && q.oltreLimite === d.oltreLimite && q.totale === d.totale) continue;
-      const cat = d.limiteCategoria ? ` (${dati.regole.competenze.categorie[d.limiteCategoria]?.nome ?? d.limiteCategoria})` : '';
+      const cat = d.limiteCategoria ? ` (${dati.regole.competenze?.categorie?.[d.limiteCategoria]?.nome ?? d.limiteCategoria})` : '';
       const daChi = /^il /.test(chi) ? `dal ${chi.slice(3)}` : /^la /.test(chi) ? `dalla ${chi.slice(3)}` : `da ${chi}`;
       righe.push(`Eccezione al limite (A.247): ${a} ${nelEvento(livello)} da VA ${q?.totale ?? '—'} a VA ${d.totale}, oltre il limite ${d.limite}${cat} — forzata ${daChi} (${dove}, ${dataOra(quando)})`);
     }

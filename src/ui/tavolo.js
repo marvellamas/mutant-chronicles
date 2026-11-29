@@ -37,7 +37,7 @@ import { pannelloGalleria, fasciaGalleria, leggiGalleria, nascondiATutti } from 
 import { pannelloPx, leggiPx, salvaPx, patchPgAssegnazione, dbIniziale } from './px-partita.js';
 import { creaArchivioPx, testoSalvataggio } from '../px-archivio.js';
 import { deltaAssegnazione, passaggiDiLivello, frasePassaggio, partitaAssegnata, migraGiocatoriAPgStabile, fileDelGiocatore } from '../px-partita.js';
-import { chiudi as chiudiScontro, cambiaMusica, diTurno, ordineIniziativa, registraIniziative, senzaIniziativaNuovi, avanti, indietro, anteprimaIndietro, reimpostaIniziativa, reimpostaIniziativaDi, dadoIniziativa, registraColpo, annullaUltimoColpo, registraAttacco, avvisoLimiteAttacco, registraLancioNemico, righeNuove, riduciNemico, confermaRegimeNemico, aggiungiNemici, registraRiga, cambiaStatoNemico } from '../scontro.js';
+import { chiudi as chiudiScontro, cambiaMusica, diTurno, ordineIniziativa, registraIniziative, senzaIniziativaNuovi, avanti, indietro, anteprimaIndietro, reimpostaIniziativa, reimpostaIniziativaDi, dadoIniziativa, registraColpo, registraAttaccoDescritto, annullaUltimoColpo, registraAttacco, avvisoLimiteAttacco, registraLancioNemico, righeNuove, riduciNemico, confermaRegimeNemico, aggiungiNemici, registraRiga, cambiaStatoNemico } from '../scontro.js';
 import { vociBestiario } from '../nemici.js';
 import { creaCustode } from './ridisegno.js';
 import { avviso, avvisoErrore } from './avvisi.js';
@@ -478,7 +478,7 @@ export function renderTavolo(radice, ctx) {
         : stato.viste.get(r.file) ? conPezzo(cartaPg(ctx, stato.viste.get(r.file), r, turnoDi(r), colpitoPg, durateDi(stato.viste.get(r.file)), roundDi(stato.viste.get(r.file))), `partecipante:pg:${chiaveDaFile(r.file)}`, ctx.inMappa?.volo ?? ctx.volo) : cartaErrore(r, stato.errori.get(r.file)))))
       : h('p', { class: 'vuoto' }, 'Nessun personaggio al tavolo: sceglili con «Chi è al tavolo».');
     const carteNemici = nemiciInScontro().length
-      ? h('div', { class: 'plancia-griglia' }, nemiciInCarta().map((p) => conPezzo(cartaNemico(ctx, p, { modifica, scontro: stato.scontro, durate: durateNemico(p), diTurnoOra: diTurno(stato.scontro)?.id === p.id, onColpito: () => colpitoNemico(p), onAttacca: attacchiDi(p).length ? () => attacca(p, alTavolo) : null, onLancia: (i) => lancia(p, i, alTavolo), onRiduci: (v) => modifica((x) => riduciNemico(x, p.id, v)), onRegime: (k, r) => modifica((x) => confermaRegimeNemico(x, p.id, k, r, new Date())), onImmagine: () => immagineNemico(p) }), `partecipante:${p.id}`, ctx.inMappa?.volo ?? ctx.volo)))
+      ? h('div', { class: 'plancia-griglia' }, nemiciInCarta().map((p) => conPezzo(cartaNemico(ctx, p, { modifica, scontro: stato.scontro, durate: durateNemico(p), diTurnoOra: diTurno(stato.scontro)?.id === p.id, onColpito: () => colpitoNemico(p), onAttacca: () => attacca(p, alTavolo), onLancia: (i) => lancia(p, i, alTavolo), onRiduci: (v) => modifica((x) => riduciNemico(x, p.id, v)), onRegime: (k, r) => modifica((x) => confermaRegimeNemico(x, p.id, k, r, new Date())), onImmagine: () => immagineNemico(p) }), `partecipante:${p.id}`, ctx.inMappa?.volo ?? ctx.volo)))
       : null;
     const scene = pannelloScene(ctx, stato.scene, { ridisegna: disegna, apri: (id) => ctx.azioni.mappa(id), scontroAperto: stato.ultimo ? (stato.scontro?.id ?? null) : undefined });
     // Galleria (N1): la stessa tab nella barra della mappa e nella pagina del Tavolo
@@ -715,7 +715,7 @@ export function renderTavolo(radice, ctx) {
   };
   const attacca = (p, alTavolo) => {
     if (!stato.scontro) return;
-    apriAttaccoNemico(ctx, p, { bersagli: bersagliPer(p, alTavolo), registra: (a) => modifica((x) => registraAttacco(x, a)), avviso: (att) => avvisoLimiteAttacco(stato.scontro, p, att), movimentoMappa: () => leggiMovimentoRound(stato.scontro.id, p.id) });
+    apriAttaccoNemico(ctx, p, { bersagli: bersagliPer(p, alTavolo), registra: (a) => modifica((x) => registraAttacco(x, a)), registraDescritto: (a) => modifica((x) => registraAttaccoDescritto(x, a)), avviso: (att) => avvisoLimiteAttacco(stato.scontro, p, att), movimentoMappa: () => leggiMovimentoRound(stato.scontro.id, p.id) });
   };
   // Lotto 8 (A.73, decisione 8): «Lancia!» di un nemico con un incantesimo completo; i PM si scalano nello scontro
   // dopo il lancio di un incantesimo con danno si sceglie il bersaglio e si apre «Colpito», come per «Attacca»
@@ -937,7 +937,7 @@ export function renderTavolo(radice, ctx) {
       const p = (stato.scontro?.partecipanti ?? []).find((x) => x.id === part[1]);
       if (!p) return h('p', { class: 'nota' }, stato.scontro ? 'Non è nello scontro aperto.' : 'Nessuno scontro aperto: i nemici di una bozza hanno la mini-scheda quando lo scontro parte («Inizia»).');
       if (p.tipo !== 'nemico') return h('article', { class: 'carta-plancia' }, h('h2', {}, p.nome), h('p', { class: 'nota' }, `Scritto a mano nello scontro (${p.lato}): si gestisce dal riquadro dello scontro della plancia.`));
-      return conPezzo(cartaNemico(ctx, p, { modifica, scontro: stato.scontro, durate: durateNemico(p), diTurnoOra: diTurno(stato.scontro)?.id === p.id, onColpito: () => colpitoNemico(p), onAttacca: attacchiDi(p).length ? () => attacca(p, alTavolo) : null, onLancia: (i) => lancia(p, i, alTavolo), onRiduci: (v) => modifica((x) => riduciNemico(x, p.id, v)), onRegime: (k, r) => modifica((x) => confermaRegimeNemico(x, p.id, k, r, new Date())), onImmagine: () => immagineNemico(p) }), `partecipante:${p.id}`, ctx.inMappa?.volo ?? ctx.volo);
+      return conPezzo(cartaNemico(ctx, p, { modifica, scontro: stato.scontro, durate: durateNemico(p), diTurnoOra: diTurno(stato.scontro)?.id === p.id, onColpito: () => colpitoNemico(p), onAttacca: () => attacca(p, alTavolo), onLancia: (i) => lancia(p, i, alTavolo), onRiduci: (v) => modifica((x) => riduciNemico(x, p.id, v)), onRegime: (k, r) => modifica((x) => confermaRegimeNemico(x, p.id, k, r, new Date())), onImmagine: () => immagineNemico(p) }), `partecipante:${p.id}`, ctx.inMappa?.volo ?? ctx.volo);
     }
     const vei = /^veicolo:(.+)$/.exec(chiave);
     const rec = vei ? stato.veicoli.find((x) => x.id === vei[1]) : null;
@@ -1342,19 +1342,19 @@ export function renderTavolo(radice, ctx) {
   ferma.impostaMusica = async (file) => { await aggiorna(); return modifica((x) => cambiaMusica(x, file)); };
   ferma.aggiorna = () => aggiorna();
   // ZoC della mappa (07/10): «Attacca!» dell'avversario con il bersaglio già scelto, dall'avviso dell'Attacco di
-  // Opportunità; false se non si può (PG: l'attacco si fa dalla sua scheda; nessun attacco nel profilo)
+  // Opportunità; false se non si può (PG: l'attacco si fa dalla sua scheda). Lotto 259: anche un nemico senza attacchi nel profilo apre il pannello, che scrive «attacco descritto al tavolo»
   // fase 2, lotto 3: `dichiarazione` dalla linea di tiro (distanza, Copertura), modificabile nel pannello
   ferma.attaccaContro = (idDa, idContro, dichiarazione = {}) => {
     const p = (stato.scontro?.partecipanti ?? []).find((x) => x.id === idDa);
-    if (!p || p.tipo === 'pg' || !attacchiDi(p).length) return false;
+    if (!p || p.tipo === 'pg') return false;
     const ultimi = ultimiPerPersonaggio(stato.elenco);
     const alTavolo = stato.selezione.map((k) => ultimi.get(k) ?? { mancante: k });
     const bersagli = bersagliPer(p, alTavolo);
     bersagli.sort((a, b) => (b.id === idContro) - (a.id === idContro));
-    apriAttaccoNemico(ctx, p, { bersagli, registra: (a) => modifica((x) => registraAttacco(x, a)), avviso: (att) => avvisoLimiteAttacco(stato.scontro, p, att), dichiarazione, movimentoMappa: () => leggiMovimentoRound(stato.scontro.id, p.id) });
+    apriAttaccoNemico(ctx, p, { bersagli, registra: (a) => modifica((x) => registraAttacco(x, a)), registraDescritto: (a) => modifica((x) => registraAttaccoDescritto(x, a)), avviso: (att) => avvisoLimiteAttacco(stato.scontro, p, att), dichiarazione, movimentoMappa: () => leggiMovimentoRound(stato.scontro.id, p.id) });
     return true;
   };
-  ferma.puoAttaccare = (idDa) => { const p = (stato.scontro?.partecipanti ?? []).find((x) => x.id === idDa); return !!p && p.tipo !== 'pg' && attacchiDi(p).length > 0; };
+  ferma.puoAttaccare = (idDa) => { const p = (stato.scontro?.partecipanti ?? []).find((x) => x.id === idDa); return !!p && p.tipo !== 'pg'; };
   return ferma;
 }
 

@@ -259,22 +259,33 @@ export function fondiMovimentiTablet(locale, server, ids, dati) {
  * i token che il giocatore vede (`visibili`: id dei token della vista giocatori filtrata dal server), le porte segrete
  * sono muro, un Q sotto la nebbia non si può scegliere. Anche fuori turno (serve a pianificare); non cambia la scena.
  * @param verso { token: id } oppure { q: [x, y] }
+ * @param partenza [x, y] solo quando il PG non ha una pedina sulla mappa (lotto 259): il quadretto da cui il giocatore misura
  * @returns { ok: true, distanza, copertura, testo, protetto, vista, inVolo, luce, da, a, nome } oppure { ok: false, errore }
  */
-export function lineaPerTablet({ scena, pezzi, chiavePg, verso, visibili, dati }) {
+export function lineaPerTablet({ scena, pezzi, chiavePg, verso, visibili, dati, partenza = null }) {
   const pezzo = pezzoDelPg(pezzi, chiavePg);
-  if (!pezzo) return { ok: false, errore: 'Il tuo PG non è in questa scena.' };
-  const da = scena.token.find((t) => chiaveRif(t.rif) === pezzo.chiave) ?? null;
-  if (!da) {
-    const aBordo = scena.token.some((t) => (t.passeggeri ?? []).some((x) => chiaveRif(x.rif) === pezzo.chiave));
-    return { ok: false, errore: aBordo ? 'Sei a bordo di un veicolo: la linea dal mezzo la traccia il master.' : 'Il tuo PG non è sulla mappa.' };
-  }
+  let da = pezzo ? scena.token.find((t) => chiaveRif(t.rif) === pezzo.chiave) ?? null : null;
   const { colonne: C, righe: R } = scena.griglia;
+  // lotto 259 (gruppo E del registro dei blocchi): senza la pedina del PG la linea parte lo stesso. A bordo di un veicolo parte dal
+  // mezzo; altrimenti dal quadretto che il giocatore indica (e che vede: non sotto la nebbia). Il Direttore lo legge nel diario.
+  let partenzaDa = null;
+  if (!da) {
+    const mezzo = pezzo ? scena.token.find((t) => (t.passeggeri ?? []).some((x) => chiaveRif(x.rif) === pezzo.chiave)) ?? null : null;
+    if (mezzo) { da = mezzo; partenzaDa = 'veicolo'; }
+    else if (Array.isArray(partenza) && partenza.length === 2 && partenza.every(Number.isInteger)) {
+      const [px, py] = partenza;
+      if (px < 0 || py < 0 || px >= C || py >= R) return { ok: false, errore: 'Quel quadretto di partenza è fuori dalla mappa.' };
+      if (cella(daBase64(scena.nebbia.coperti), C, R, px, py)) return { ok: false, errore: 'Quel quadretto di partenza è sotto la nebbia: scegline uno che vedi.' };
+      da = { id: null, q: [px, py], ingombro: 1 }; partenzaDa = 'scelta';
+    } else {
+      return { ok: false, senzaPartenza: true, errore: `${pezzo ? 'Il tuo PG non è sulla mappa' : 'Il tuo PG non è in questa scena'}: tocca il quadretto da cui vuoi misurare, poi il bersaglio.` };
+    }
+  }
   let a = null, nome = null, bersaglioId = null, bersagliabile = true;
   if (verso?.token) {
     const t = scena.token.find((x) => x.id === verso.token);
     if (!t || !visibili.has(t.id)) return { ok: false, errore: 'Quel bersaglio non lo vedi.' };
-    if (t.id === da.id) return { ok: false, errore: 'Scegli un bersaglio diverso dal tuo PG.' };
+    if (da.id && t.id === da.id) return { ok: false, errore: 'Scegli un bersaglio diverso dal tuo PG.' };
     a = t;
     nome = (pezzi ?? []).find((p) => p.chiave === chiaveRif(t.rif))?.nome ?? t.nome ?? null;
     // P4: l'id del partecipante, per aprire «Attacca!» con il bersaglio già scelto
@@ -302,7 +313,7 @@ export function lineaPerTablet({ scena, pezzi, chiavePg, verso, visibili, dati }
   const luce = semplice ? null : testoLuceBersaglio(luceIngombro(scena, a, dati), dati);
   return {
     // A.225: la distanza va ad «Attacca!» in Q Base (gittate del manuale); distanzaScena è quella letta sulla mappa
-    ok: true, ...(semplice ? { semplice: true } : {}), distanza: inQBase(r.distanza, scena, dati), distanzaScena: r.distanza, copertura: r.copertura, testo: semplice ? 'Mappa semplice: Copertura a mano' : testoCopertura(r), protetto: !!r.protetto, interposta: !!r.interposta, vista: r.vista, inVolo: !!r.inVolo, bersagliabile,
+    ok: true, ...(partenzaDa ? { partenza: partenzaDa } : {}), ...(semplice ? { semplice: true } : {}), distanza: inQBase(r.distanza, scena, dati), distanzaScena: r.distanza, copertura: r.copertura, testo: semplice ? 'Mappa semplice: Copertura a mano' : testoCopertura(r), protetto: !!r.protetto, interposta: !!r.interposta, vista: r.vista, inVolo: !!r.inVolo, bersagliabile,
     luce, nome, bersaglioId, da: { q: [...da.q], ingombro: da.ingombro }, a: { q: [...a.q], ingombro: a.ingombro },
   };
 }

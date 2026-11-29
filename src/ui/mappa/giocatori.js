@@ -501,7 +501,7 @@ export function renderGiocatori(radice, ctx) {
     st.lineaModo = v;
     // 12/10 (punto 5): chiudendo la linea sparisce anche dalla mappa del master e dallo schermo dei giocatori
     if (!v && st.linea && st.pg) togliLineaDalServer();
-    if (!v) st.linea = null;
+    if (!v) { st.linea = null; st.partenza = null; st.attesaPartenza = false; }
     st.prova = null;
     aggiornaTablet();
     tela.richiedi(['sopra']);
@@ -534,9 +534,16 @@ export function renderGiocatori(radice, ctx) {
     const q = [Math.floor((m.x - g.scosto_x) / g.q_px), Math.floor((m.y - g.scosto_y) / g.q_px)];
     // un token che il giocatore vede in quel quadretto (il più in alto), altrimenti il quadretto
     const t = [...st.vista.token].reverse().find((x) => x.id !== st.io.token && celleToken(x).some(([a, b]) => a === q[0] && b === q[1]));
+    // lotto 259: senza la pedina del PG il primo tocco è la partenza (che il giocatore indica), il successivo il bersaglio
+    if (st.attesaPartenza) {
+      st.partenza = q; st.attesaPartenza = false;
+      avviso(`Partenza: quadretto ${q[0]}, ${q[1]}. Ora tocca il bersaglio.`, { tipo: 'info', chiave: 'tablet-linea' });
+      return;
+    }
     try {
-      const r = await fetch('api/vista-giocatori/linea', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scena: st.vista.id, pg: st.pg, ...(ctx.scontro ? { scontro: ctx.scontro } : {}), ...(t ? { token: t.id } : { q }) }) });
+      const r = await fetch('api/vista-giocatori/linea', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ scena: st.vista.id, pg: st.pg, ...(ctx.scontro ? { scontro: ctx.scontro } : {}), ...(t ? { token: t.id } : { q }), ...(st.partenza ? { partenza: st.partenza } : {}) }) });
       const j = await r.json().catch(() => ({}));
+      if (j.senzaPartenza) { st.attesaPartenza = true; avviso(j.errore, { tipo: 'info', chiave: 'tablet-linea' }); return; }
       if (!r.ok || j.ok === false) { avviso(j.errore ?? 'Linea di tiro non disponibile.', { tipo: 'info', chiave: 'tablet-linea' }); return; }
       st.linea = { ...j, nome: j.nome ?? t?.info?.nome ?? null };
     } catch { avviso('Collegamento con il master perso: riprova.', { tipo: 'errore', chiave: 'tablet-linea' }); }

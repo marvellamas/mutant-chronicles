@@ -113,17 +113,20 @@ test('B: esempio del manuale (§5.4.6): prelievo di una CEC Blu, 3 cariche al W�
   assert.equal(pianoRicarica({ t: stazione, stato: statoTrasformatore({}, 's'), bersaglio: { nome: 'W', colori: ['Blu'], mancanti: 3 }, colore: 'Blu', fonte }, dati).durata, '30 minuti');
 });
 
-test('B: il prelievo si fa solo a tampone vuoto; senza una CEC del colore non si ricarica; il colore del monocromatico è fisso; la vicinanza di una Matrice non basta', () => {
+test('B: il prelievo si fa solo a tampone vuoto; senza una CEC del colore si ricarica lo stesso con un avviso; il colore del monocromatico è fisso; la vicinanza di una Matrice non basta', () => {
   const t = elencoTrasformatori([voce('t', 'nec:trasformatore-portatile-monocromatico')], dati)[0];
   const bersaglio = { nome: 'NEC Rosso 10', colori: ['Rosso'], mancanti: 10 };
   // tampone con 4 cariche e ne servono 10: non si può prelevare (non entra l'intera carica sorgente): trasferisce 4 e avvisa
   const parziale = pianoRicarica({ t, stato: { colore: 'Rosso', tamponi: { Rosso: 4, Blu: 0, Verde: 0 } }, bersaglio, colore: 'Rosso', fonte: { chiave: 'c', nome: 'CEC Rossa', cariche: 5 } }, dati);
   assert.deepEqual([parziale.ok, parziale.preleva, parziale.trasferite, parziale.tamponeDopo, parziale.mancantiDopo], [true, false, 4, 0, 6]);
   assert.match(parziale.avvisi.join(' '), /soltanto a tampone vuoto/);
-  // tampone vuoto e nessuna CEC: errore chiaro
+  // tampone vuoto e nessuna CEC: dal lotto 259 non è più un rifiuto (gruppo E del registro dei blocchi): il piano si forma lo stesso,
+  // senza scalare nessuna CEC, e l'avviso lo dice (la prova che «Ricarica» si completa dopo «Procedi comunque» è in tests/gruppo-e-259.test.js)
   const senza = pianoRicarica({ t, stato: statoTrasformatore({}, 't'), bersaglio, colore: 'Rosso', fonte: null }, dati);
-  assert.equal(senza.ok, false);
-  assert.match(senza.errore, /non c'è una carica CEC Rosso/);
+  assert.equal(senza.ok, true);
+  assert.equal(senza.senzaFonte, true);
+  assert.equal(senza.fonte, null);
+  assert.match(senza.avvisi.join(' '), /non c'è una carica CEC Rosso/);
   // colore fissato alla costruzione
   const fisso = pianoRicarica({ t, stato: { colore: 'Rosso', tamponi: { Rosso: 0, Blu: 0, Verde: 0 } }, bersaglio: { nome: 'NEC Blu', colori: ['Blu'], mancanti: 3 }, colore: 'Blu', fonte: { chiave: 'c', nome: 'CEC', cariche: 1 } }, dati);
   assert.match(fisso.errore, /colore fissato alla costruzione: Rosso/);

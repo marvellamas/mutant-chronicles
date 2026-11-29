@@ -269,7 +269,7 @@ export function validaScelte(scelte, dati) {
       if (a.inattivi) {
         errori.push({
           campo: `puntiAbilitaLiberi.${a.nome}`, tipo: 'violazione', inattivi: a.inattivi,
-          problema: `${a.inattivi === 1 ? '1 punto non aumenta' : `${a.inattivi} punti non aumentano`} il VA personale: ${a.liberi ? `con ${a.liberi === 1 ? '1 punto' : `${a.liberi} punti`} il VA arriva` : 'il VA è già'} al limite ${a.limite} (${profiloCompetenze(dati.regole, scelte).categorie[a.limiteCategoria ?? a.competenza].nome} al I Grado, §2.13)`,
+          problema: `${a.inattivi === 1 ? '1 punto non aumenta' : `${a.inattivi} punti non aumentano`} il VA personale: ${a.liberi ? `con ${a.liberi === 1 ? '1 punto' : `${a.liberi} punti`} il VA arriva` : 'il VA è già'} al limite ${a.limite} (${profiloCompetenze(dati.regole, scelte).categorie[a.limiteCategoria ?? a.competenza]?.nome ?? (a.limiteCategoria ?? a.competenza)} al I Grado, §2.13)`,
         });
       }
       if (a.vaPrimaDeiLiberi < cr.va_minimo_per_punti_liberi) {

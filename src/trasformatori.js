@@ -121,10 +121,17 @@ export function pianoRicarica({ t, stato, bersaglio, colore, fonte }, dati) {
   if (!(mancanti > 0)) return { ok: false, errore: 'è già carica', avvisi };
   let tamponeInizio = tampone;
   let preleva = false;
+  let senzaFonte = false;
   if (tampone < mancanti) {
     // §5.4.6: il prelievo è consentito soltanto se nel tampone entra l'intera carica sorgente
     if (tampone === 0) {
-      if (!fonte || !(fonte.cariche >= 1)) return { ok: false, errore: `il tampone è vuoto e non c'è una carica CEC ${colore} da cui prelevare (${T.regola ?? 'il prelievo richiede una CEC dello stesso colore'})`, avvisi };
+      // lotto 259 (gruppo E del registro dei blocchi): senza una CEC nell'Inventario la ricarica si fa lo stesso, perché l'Inventario può
+      // essere indietro rispetto a quello che il giocatore ha davvero. Nessuna CEC si scala (non ce n'è una da scalare), il tampone si
+      // riempie come dopo un prelievo e l'avviso lo dice; chi conferma lo fa con «Procedi comunque» (storico e diario del Direttore).
+      if (!fonte || !(fonte.cariche >= 1)) {
+        senzaFonte = true;
+        avvisi.push(`Il tampone è vuoto e nell'Inventario non c'è una carica CEC ${colore} da cui prelevare (${T.regola ?? 'il prelievo richiede una CEC dello stesso colore'}): la ricarica si registra lo stesso, senza togliere nessuna CEC dall'Inventario. Se ce l'hai davvero, ricordati di segnarla.`);
+      }
       preleva = true;
       tamponeInizio = t.tampone;
     } else {
@@ -135,7 +142,7 @@ export function pianoRicarica({ t, stato, bersaglio, colore, fonte }, dati) {
   if (trasferite <= 0) return { ok: false, errore: 'nulla da trasferire', avvisi };
   const minuti = trasferite * t.minuti;
   return {
-    ok: true, preleva, fonte: preleva ? fonte : null, trasferite, tamponeInizio, tamponeDopo: tamponeInizio - trasferite,
+    ok: true, preleva, ...(senzaFonte ? { senzaFonte: true } : {}), fonte: preleva && !senzaFonte ? fonte : null, trasferite, tamponeInizio, tamponeDopo: tamponeInizio - trasferite,
     mancantiDopo: mancanti - trasferite, minuti, durata: testoDurata(minuti), avvisi,
   };
 }

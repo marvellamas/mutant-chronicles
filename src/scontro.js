@@ -930,6 +930,17 @@ export function registraAttacco(s, a, adesso) {
 }
 
 /**
+ * Lotto 259 (gruppo E del registro dei blocchi): un attacco che il profilo non descrive (nessun attacco nei dati, o nessun bersaglio
+ * nell'elenco) non si inventa: si scrive una riga «attacco descritto al tavolo» e il turno prosegue; VA e danno li decide il Direttore.
+ * @param a { attaccante, bersaglio?, perche }
+ */
+export function registraAttaccoDescritto(s, a, adesso) {
+  const t = conRiga(s, `${a.attaccante} attacca${a.bersaglio ? ` ${a.bersaglio}` : ''}: attacco descritto al tavolo (${a.perche}); VA e danno li decide il Direttore.`, adesso);
+  t.registro[t.registro.length - 1].attacco = { da: a.attaccante };
+  return t;
+}
+
+/**
  * A.254: il partecipante `nome` ha già attaccato in questo Round? Si legge dal registro, dove ogni attacco lascia la
  * sua riga (registraAttacco). Serve a dire al Direttore che la testa non si sposta fra un attacco e l'altro.
  */

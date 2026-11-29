@@ -21,6 +21,12 @@
 // bisogno. Per questo `competenzaDi`, `baseIniziale` e `limiteAbilita` prendono il profilo e non più `regole`: un
 // chiamante che si dimentica di passarlo si rompe subito, invece di scegliere in silenzio un profilo per conto suo
 // — che è il modo in cui un cancello smette di tenere senza che nessuno se ne accorga.
+//
+// **Se le categorie mancano** (lotto 259, gruppo E del registro dei blocchi): `profiloCompetenze` non lancia più. Senza
+// `regole.json → competenze.categorie` il profilo è vuoto: nessuna base e nessun limite alle Abilità, dichiarato con
+// `conRipiego` (la scheda porta la riga «Manca …» in cima a ogni tab e il diario del Direttore la riceve). Niente
+// si scrive su disco: nel file del personaggio restano le scelte, e i valori sono derivati (principio 3).
+import { conRipiego } from './dati-mancanti.js';
 
 /** Il valore del contrassegno che dichiara il profilo nuovo (come `regimeTalenti`, sta nel codice, non nei dati). */
 export const PROFILO_NUOVO = 2;
@@ -38,7 +44,10 @@ export const regimeAbilitaNuovo = (creazione) => creazione?.regimeAbilita === PR
  */
 export function profiloCompetenze(regole, creazione = null) {
   const c = regole?.competenze;
-  if (!c?.categorie) throw new Error('profiloCompetenze: regole.json → competenze.categorie manca');
+  if (!c?.categorie) {
+    conRipiego({ dato: 'le categorie di competenza', chiave: 'regole.json → competenze.categorie', valore: 'le Abilità', ripiego: 'nessuna base e nessun limite', come: 'nessuna base e nessun limite alle Abilità' });
+    return { chiave: 'nuovo', categorie: {}, punti_base_totali: 0, nuovo: true, mancante: true };
+  }
   if (regimeAbilitaNuovo(creazione) || !c.precedente) {
     return { chiave: 'nuovo', categorie: c.categorie, punti_base_totali: c.punti_base_totali, nuovo: true };
   }
@@ -67,7 +76,7 @@ export function competenzaDi(classe, nomeAbilita, profilo) {
 /** §2.3: base iniziale di un'Abilità, dalla categoria nella prima Classe. */
 export function baseIniziale(primaClasse, nomeAbilita, profilo) {
   const cat = competenzaDi(primaClasse, nomeAbilita, profilo);
-  return cat ? profilo.categorie[cat].base : null;
+  return cat ? (profilo.categorie[cat]?.base ?? null) : null;
 }
 
 /**
@@ -93,7 +102,8 @@ export function limiteAbilita(nomeAbilita, classi, profilo) {
   }
   let migliore = null;
   for (const [cat, x] of perCategoria) {
-    const L = C[cat].limite;
+    const L = C[cat]?.limite;
+    if (!L) continue; // categoria senza limite nei dati: nessun limite (dichiarato da profiloCompetenze)
     const valore = L.fisso + L.per_grado_totale * G + L.per_grado_categoria * x.gradi;
     if (!migliore || valore > migliore.valore) migliore = { valore, categoria: cat, classi: x.classi };
   }
