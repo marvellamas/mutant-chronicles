@@ -3,7 +3,7 @@
  "_protocollo": "docs/manuali-drive.md e la sezione «Protocollo dei manuali» di CLAUDE.md",
  "cartella_lavoro": "1p4jh2tKIN9kRimD4ifzth_YjWUZTH6-6",
  "cartella_archivio": "1tVAzASERKxCEZPCrAf-LFHiYLqhey9Rc",
- "controllato": "2026-11-27",
+ "controllato": "2026-11-30",
  "manuali": [
   {
    "id": "giocatore",
@@ -115,6 +115,11 @@
     "perché": "Il Doc ha una sola revisione (list_file_revisions ne torna una, e il connettore non sa scaricare una revisione: «Attempting to download a file at a given revision is not yet supported»), quindi le edizioni intermedie non sono recuperabili. Quello che contenevano lo dice il manuale stesso nei suoi registri delle modifiche: la **0.20** ha aggiunto il capitolo 16 con le dodici categorie d’impiego e i profili dei mezzi terrestri militari, ha uniformato il modello corrente in «Scout T4» e ne ha aggiornato l’armamento standard col Mitragliatore Leggero Punisher; la **0.22** aveva già il capitolo 17, e la 0.23 del 20/11 ha aggiunto il capitolo 18 (Pursuit T4 e allestimento SIA, dotazione di squadra, prezzi 218.000 e 258.000 cr) e sostituito la tavola del FIAT LUX con la livrea antracite. È una ricostruzione dichiarata, letta nei §18.5 e nei registri che li precedono, non una nostra ipotesi: fra la 0.21 e la 0.23 resta una versione che non abbiamo mai letto."
    },
    "confronto": "non alla cieca, ma non dal Doc: il Manuale dei Veicoli porta dentro di sé un «Registro delle modifiche» per ogni versione (§18.5 per la 0.22 → 0.23, e i precedenti per la 0.19 → 0.20 e la 0.20 → 0.21), quindi si sa che cosa è cambiato anche senza la riga in sezione 7. Resta fuori la 0.22, il cui registro non è nel testo corrente (vedi versioni_mai_viste).",
+   "recepimento_in_attesa": {
+    "versione": "0.25",
+    "motivo": "Lotto 260 (solo lettura): letto contro la 0.24 e non recepito. Drive 28/11 11:46:06 UTC, testo semplice di 199 KB (impronta dea5140a87cd), nessun cambio di numero a data ferma. Il registro delle modifiche del manuale (§18.7, due righe) dice due cose e il confronto riga per riga ne trova esattamente due, senza altro: (1) l’andatura è «Veloce» ovunque, 35 occorrenze di «Rapida» nelle schede e nelle tabelle delle autonomie riscritte (la fascia da 16 Q aveva due nomi: lotto 254, errata da segnalare); (2) il capitolo 10 e la didascalia della tavola del FIAT LUX dicono ora «settore frontale di 180°» al posto di «120°» (errata A.302 chiusa da Davide, coerente con la A.280). Nessuna tabella, nessun valore, nessun mezzo cambia: i ventidue mezzi dei capitoli 16, 17 e 18 sono gli stessi (10 + 10 + 3 paragrafi), 133 tabelle e 2 coppie spaiate come nella 0.24, 0 scarti sui cinque profili del catalogo. La A.304 resta aperta. Non recepita perché recepire vuol dire riscrivere i controlli che oggi leggono la 0.24 (il test del 229 dichiara che il manuale scrive ancora 120°): è un lotto di documenti e di una riga di test, non di questo.",
+    "documento": "docs/diff-lotto260-2026-11-30.md"
+   },
    "nota": "Lotto 255: recepita la 0.24 (Drive 25/11 15:36). Dal registro interno e dal confronto della prosa, l’unica differenza dalla 0.23 è il Fallimento Maldestro della Manovra Evasiva (§3.3), allineato alla regola generale delle Difese. I ventidue mezzi dei capitoli 16, 17 e 18 restano fuori dai dati per la A.304, non per la lettura."
   },
   {
@@ -239,9 +244,9 @@
    "drive": "1Jg5rqbBtcHGE1E10xYElO_qCDCwh8K87LAInovtpF6A",
    "formato": "doc",
    "testo": "../per-davide.md",
-   "modificato": "2026-11-26T13:38:17Z",
-   "impronta": "dfb92bc2d5f6",
-   "nota": "Fonte unica delle domande; lo scrive solo Davide (e Cowork per il pacchetto). docs/protocollo-davide.md. Lotto 255: il cambio del 26/11 13:38 è nostro (Cowork ha applicato i pacchetti dei lotti 253 e 254: il Doc si intitola «Aggiornato al 26 novembre 2026»). Riletta per intero la coda: in sezione 7 non ci sono risposte nuove — le ultime sono del 19/11, e quelle del 24/11 (Scudi, Salti, A.307–A.312) stanno nell’E&L."
+   "modificato": "2026-11-27T08:47:35Z",
+   "impronta": "9509dd6dc5e8",
+   "nota": "Fonte unica delle domande; lo scrive solo Davide (e Cowork per il pacchetto). docs/protocollo-davide.md. Lotto 255: il cambio del 26/11 13:38 è nostro (Cowork ha applicato i pacchetti dei lotti 253 e 254: il Doc si intitola «Aggiornato al 26 novembre 2026»). Lotto 260: il cambio del 27/11 08:47 è il pacchetto del lotto 257 applicato (copia salvata ora in testo semplice, nessuna riga di Davide in coda). Riletta per intero la coda: in sezione 7 non ci sono risposte nuove — le ultime sono del 19/11, e quelle del 24/11 (Scudi, Salti, A.307–A.312) stanno nell’E&L."
   },
   {
    "id": "e-l",
