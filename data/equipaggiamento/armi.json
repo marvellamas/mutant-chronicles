@@ -2514,7 +2514,51 @@
     "due_mani": null
    },
    "focalizzatore_fisso": "bianco",
-   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo»."
+   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo».",
+   "uso_per_classe": {
+    "fonte": "Armamenti 0.83 §7.25 (A.265): SnT base 3, Tecnomante 2, Custode 1, Custode costruttore e proprietario 0",
+    "predefinito": "altre",
+    "classi": [
+     {
+      "classe": "Custode",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 1,
+      "testo": "Custode (SnT 1): evoca l’Arma Astrale per 1 PM e 15 Round, includendo l’evocazione nell’Azione del primo attacco, +1 al danno (Maestro d’Arma). Danno base e altri benefici seguono il Grado e i Talenti del Custode (Giocatore §3.9.2)."
+     },
+     {
+      "classe": "Custode costruttore",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 0,
+      "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+      "testo": "Custode costruttore (SnT 0): il Custode che l’ha costruita e la usa come propria arma personale non paga capacità di Sintonizzazione. Per il resto l’impiego è quello del Custode (A.265)."
+     },
+     {
+      "classe": "Tecnomante",
+      "pm": 2,
+      "round": 10,
+      "danno_extra": 0,
+      "va": 0,
+      "sintonizzazione": 2,
+      "testo": "Tecnomante (SnT 2): 1 AzP e 2 PM personali, lama stabile per 10 Round, senza Concentrazione; 1d8 Magico più i modificatori pertinenti. Attivazione automatica dopo la Sintonizzazione; restano le normali Prove per attaccare."
+     },
+     {
+      "classe": "altre",
+      "pm": null,
+      "cariche": null,
+      "round": null,
+      "danno_extra": 0,
+      "va": 0,
+      "ammesso": false,
+      "testo": "Altre Classi: l’originale non si usa senza la conversione a NeC (Armamenti 0.74 §7.25)."
+     }
+    ]
+   }
   },
   {
    "id": "cyberarma-rossa",
@@ -2555,7 +2599,51 @@
     "due_mani": null
    },
    "focalizzatore_fisso": "rosso",
-   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo»."
+   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo».",
+   "uso_per_classe": {
+    "fonte": "Armamenti 0.83 §7.25 (A.265): SnT base 3, Tecnomante 2, Custode 1, Custode costruttore e proprietario 0",
+    "predefinito": "altre",
+    "classi": [
+     {
+      "classe": "Custode",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 1,
+      "testo": "Custode (SnT 1): evoca l’Arma Astrale per 1 PM e 15 Round, includendo l’evocazione nell’Azione del primo attacco, +1 al danno (Maestro d’Arma). Danno base e altri benefici seguono il Grado e i Talenti del Custode (Giocatore §3.9.2)."
+     },
+     {
+      "classe": "Custode costruttore",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 0,
+      "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+      "testo": "Custode costruttore (SnT 0): il Custode che l’ha costruita e la usa come propria arma personale non paga capacità di Sintonizzazione. Per il resto l’impiego è quello del Custode (A.265)."
+     },
+     {
+      "classe": "Tecnomante",
+      "pm": 2,
+      "round": 10,
+      "danno_extra": 0,
+      "va": 0,
+      "sintonizzazione": 2,
+      "testo": "Tecnomante (SnT 2): 1 AzP e 2 PM personali, lama stabile per 10 Round, senza Concentrazione; 1d8 Magico più i modificatori pertinenti. Attivazione automatica dopo la Sintonizzazione; restano le normali Prove per attaccare."
+     },
+     {
+      "classe": "altre",
+      "pm": null,
+      "cariche": null,
+      "round": null,
+      "danno_extra": 0,
+      "va": 0,
+      "ammesso": false,
+      "testo": "Altre Classi: l’originale non si usa senza la conversione a NeC (Armamenti 0.74 §7.25)."
+     }
+    ]
+   }
   },
   {
    "id": "cyberarma-blu",
@@ -2595,7 +2683,51 @@
     "due_mani": null
    },
    "focalizzatore_fisso": "blu",
-   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo»."
+   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo».",
+   "uso_per_classe": {
+    "fonte": "Armamenti 0.83 §7.25 (A.265): SnT base 3, Tecnomante 2, Custode 1, Custode costruttore e proprietario 0",
+    "predefinito": "altre",
+    "classi": [
+     {
+      "classe": "Custode",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 1,
+      "testo": "Custode (SnT 1): evoca l’Arma Astrale per 1 PM e 15 Round, includendo l’evocazione nell’Azione del primo attacco, +1 al danno (Maestro d’Arma). Danno base e altri benefici seguono il Grado e i Talenti del Custode (Giocatore §3.9.2)."
+     },
+     {
+      "classe": "Custode costruttore",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 0,
+      "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+      "testo": "Custode costruttore (SnT 0): il Custode che l’ha costruita e la usa come propria arma personale non paga capacità di Sintonizzazione. Per il resto l’impiego è quello del Custode (A.265)."
+     },
+     {
+      "classe": "Tecnomante",
+      "pm": 2,
+      "round": 10,
+      "danno_extra": 0,
+      "va": 0,
+      "sintonizzazione": 2,
+      "testo": "Tecnomante (SnT 2): 1 AzP e 2 PM personali, lama stabile per 10 Round, senza Concentrazione; 1d8 Magico più i modificatori pertinenti. Attivazione automatica dopo la Sintonizzazione; restano le normali Prove per attaccare."
+     },
+     {
+      "classe": "altre",
+      "pm": null,
+      "cariche": null,
+      "round": null,
+      "danno_extra": 0,
+      "va": 0,
+      "ammesso": false,
+      "testo": "Altre Classi: l’originale non si usa senza la conversione a NeC (Armamenti 0.74 §7.25)."
+     }
+    ]
+   }
   },
   {
    "id": "cyberarma-verde",
@@ -2635,7 +2767,51 @@
     "due_mani": null
    },
    "focalizzatore_fisso": "verde",
-   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo»."
+   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo».",
+   "uso_per_classe": {
+    "fonte": "Armamenti 0.83 §7.25 (A.265): SnT base 3, Tecnomante 2, Custode 1, Custode costruttore e proprietario 0",
+    "predefinito": "altre",
+    "classi": [
+     {
+      "classe": "Custode",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 1,
+      "testo": "Custode (SnT 1): evoca l’Arma Astrale per 1 PM e 15 Round, includendo l’evocazione nell’Azione del primo attacco, +1 al danno (Maestro d’Arma). Danno base e altri benefici seguono il Grado e i Talenti del Custode (Giocatore §3.9.2)."
+     },
+     {
+      "classe": "Custode costruttore",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 0,
+      "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+      "testo": "Custode costruttore (SnT 0): il Custode che l’ha costruita e la usa come propria arma personale non paga capacità di Sintonizzazione. Per il resto l’impiego è quello del Custode (A.265)."
+     },
+     {
+      "classe": "Tecnomante",
+      "pm": 2,
+      "round": 10,
+      "danno_extra": 0,
+      "va": 0,
+      "sintonizzazione": 2,
+      "testo": "Tecnomante (SnT 2): 1 AzP e 2 PM personali, lama stabile per 10 Round, senza Concentrazione; 1d8 Magico più i modificatori pertinenti. Attivazione automatica dopo la Sintonizzazione; restano le normali Prove per attaccare."
+     },
+     {
+      "classe": "altre",
+      "pm": null,
+      "cariche": null,
+      "round": null,
+      "danno_extra": 0,
+      "va": 0,
+      "ammesso": false,
+      "testo": "Altre Classi: l’originale non si usa senza la conversione a NeC (Armamenti 0.74 §7.25)."
+     }
+    ]
+   }
   },
   {
    "id": "cyberarma-viola",
@@ -2675,7 +2851,51 @@
     "due_mani": null
    },
    "focalizzatore_fisso": "viola",
-   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo»."
+   "_nota": "Lotto 235: uno dei cinque profili del §7.25 per colore del cristallo focalizzatore. Il danno base 1d8 e il bonus fisso del cristallo stanno nel profilo (§7.25.5); i modificatori personali li aggiunge la scheda. `focalizzatore_fisso` dice il colore senza bisogno che l’esemplare lo dichiari: un esemplare che lo dichiara comunque vince (src/cyberarma.js → bonusFocalizzatore). Prezzo: i 7.500 cr sono il valore indicativo dell’originale (§7.25, A.256) e `non_in_vendita` li tiene come valore e non come listino, perché «ogni esemplare rimane un pezzo unico» e «il valore indicativo non garantisce una vendita: il Direttore stabilisce compratore, disponibilità e prezzo effettivo».",
+   "uso_per_classe": {
+    "fonte": "Armamenti 0.83 §7.25 (A.265): SnT base 3, Tecnomante 2, Custode 1, Custode costruttore e proprietario 0",
+    "predefinito": "altre",
+    "classi": [
+     {
+      "classe": "Custode",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 1,
+      "testo": "Custode (SnT 1): evoca l’Arma Astrale per 1 PM e 15 Round, includendo l’evocazione nell’Azione del primo attacco, +1 al danno (Maestro d’Arma). Danno base e altri benefici seguono il Grado e i Talenti del Custode (Giocatore §3.9.2)."
+     },
+     {
+      "classe": "Custode costruttore",
+      "pm": 1,
+      "round": 15,
+      "danno_extra": 1,
+      "va": 0,
+      "sintonizzazione": 0,
+      "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+      "testo": "Custode costruttore (SnT 0): il Custode che l’ha costruita e la usa come propria arma personale non paga capacità di Sintonizzazione. Per il resto l’impiego è quello del Custode (A.265)."
+     },
+     {
+      "classe": "Tecnomante",
+      "pm": 2,
+      "round": 10,
+      "danno_extra": 0,
+      "va": 0,
+      "sintonizzazione": 2,
+      "testo": "Tecnomante (SnT 2): 1 AzP e 2 PM personali, lama stabile per 10 Round, senza Concentrazione; 1d8 Magico più i modificatori pertinenti. Attivazione automatica dopo la Sintonizzazione; restano le normali Prove per attaccare."
+     },
+     {
+      "classe": "altre",
+      "pm": null,
+      "cariche": null,
+      "round": null,
+      "danno_extra": 0,
+      "va": 0,
+      "ammesso": false,
+      "testo": "Altre Classi: l’originale non si usa senza la conversione a NeC (Armamenti 0.74 §7.25)."
+     }
+    ]
+   }
   }
  ]
 }

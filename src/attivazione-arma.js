@@ -114,3 +114,41 @@ export function testoAttivazione(def, scheda, sessione, uid) {
       : costo && uso.round ? `${costo} · ${uso.round} Round` : null,
   };
 }
+
+/**
+ * Lotto 261: che cosa dà la lama finché è manifestata, in parole: i tre bonus del cristallo (§7.25.5, A.308), una volta
+ * ciascuno. Vuoto se l'arma non ne ha (Classe che non li riceve, colore senza numero).
+ */
+export function bonusDellaLama(arma) {
+  const f = arma?.focalizzatore;
+  if (!f || f.custode) return [];
+  const segno = (n) => (n > 0 ? `+${n}` : `${n}`);
+  return [
+    f.va ? `${segno(f.va)} VA d'attacco` : null,
+    f.parata ? `${segno(f.parata)} VA di parata` : null,
+    f.danno ? `${segno(f.danno)} al danno` : null,
+  ].filter(Boolean);
+}
+
+/** «Termina»: la frase che dice che cosa si è tolto. I PM spesi non tornano mai (A.158). */
+export function fraseTermina(arma) {
+  const b = bonusDellaLama(arma);
+  return `${arma?.nome ?? 'L’arma'}: lama terminata${b.length ? `, tolti ${b.join(', ')}` : ''}. I PM e le cariche spesi non tornano.`;
+}
+
+/**
+ * Le armi la cui durata è finita passando dal Round `da` al Round `a` (`sessione.attivazioniArmi` com'era a `da`).
+ * Restituisce gli uid, ordinati. Non modifica niente: l'attivazione scaduta sparisce da sé nell'allineamento.
+ */
+export function armiScadute(sessione, da, a) {
+  const mappa = isOggetto(sessione?.attivazioniArmi) ? sessione.attivazioniArmi : {};
+  const out = [];
+  for (const [uid, x] of Object.entries(mappa)) {
+    if (!isOggetto(x) || !Number.isInteger(x.round) || x.round < 1) continue;
+    const dal = Number.isInteger(x.dal) && x.dal >= 1 ? x.dal : 1;
+    const prima = dal + x.round - da > 0;
+    const dopo = dal + x.round - a > 0;
+    if (prima && !dopo) out.push(uid);
+  }
+  return out.sort();
+}

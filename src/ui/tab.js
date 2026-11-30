@@ -830,6 +830,18 @@ function piRigaInventario(ctx, r) {
 }
 
 /**
+ * Lotto 261: «Attiva» / «Termina» di un'arma a durata (CyberArma) anche nell'Inventario, dalla stessa funzione della
+ * tab Combattimento e della scheda in Artefatti: tre viste di un'attivazione sola (sessione.attivazioniArmi[uid]),
+ * mai tre attivazioni. Fuori dal deposito comune e solo per le armi che si attivano.
+ */
+function attivazioneRigaInventario(ctx, r) {
+  if (r.deposito || r.fuoriCatalogo || !['arma_ravvicinata', 'arma_distanza'].includes(r.tipo)) return null;
+  const a = (ctx.tab.scheda.equipaggiamento?.armi ?? []).find((x) => x.uid === r.uid && !x.moduloDi);
+  if (!a?.usoPerClasse) return null;
+  return h('div', { class: 'pi-voce attivazione-inventario' }, attivazioneArmaUi(ctx, a));
+}
+
+/**
  * Comandi di tavolo nella riga dell'Inventario (docs/layout-sd.md, pezzo 3): condizione dell'arma
  * (A.49, §5.17), caricatori pieni di riserva delle armi a distanza (§7.20.2) e applicazioni dei kit
  * sanitari (§7.19). In Combattimento si vedono soltanto; «Ricarica» resta là.
@@ -1085,7 +1097,7 @@ function tabInventario(ctx) {
       renderEquipaggiamento({
         dati: ctx.dati, voci: ctx.scelte.equipaggiamento, ui: ctx.ui,
         aggiorna: ctx.azioni.equipaggiamento, ridisegna: ctx.azioni.ridisegna,
-        inventario: true, rigaExtra: (r) => [piRigaInventario(ctx, r), tavoloRigaInventario(ctx, r)],
+        inventario: true, rigaExtra: (r) => [piRigaInventario(ctx, r), tavoloRigaInventario(ctx, r), attivazioneRigaInventario(ctx, r)],
         compra: ctx.azioni.compra, crediti: ctx.sessione.crediti, storico: ctx.azioni.storico,
         // S33: in modalità master «gratis (dato dal DdG)»
         gratis: ctx.master?.gratis ?? null,
@@ -3890,6 +3902,8 @@ function tabArtefatti(ctx) {
         h('strong', {}, 'Attivazione: '), `+${def.attivazione.danno_extra} ${def.attivazione.natura}${def.attivazione.anche ? ` e ${def.attivazione.anche}` : ''} al danno del colpo`) : null,
       !arma && !prot && (r?.tipo === 'arma_ravvicinata' || r?.tipo === 'arma_distanza' || ['armatura', 'scudo'].includes(r?.tipo))
         ? h('p', { class: 'nota' }, 'Non è in mano né indossato: i suoi effetti non contano ora.') : null,
+      // lotto 261: l'arma che si attiva (CyberArma) è la stessa dell'Inventario e del Combattimento, non una copia
+      arma?.usoPerClasse ? h('p', { class: 'nota attivazione-artefatti' }, h('strong', {}, 'Lama'), attivazioneArmaUi(ctx, arma)) : null,
       attivazioneInfusaUi(ctx, x, r, riserva, { conPulsante: true }),
       attivazioneArtefattoUi(ctx, x, r, riserva),
       attivazioneLungaUi(ctx, x, r, riserva),

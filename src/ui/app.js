@@ -58,6 +58,7 @@ import { renderGiocatori } from './mappa/giocatori.js';
 import { creaAllarme } from './allarme.js';
 import { renderGuidaMappa } from './guida.js';
 import { avviso, avvisoErrore } from './avvisi.js';
+import { armiScadute, fraseTermina } from '../attivazione-arma.js';
 import { mandaIstantanea } from './salvataggio.js';
 import { controlloInUso } from './ridisegno.js';
 import { urlMuovi, alRound, collegamentoScontro, tecnicheScadute, statiScaduti, durateCarta, testoDurata, idPg } from '../round-scontro.js';
@@ -667,6 +668,20 @@ const inScheda = () => !!stato.id && new RegExp(`^#/p/${stato.id}(?:/t/\\w+)?$`)
 const fotoStatoApp = () => fotografia({ sessione: stato.sessione, calendario: stato.calendario, scelte: stato.scelte, livelli: stato.livelli });
 const nomeStato = (id) => stato.dati.regole.stati?.elenco?.find((s) => s.id === id)?.nome ?? id;
 
+/** Le armi della scheda (calcolate adesso): per dare un nome alla lama che termina o scade (lotto 261). */
+function armiDellaScheda() {
+  try { return preparaTab(personaggio(), stato.dati, { sessione: stato.sessione }).scheda.equipaggiamento?.armi ?? []; }
+  catch { return []; } // il nome è un di più: l'avviso parte lo stesso, con la frase generica
+}
+
+/** Lotto 261: «Lama di X: durata finita» per le armi la cui attivazione scade passando dal Round `da` al Round `a`. */
+function lamaScaduta(sessione, da, a) {
+  const uids = armiScadute(sessione, da, a);
+  if (!uids.length) return [];
+  const armi = armiDellaScheda();
+  return uids.map((uid) => `lama di ${armi.find((x) => x.uid === uid)?.nome ?? 'un’arma'} (durata finita: i bonus non contano più)`);
+}
+
 /** Indicatore in testa alla scheda: si aggiorna sul posto, senza ridisegnare. */
 function mostraCollegamento(nuovo) {
   if (stato.collegamento.stato === nuovo) return;
@@ -789,7 +804,7 @@ async function aggiornaRoundScontro() {
     stato.roundFinale = null;
     avviso(`Sei nello scontro «${coll.nome}»: il Round lo fa avanzare il master dalla plancia (Round ${coll.round}).`, { tipo: 'info', chiave: 'round-scontro' });
   } else if (prima && coll && coll.round !== prima.round) {
-    const scadute = [...tecnicheScadute(alRound(stato.sessione, prima.round), prima.round, coll.round, dati), ...statiScaduti(prima, coll)];
+    const scadute = [...tecnicheScadute(alRound(stato.sessione, prima.round), prima.round, coll.round, dati), ...statiScaduti(prima, coll), ...lamaScaduta(stato.sessione, prima.round, coll.round)];
     avviso([`Round ${coll.round} (dallo scontro).`, scadute.length ? `Scadut${scadute.length === 1 ? 'a' : 'e'}: ${scadute.join(', ')}.` : null].filter(Boolean), { tipo: scadute.length ? 'ok' : 'info', chiave: 'round-scontro' });
   } else if (prima && !coll) {
     stato.roundFinale = { id: stato.id, round: prima.round };
@@ -2527,7 +2542,14 @@ function renderSchedaInterna({ mantieniScorrimento = false } = {}) {
         if (!nuova) { stato.messaggioScheda = { tipo: 'attenzione', testo: 'Attivazione non possibile: controlla PM o cariche.' }; renderScheda({ mantieniScorrimento: true }); return; }
         cambiaSessione(nuova);
       },
-      terminaArma: (uid) => { const n = terminaArmaSessione(stato.sessione, uid, massimi); if (n) cambiaSessione(n); },
+      terminaArma: (uid) => {
+        const n = terminaArmaSessione(stato.sessione, uid, massimi);
+        if (!n) return;
+        // lotto 261: dice che cosa si è tolto (la lama e i suoi bonus); i PM e le cariche spesi non tornano
+        const arma = armiDellaScheda().find((x) => x.uid === uid);
+        cambiaSessione(n);
+        avviso(fraseTermina(arma), { tipo: 'ok', chiave: `lama-${uid}` });
+      },
       // A.159: «−1» al contatore di Morente (nuove Ferite fuori scontro, o il master che lo scala a mano)
       scalaMorente: (n = 1) => {
         const nuova = scalaMorente(stato.sessione, n, massimi, dati);
@@ -2690,7 +2712,7 @@ function renderSchedaInterna({ mantieniScorrimento = false } = {}) {
         if (stato.scontroPg) return;
         const prima = stato.sessione;
         const dopo = nuovoRoundSessione(prima, massimi);
-        const scadute = tecnicheScadute(prima, prima.round ?? 1, dopo.round, dati);
+        const scadute = [...tecnicheScadute(prima, prima.round ?? 1, dopo.round, dati), ...lamaScaduta(prima, prima.round ?? 1, dopo.round)];
         if (scadute.length) avviso(`Round ${dopo.round}. Scadut${scadute.length === 1 ? 'a' : 'e'}: ${scadute.join(', ')}.`, { chiave: 'round-scheda' });
         cambiaSessione(dopo);
       },

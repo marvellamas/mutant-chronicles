@@ -256,6 +256,111 @@
         "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
         "fonte": "Armamenti 0.83 §7.25; Magia 1.17 §§24.1–24.2 (A.265)"
       }
+    },
+    {
+      "rif": "armi:cyberarma-bianca",
+      "tipologia": "Armi",
+      "potenza": "Rara",
+      "sintonizzazione": 3,
+      "sintonizzazione_per_classe": {
+        "Tecnomante": 2,
+        "Custode": 1
+      },
+      "sintonizzabile": true,
+      "proprieta_attive": true,
+      "snt_per_impiego": true,
+      "grado": "III",
+      "sintonizzazione_costruttore": {
+        "classe": "Custode",
+        "snt": 0,
+        "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+        "fonte": "Armamenti 0.83 §7.25; Magia 1.17 §§24.1–24.2 (A.265)"
+      },
+      "_nota": "Lotto 261: stessa SnT per impiego dell’originale (A.265). Le cinque voci per colore (lotto 235) sono la CyberArma «com’è» con un cristallo: la riga è quella di `armi:cyberarma`, senza la sua domanda aperta."
+    },
+    {
+      "rif": "armi:cyberarma-rossa",
+      "tipologia": "Armi",
+      "potenza": "Rara",
+      "sintonizzazione": 3,
+      "sintonizzazione_per_classe": {
+        "Tecnomante": 2,
+        "Custode": 1
+      },
+      "sintonizzabile": true,
+      "proprieta_attive": true,
+      "snt_per_impiego": true,
+      "grado": "III",
+      "sintonizzazione_costruttore": {
+        "classe": "Custode",
+        "snt": 0,
+        "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+        "fonte": "Armamenti 0.83 §7.25; Magia 1.17 §§24.1–24.2 (A.265)"
+      },
+      "_nota": "Lotto 261: stessa SnT per impiego dell’originale (A.265). Le cinque voci per colore (lotto 235) sono la CyberArma «com’è» con un cristallo: la riga è quella di `armi:cyberarma`, senza la sua domanda aperta."
+    },
+    {
+      "rif": "armi:cyberarma-blu",
+      "tipologia": "Armi",
+      "potenza": "Rara",
+      "sintonizzazione": 3,
+      "sintonizzazione_per_classe": {
+        "Tecnomante": 2,
+        "Custode": 1
+      },
+      "sintonizzabile": true,
+      "proprieta_attive": true,
+      "snt_per_impiego": true,
+      "grado": "III",
+      "sintonizzazione_costruttore": {
+        "classe": "Custode",
+        "snt": 0,
+        "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+        "fonte": "Armamenti 0.83 §7.25; Magia 1.17 §§24.1–24.2 (A.265)"
+      },
+      "_nota": "Lotto 261: stessa SnT per impiego dell’originale (A.265). Le cinque voci per colore (lotto 235) sono la CyberArma «com’è» con un cristallo: la riga è quella di `armi:cyberarma`, senza la sua domanda aperta."
+    },
+    {
+      "rif": "armi:cyberarma-verde",
+      "tipologia": "Armi",
+      "potenza": "Rara",
+      "sintonizzazione": 3,
+      "sintonizzazione_per_classe": {
+        "Tecnomante": 2,
+        "Custode": 1
+      },
+      "sintonizzabile": true,
+      "proprieta_attive": true,
+      "snt_per_impiego": true,
+      "grado": "III",
+      "sintonizzazione_costruttore": {
+        "classe": "Custode",
+        "snt": 0,
+        "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+        "fonte": "Armamenti 0.83 §7.25; Magia 1.17 §§24.1–24.2 (A.265)"
+      },
+      "_nota": "Lotto 261: stessa SnT per impiego dell’originale (A.265). Le cinque voci per colore (lotto 235) sono la CyberArma «com’è» con un cristallo: la riga è quella di `armi:cyberarma`, senza la sua domanda aperta."
+    },
+    {
+      "rif": "armi:cyberarma-viola",
+      "tipologia": "Armi",
+      "potenza": "Rara",
+      "sintonizzazione": 3,
+      "sintonizzazione_per_classe": {
+        "Tecnomante": 2,
+        "Custode": 1
+      },
+      "sintonizzabile": true,
+      "proprieta_attive": true,
+      "snt_per_impiego": true,
+      "grado": "III",
+      "sintonizzazione_costruttore": {
+        "classe": "Custode",
+        "snt": 0,
+        "condizione": "il Custode che ha costruito quell’esemplare e lo usa come propria arma personale",
+        "fonte": "Armamenti 0.83 §7.25; Magia 1.17 §§24.1–24.2 (A.265)"
+      },
+      "_nota": "Lotto 261: stessa SnT per impiego dell’originale (A.265). Le cinque voci per colore (lotto 235) sono la CyberArma «com’è» con un cristallo: la riga è quella di `armi:cyberarma`, senza la sua domanda aperta."
     }
   ],
   "oggetti": [

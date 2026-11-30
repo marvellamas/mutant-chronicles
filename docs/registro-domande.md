@@ -8,6 +8,18 @@
 
 **I numeri che non sono qui sono nel Doc**, perché riguardano Davide o sono lavoro in corso: A.296, da A.299 a A.306, A.312, A.313 e A.314. (La A.311 è qui: l’abbiamo ritirata.)
 
+## Decisioni ricevute per mail il 29/11/2026 — ricevute, in implementazione (lotto 261)
+
+Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo integro, com'è arrivato, sta in [`docs/mail-davide-2026-11-29.md`](mail-davide-2026-11-29.md) (fonte primaria). Sono **ricevute e non ancora applicate** — i lotti dopo — tranne la priorità di quel giorno, la CyberArma Verde di Dimitri («Attiva», lotto 261, `docs/diff-lotto261-2026-11-30.md`). Finché non compaiono nell'E&L restano voci vive del Doc «Per Davide» (sezioni 1–3): la riga qui, con la data e il lotto, si scrive quando l'app le applica.
+
+- **A.299–A.300** licantropi: armatura naturale e attacchi seguono la forma (lupo mannaro AR 2 in animale o ibrida, 0 in umanoide; sciacallo mannaro: morso in animale, pugnale in umanoide, entrambi in ibrida).
+- **A.301** calendario unico del gruppo; i giocatori aggiornano la giornata, il Direttore preme «Giorno successivo»; ultimo contatto di ogni Pietra di Luna e segnalazione dei sette giorni.
+- **A.302–A.303** ogni pubblicazione, anche minima, aumenta la versione e conserva lo stesso documento su Drive; Veicoli v0.25 («Veloce», settore frontale di 180° anche in didascalia).
+- **A.304–A.305** approvati i 22 modelli dei capitoli 16–18 (compatibilmente con le priorità per lunedì); il Direttore assegna i mezzi e i PG che usano lo stesso veicolo di gruppo rimandano allo stesso esemplare; i dieci sistemi di artiglieria compaiono nelle schede dei veicoli che li montano.
+- **A.306** Warden TC: moduli rimovibili 0,5 kg, Non Comune, PS Integrità 12, 4 PI, reperibilità Molto Rara; anche il Cofanetto del Silenzio corazzato Molto Rara.
+- **A.313** le correzioni di Caratteristica aggiornano il VA attuale; i punti spesi ai livelli precedenti restano validi; per i nuovi vale il VA visibile quando si assegnano.
+- **A.314** CyberArma: l'esemplare attuale di Dimitri usa 2 PM personali per 10 round; conversioni alternative = riserva da 10 CM del colore del focalizzatore o NeC rosso da 5 cariche; ogni CM o carica intera alimenta la lama per 10 round consecutivi (autonomia 100 o 50 round).
+
 ## Le domande, una riga per numero
 
 | N. | Oggetto | Risposta del | Applicata | Lotto |
