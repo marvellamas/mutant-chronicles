@@ -57,7 +57,7 @@ test('catalogo: originale, riserva Verde da 5 CM e conversione a NEC (Armamenti 
   // lotto 171: riserva interna Verde da 5 CM (era la batteria da 10 PM), SnT 2
   const b = arma('cyberarma-batteria-verde');
   assert.equal(b.munizioni, undefined);
-  assert.deepEqual([blocco('armi:cyberarma-batteria-verde').contenitore.capacita_cm, blocco('armi:cyberarma-batteria-verde').contenitore.energia, blocco('armi:cyberarma-batteria-verde').sintonizzazione], [5, 'Verde', 3]);
+  assert.deepEqual([blocco('armi:cyberarma-batteria-verde').contenitore.capacita_cm, blocco('armi:cyberarma-batteria-verde').contenitore.energia, blocco('armi:cyberarma-batteria-verde').sintonizzazione], [10, 'Verde', 3]);
   assert.equal(b.costo_modifica, 3000);
   // conversione a NeC: qualsiasi Classe, 1 carica, 10 Round, SnT 3
   const n = arma('cyberarma-nec');
@@ -65,7 +65,8 @@ test('catalogo: originale, riserva Verde da 5 CM e conversione a NEC (Armamenti 
   assert.deepEqual([u.nec, u.round, u.sintonizzazione], [1, 10, 3]);
   assert.equal(testoAttivazione(n, { classi: [{ nome: 'Assaltatore' }] }, {}, 'x').costo, '1 carica NEC');
   // A.237: il NEC Rosso da 10 cariche è l'alimentazione della conversione
-  assert.deepEqual([n.alimentazione.nec, n.alimentazione.usi], ['nec:nec-rosso-10', 10]);
+  // A.314 (29/11): la capacità della conversione è 5 cariche; il riferimento al NEC Rosso 10 resta (nessun Rosso da 5 nel catalogo)
+  assert.deepEqual([n.alimentazione.nec, n.alimentazione.usi], ['nec:nec-rosso-10', 5]);
   assert.equal(blocco('armi:cyberarma-nec').sintonizzazione, 3);
 });
 

@@ -77,13 +77,13 @@ test('rif. 05: ogni opzione dice che cosa si perde, prima di essere scelta', () 
   assert.match(applicaAlimentazioneEsemplare({ rif: 'armi:spada-lunga' }, 'nec', dati).errore, /Non è una CyberArma/);
 });
 
-test('A.314 non si risolve: la capacità è quella dei dati e la riga dice che aspetta', () => {
-  // nel rapporto Davide scrive «CM verde da 10 o NeC rosso da 5»; i dati hanno 5 CM (lotto 171) e 10 cariche
-  // di NeC (A.237), cioè i numeri scambiati, e sono due sue decisioni precedenti.
-  assert.deepEqual(capacitaConversione('riserva_cm', dati), { n: 5, unita: 'CM', rif: 'armi:cyberarma-batteria-verde', attesa: 'A.314' });
-  assert.deepEqual(capacitaConversione('nec', dati), { n: 10, unita: 'cariche', rif: 'armi:cyberarma-nec', attesa: 'A.314' });
+test('A.314 (lotto 262): la capacità della conversione è 10 CM o 5 cariche, e nessuna riga dice più che aspetta', () => {
+  // Davide, mail del 29/11: «una riserva da 10 CM … o un NeC rosso da 5 cariche»; i dati avevano i due numeri scambiati.
+  assert.deepEqual(capacitaConversione('riserva_cm', dati), { n: 10, unita: 'CM', rif: 'armi:cyberarma-batteria-verde' });
+  assert.deepEqual(capacitaConversione('nec', dati), { n: 5, unita: 'cariche', rif: 'armi:cyberarma-nec' });
   const convertita = applicaAlimentazioneEsemplare(dimitri(), 'riserva_cm', dati).voce;
-  assert.match(rigaAlimentazione(convertita, dati).testo, /capacità 5 CM \(in attesa della A\.314\)/);
+  assert.match(rigaAlimentazione(convertita, dati).testo, /capacità 10 CM/);
+  assert.doesNotMatch(rigaAlimentazione(convertita, dati).testo, /in attesa/);
 });
 
 test('rif. 05: la forma libera è una proprietà da Custode, e il limite non impedisce di attivare la lama', () => {
@@ -134,6 +134,6 @@ test('rif. 05: la conversione sopravvive al salvataggio (il guasto che la prova 
     assert.match(ultima.dopo, /CM|NeC/, 'e a che cosa è passata');
     // riletta, la riga dell'arma dice la fonte nuova: è quello che si vede sulla carta dell'arma impugnata
     assert.match(rigaAlimentazione(salvata, dati, {}).testo, /Riserva interna di CM|Conversione a NeC/);
-    assert.match(rigaAlimentazione(salvata, dati, {}).testo, /in attesa della A\.314/, 'la capacità aspetta la A.314');
+    assert.match(rigaAlimentazione(salvata, dati, {}).testo, /capacità (10 CM|5 cariche)/, 'A.314: la capacità è dichiarata');
   }
 });

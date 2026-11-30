@@ -2407,7 +2407,7 @@ function alimentazioneUi(ctx, a) {
     const esito = applicaAlimentazioneEsemplare(voce, o.id, ctx.dati, { quando: new Date().toISOString(), da: 'Modifica master', motivo: null });
     if (esito.errore) { await informa({ titolo: 'Alimentazione', testo: esito.errore }); return; }
     const perde = o.perde.length ? `Si perdono ${o.perde.join(' e ')} (A.251), e una SIN non le ripristina (A.309). ` : '';
-    const cap = o.capacita ? `Capacità dichiarata dai dati: ${o.capacita.n} ${o.capacita.unita}, in attesa della ${o.capacita.attesa}. ` : '';
+    const cap = o.capacita ? `Capacità: ${o.capacita.n} ${o.capacita.unita} (A.314). ` : '';
     const ok = await chiedi({
       titolo: `Alimentazione di ${a.nome}`,
       testo: `L'alimentazione passa ${ora ? `da «${ora.nome}» ` : ''}a «${o.nome}». ${perde}${o.consumo?.testo ? `Consumo: ${o.consumo.testo} (A.260). ` : ''}${cap}È lo stesso esemplare: restano nome, Integrità e storico, e non nasce una seconda arma. La riga resta nello storico.`,
@@ -2431,7 +2431,7 @@ function alimentazioneUi(ctx, a) {
     // lotto 251: un pulsante spento dice perché, e il motivo si deve VEDERE — su un tablet il suggerimento non esiste
     scelto ? null : h('small', { class: 'nota' }, ' Prima scegli un’alimentazione.'),
     h('br'), h('small', { class: 'sigla' }, 'Opzione di questo esemplare (A.309): non si compra niente, e nome, Integrità e storico restano.'),
-    ...opzioni.filter((o) => o.conversione).map((o) => h('small', { class: 'nota' }, ` · ${o.nome}: ${o.capacita ? `${o.capacita.n} ${o.capacita.unita} (in attesa della ${o.capacita.attesa})` : 'capacità non dichiarata'}`)));
+    ...opzioni.filter((o) => o.conversione).map((o) => h('small', { class: 'nota' }, ` · ${o.nome}: ${o.capacita ? `${o.capacita.n} ${o.capacita.unita}` : 'capacità non dichiarata'}`)));
 }
 /**
  * A.158: attivazione a Round di un'arma (CyberArma, Armamenti §7.25). Costo e durata sono quelli della Classe

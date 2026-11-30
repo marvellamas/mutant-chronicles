@@ -24,7 +24,7 @@ import { conManifestazione, manifestazioniDi, sceltaLibera, motivoFormaFissa } f
 import { testoProprieta, condizioneEffetto } from './segnaposto.js';
 import { tipoRiserva, alimentazione as alimentazioneRiserva, fontePerPg } from './fonti.js';
 import { rigaProvenienzaVoce } from './provenienza-catalogo.js';
-import { bonusFocalizzatore, dannoCondizionaleCristallo, condizioneSulBersaglio, dichiarazioneDeiDati, rigaAlimentazione, alimentazioneDellaVoce } from './cyberarma.js';
+import { bonusFocalizzatore, dannoCondizionaleCristallo, condizioneSulBersaglio, dichiarazioneDeiDati, rigaAlimentazione, alimentazioneDellaVoce, usoPerClasseDellaVoce } from './cyberarma.js';
 import { infoPietra, COLORI_PIETRA } from './pietre-di-luna.js';
 
 export const TIPI = ['arma_ravvicinata', 'arma_distanza', 'scudo', 'armatura', 'rinforzo', 'elmetto', 'accessorio', 'munizioni', 'sanitario', 'artefatto', 'impianto', 'altro'];
@@ -1455,7 +1455,7 @@ export function calcolaEquipaggiamento(base, voci, dati) {
       munizioni: d?.munizioni ?? null,
       attivazione: d?.attivazione ?? null, manovre: d?.manovre ?? [], naturaDanno: d?.natura_danno ?? null,
       // A.158: costo, durata e malus dell'attivazione per Classe (CyberArma, src/attivazione-arma.js)
-      usoPerClasse: d?.uso_per_classe ?? null,
+      usoPerClasse: usoPerClasseDellaVoce(o.voce, d, dati),
       // lotto 219: i poteri cromatici di un'arma-Artefatto (Spada dei Tre Riflessi, src/poteri-arma.js)
       poteriArma: d?.poteri_arma ?? null,
       proprieta: proprietaDaMostrare(d), parata, personalizzato: o.personalizzato,

@@ -41,8 +41,8 @@ test('Grado e SnT: la sintonizzazione si conta una volta sola', () => {
   assert.deepEqual([o.potenza, o.grado, o.sintonizzazione], ['Rara', 'III', 3]);
   assert.deepEqual([o.sintonizzazione_costruttore.classe, o.sintonizzazione_costruttore.snt], ['Custode', 0]);
   assert.equal(b.sintonizzazione, 3, 'la SnT base è quella della scala generale, riserva compresa (A.265)');
-  // revisione «Cariche Mistiche» e A.236 (lotto 171): riserva interna Verde da 5 CM, esclusiva dell'arma (non più una Batteria)
-  assert.deepEqual(b.contenitore, { energia: 'Verde', integrato: true, riserva: 'cariche', alimentazione: 'esclusiva', capacita_cm: 5, precedente: { capacita_pm: 10, unita: 'PM', nota: 'CyberArma con batteria Verde' } });
+  // revisione «Cariche Mistiche» e A.236 (lotto 171): riserva interna Verde, esclusiva dell'arma (lotto 262, A.314: 10 CM) (non più una Batteria)
+  assert.deepEqual(b.contenitore, { energia: 'Verde', integrato: true, riserva: 'cariche', alimentazione: 'esclusiva', capacita_cm: 10, precedente: { capacita_pm: 10, unita: 'PM', nota: 'CyberArma con batteria Verde' } });
   // una sola voce di inventario: l'oggetto sta fra le armi e il blocco artefatto lo raggiunge per rif
   assert.equal(infoArtefatto(r('armi:cyberarma-batteria-verde'), dati).sintonizzazione, 3);
 });
@@ -85,7 +85,7 @@ test('«Attacca!»: l’arma attiva mostra costo, durata e Round che restano', (
   assert.equal(statoAttivazioneArma({ ...attiva, round: 13 }, 'c1').attiva, false);
 });
 
-test('«Attiva» del Tecnomante: 1 CM della riserva interna (niente PM personali, A.251), la durata parte dal Round e «Termina» la spegne; riserva da 5 CM', () => {
+test('«Attiva» del Tecnomante: 1 CM della riserva interna (niente PM personali, A.251), la durata parte dal Round e «Termina» la spegne; riserva da 10 CM (A.314)', () => {
   const p = deserializzaPersonaggio(readFileSync(new URL('./fixtures/talenti-vecchi/Dimitri-Orlav_liv6_2026-10-04.json', import.meta.url), 'utf8'));
   const base = normalizza(p.creazione, dati).scelte;
   const voce = { uid: 'c1', rif: 'armi:cyberarma-batteria-verde', stato: 'impugnata', quantita: 1, note: '', sintonizzato: true };
@@ -93,23 +93,23 @@ test('«Attiva» del Tecnomante: 1 CM della riserva interna (niente PM personali
   const scheda = calcolaScheda({ creazione, livelli: p.livelli }, dati);
   const m = massimiSessione(scheda, creazione, dati);
   const s = allineaSessione({ ...inizializzaSessione(m), round: 2 }, m);
-  assert.deepEqual([s.chroma.c1?.pmAttuali, s.chroma.c1?.unita], [5, 'CM'], 'la riserva interna Verde da 5 CM (A.236)');
+  assert.deepEqual([s.chroma.c1?.pmAttuali, s.chroma.c1?.unita], [10, 'CM'], 'la riserva interna Verde da 10 CM (A.314)');
   const uso = usoPerClasse(r('armi:cyberarma-batteria-verde'), classiDi(scheda));
   // Lotto 209 (A.271): la A.251 del 06/11 supera la A.236 — una riserva interna di CM è l'unica alimentazione e i PM personali si perdono; la voce non offre più «oppure 2 PM personali» (tests/cyberarma-a271-209.test.js lo fa fallire se torna).
   assert.deepEqual([uso.classe, uso.cm, uso.pm, uso.round], ['Tecnomante', 1, null, 10]);
   // dalla riserva interna: 1 CM, i PM personali non si toccano
   const conCm = attivaArmaSessione(s, 'c1', uso, m);
-  assert.deepEqual([conCm.chroma.c1.pmAttuali, conCm.pmAttuali], [4, s.pmAttuali]);
+  assert.deepEqual([conCm.chroma.c1.pmAttuali, conCm.pmAttuali], [9, s.pmAttuali]);
   // niente alternativa dei PM personali (A.251): la scheda non la offre, e la seconda attivazione paga ancora la riserva
   assert.equal(testoAttivazione({ uso_per_classe: r('armi:cyberarma-batteria-verde').uso_per_classe }, scheda, s, 'c1').alternativaPm, null);
   const dopo = attivaArmaSessione(s, 'c1', uso, m);
   assert.equal(dopo.pmAttuali, s.pmAttuali, 'i PM personali non si toccano');
-  assert.equal(dopo.chroma.c1.pmAttuali, 4);
+  assert.equal(dopo.chroma.c1.pmAttuali, 9);
   assert.deepEqual(dopo.attivazioniArmi.c1, { dal: 2, round: 10 });
   assert.equal(allineaSessione({ ...dopo, round: 12 }, m).attivazioniArmi, undefined);
   const spenta = terminaArmaSessione(dopo, 'c1', m);
   assert.equal(spenta.attivazioniArmi, undefined);
-  assert.equal(spenta.chroma.c1.pmAttuali, 4, 'il costo resta pagato');
+  assert.equal(spenta.chroma.c1.pmAttuali, 9, 'il costo resta pagato');
 });
 
 test('Custodia del Silenzio (§7.25.1) nel catalogo', () => {

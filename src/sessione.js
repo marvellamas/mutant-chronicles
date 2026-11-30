@@ -1028,9 +1028,12 @@ export function attivaArmaSessione(sessione, uid, uso, m, { forza = false } = {}
   // revisione «Cariche Mistiche» e A.236: la batteria interna della CyberArma, 1 CM; con conPm i PM personali previsti dal profilo
   } else if (uso.cm && !uso.conPm) {
     const c = s.chroma[uid];
-    if (!c) return null;
-    if (c.pmAttuali < uso.cm && !forza) return null;
-    modifica.chroma = { ...s.chroma, [uid]: { ...c, pmAttuali: Math.max(0, c.pmAttuali - uso.cm) } };
+    // lotto 262: una riserva non ancora registrata sull'esemplare convertito non ferma il gioco (come il NEC qui sopra)
+    if (!c) { if (!forza) return null; }
+    else {
+      if (c.pmAttuali < uso.cm && !forza) return null;
+      modifica.chroma = { ...s.chroma, [uid]: { ...c, pmAttuali: Math.max(0, c.pmAttuali - uso.cm) } };
+    }
   } else if (uso.cariche) {
     const c = s.chroma[uid];
     if (!c) return null;

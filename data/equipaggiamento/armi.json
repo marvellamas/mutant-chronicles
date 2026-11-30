@@ -2262,7 +2262,7 @@
     "fonte": "Armamenti 0.74 §7.25.2",
     "testo": "SIN 1: +1 VA alle Prove per colpire con la CyberArma, comprese le Manovre che richiedono quel tiro, soltanto al Tecnomante con interfaccia neurale compatibile, funzionante e collegata. Non aggiunge bonus a Parate, danni o altre Prove; un solo SIN per Prova (§7.15.1)."
    },
-   "_nota_batteria": "Armamenti 0.83 §7.25 e revisione «Cariche Mistiche» (A.236): riserva interna Verde dedicata esclusivamente alla CyberArma, capacità ordinaria 5 CM; «una riserva da 10 CM richiede un progetto specifico». Non paga Incantesimi, altre capacità o altri oggetti e non si converte in PM personali. Per il Tecnomante 1 CM e 1 AzP manifestano l’arma per 10 Round (cinque attivazioni con 5 CM); dopo l’installazione i PM personali e le proprietà del Custode sono perduti (A.251). Ricarica: CM mancanti × 2 × rapporto, quindi 30 PM da vuota a 3:1, 20 a 2:1, 10 a 1:1; con 10 CM i valori raddoppiano. Prezzo indicativo: predisposizione 1.000 cr + riserva 2.000 cr (5 CM) o 4.000 cr (10 CM).",
+   "_nota_batteria": "Armamenti 0.83 §7.25 e revisione «Cariche Mistiche» (A.236): riserva interna Verde dedicata esclusivamente alla CyberArma, capacità ordinaria 5 CM; «una riserva da 10 CM richiede un progetto specifico». Non paga Incantesimi, altre capacità o altri oggetti e non si converte in PM personali. Per il Tecnomante 1 CM e 1 AzP manifestano l’arma per 10 Round (cinque attivazioni con 5 CM); dopo l’installazione i PM personali e le proprietà del Custode sono perduti (A.251). Ricarica: CM mancanti × 2 × rapporto, quindi 30 PM da vuota a 3:1, 20 a 2:1, 10 a 1:1; con 10 CM i valori raddoppiano. Prezzo indicativo: predisposizione 1.000 cr + riserva 2.000 cr (5 CM) o 4.000 cr (10 CM). A.314 (Davide, 29/11/2026): la riserva di conversione dell’esemplare è di 10 CM del colore del focalizzatore (dieci attivazioni, 100 Round); la capacità ordinaria di 5 CM qui sopra è la citazione del manuale e il prezzo indicativo resta quello scritto per 5 e 10 CM.",
    "costo_modifica": 3000,
    "alimentazione_modifiche_rif": {
     "famiglia": "riserva_cm",
@@ -2453,14 +2453,14 @@
     "fonte": "Armamenti 0.74 §7.25.2",
     "testo": "SIN 1: +1 VA alle Prove per colpire con la CyberArma, comprese le Manovre che richiedono quel tiro, soltanto al Tecnomante con interfaccia neurale compatibile, funzionante e collegata. Non aggiunge bonus a Parate, danni o altre Prove; un solo SIN per Prova (§7.15.1)."
    },
-   "_nota_nec": "Armamenti 0.83 §7.25 e A.237: un NeC Rosso compatibile diventa l’unica fonte di alimentazione; ogni attivazione costa 1 AzP e una carica intera e mantiene la manifestazione per 10 Round, quindi un NeC Rosso 10 consente dieci attivazioni. Qualsiasi personaggio può usarla dopo la Sintonizzazione, rispettando competenze e requisiti dell’esemplare. Le conversioni non danno il +1 danno di Maestro d’Arma né i benefici del Custode (A.251). Prezzo indicativo della conversione: 2.000 cr, NeC escluso; un NeC Rosso 10 carico costa 400 cr.",
+   "_nota_nec": "Armamenti 0.83 §7.25 e A.237: un NeC Rosso compatibile diventa l’unica fonte di alimentazione; ogni attivazione costa 1 AzP e una carica intera e mantiene la manifestazione per 10 Round, quindi un NeC Rosso 10 consente dieci attivazioni. Qualsiasi personaggio può usarla dopo la Sintonizzazione, rispettando competenze e requisiti dell’esemplare. Le conversioni non danno il +1 danno di Maestro d’Arma né i benefici del Custode (A.251). Prezzo indicativo della conversione: 2.000 cr, NeC escluso; un NeC Rosso 10 carico costa 400 cr. A.314 (Davide, 29/11/2026): la conversione a NeC è un NeC Rosso da 5 cariche, una carica intera per 10 Round consecutivi (50 Round in tutto); la frase sul NeC Rosso 10 qui sopra è la citazione del manuale e l’oggetto NEC Rosso 10 del catalogo (A.237) non cambia.",
    "costo_modifica": 2000,
    "alimentazione": {
     "nec": "nec:nec-rosso-10",
-    "usi": 10,
+    "usi": 5,
     "unita_usi": "cariche",
-    "descrizione": "NEC Rosso da 10 cariche: una carica per attivazione (1 AzP, 10 Round), non per attacco; la carica residua resta al NEC. Sostituzione e ricarica secondo le regole dei NEC e la A.215. Non converte cariche tecnologiche in PM o in energia mistica.",
-    "paragrafo": "A.237 (Davide, 02/11/2026); Armamenti 0.74 §7.25"
+    "descrizione": "NeC Rosso da 5 cariche (A.314, 29/11/2026): una carica intera per attivazione (1 AzP, 10 Round consecutivi), non per attacco; autonomia totale 50 Round. La carica residua resta al NeC. Sostituzione e ricarica secondo le regole dei NEC e la A.215. Non converte cariche tecnologiche in PM o in energia mistica. Il catalogo NEC ha oggi il Rosso da 1, 3 e 10 cariche e nessun Rosso da 5: il riferimento resta al NEC Rosso 10 (A.237) e la scelta fra i due è di Davide.",
+    "paragrafo": "A.314 (Davide, 29/11/2026); A.237 (02/11/2026); Armamenti 0.74 §7.25"
    },
    "alimentazione_modifiche_rif": {
     "famiglia": "nec",

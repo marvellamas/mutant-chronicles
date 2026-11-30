@@ -182,16 +182,17 @@ test('A.256: i tre prezzi sono la cifra del manuale e coincidono con costo di co
 });
 
 // ─────────────── un valore «da definire» non diventa un numero ───────────────
-test('«da definire» mai come numero: i campi che il manuale non dà non sono nei dati (né 0, né un valore dedotto)', () => {
+test('«da definire» mai come numero — e dal 29/11 (A.306) i valori che Davide ha dato sono nei dati: 0,5 kg, Non comune, PS 12, 4 PI, Molto Rara', () => {
   for (const id of [MOD1, MOD2]) {
     const o = v(id);
-    assert.deepEqual(o.da_definire, ['peso', 'qualita', 'ps_int', 'pi', 'reperibilita']);
-    for (const campo of o.da_definire) assert.ok(o[campo] === undefined || o[campo] === null, `${id}.${campo} è «da definire»: ${o[campo]}`);
+    // A.306 (Davide, mail del 29/11/2026, lotto 262): ciò che il §28.6 lasciava da definire adesso è dichiarato
+    assert.deepEqual([o.peso, o.qualita, o.ps_int, o.pi, o.reperibilita], [0.5, 'Non comune', 12, 4, 'MR'], `${id}: valori della A.306`);
+    assert.equal(o.da_definire, undefined, `${id}: non resta nulla da definire`);
   }
-  assert.deepEqual(v(COF).da_definire, ['reperibilita']);
-  assert.equal(v(COF).reperibilita ?? null, null);
-  // il manuale lo conferma: nei due moduli non c'è né una massa né una Qualità
-  for (const titolo of ['Localizzazione tecnomistica', 'Decontaminazione mistica']) assert.doesNotMatch(blocco(titolo), /\bkg\b|Qualità|PS \d|\d+ PI/, `${titolo}: il manuale non dà peso, Qualità, PS o PI`);
+  assert.equal(v(COF).reperibilita, 'MR', 'il Cofanetto del Silenzio corazzato è Molto Raro (A.306)');
+  assert.equal(v(COF).da_definire, undefined);
+  // il manuale (Magia 1.20 §28.6) resta com'è: nei due moduli non c'è né una massa né una Qualità, e il valore viene dalla mail
+  for (const titolo of ['Localizzazione tecnomistica', 'Decontaminazione mistica']) assert.doesNotMatch(blocco(titolo), /kg|Qualità|PS d|d+ PI/, `${titolo}: il manuale non dà peso, Qualità, PS o PI`);
   // regola generale: in tutto il catalogo, un campo dichiarato «da definire» non ha un valore numerico
   for (const o of cat.oggetti) for (const campo of o.da_definire ?? []) {
     const val = o[campo === 'integrita' ? 'ps_int' : campo];
@@ -199,9 +200,11 @@ test('«da definire» mai come numero: i campi che il manuale non dà non sono n
   }
 });
 
-test('mutante: se un modulo avesse un peso inventato (0 o 5 kg) il test dei «da definire» lo vedrebbe', () => {
-  const o = structuredClone(v(MOD1)); o.peso = 5;
+test('mutante: un campo «da definire» che avesse un valore, o un modulo senza il peso della A.306, il test lo vedrebbe', () => {
+  const o = structuredClone(v(MOD1)); o.da_definire = ['peso']; o.peso = 5;
   assert.throws(() => assert.ok(o[o.da_definire[0]] === undefined || o[o.da_definire[0]] === null));
+  const p = structuredClone(v(MOD1)); p.peso = null;
+  assert.throws(() => assert.deepEqual([p.peso, p.qualita, p.ps_int, p.pi, p.reperibilita], [0.5, 'Non comune', 12, 4, 'MR']));
 });
 
 test('la riga dell’attivazione dei moduli non finisce con «: .» (nessun effetto numerico da scrivere) e quella dei Guanti conserva il suo', async () => {

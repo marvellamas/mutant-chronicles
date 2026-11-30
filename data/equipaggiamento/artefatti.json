@@ -215,7 +215,7 @@
         "integrato": true,
         "riserva": "cariche",
         "alimentazione": "esclusiva",
-        "capacita_cm": 5,
+        "capacita_cm": 10,
         "precedente": {
           "capacita_pm": 10,
           "unita": "PM",
@@ -2939,15 +2939,13 @@
       },
       "costo": 9900,
       "creazione_cr": 2200,
-      "peso": null,
-      "da_definire": [
-        "peso",
-        "qualita",
-        "ps_int",
-        "pi",
-        "reperibilita"
-      ],
-      "_nota_prezzo": "A.256: creazione 2.200 cr (supporto 500 + nucleo da 6 CM 1.200 + reagenti 500) × 3 × coefficiente 1,5 (Non Comune) = 9.900 cr: la cifra del manuale («Vendita indicativa»)."
+      "peso": 0.5,
+      "_nota_prezzo": "A.256: creazione 2.200 cr (supporto 500 + nucleo da 6 CM 1.200 + reagenti 500) × 3 × coefficiente 1,5 (Non Comune) = 9.900 cr: la cifra del manuale («Vendita indicativa»).",
+      "qualita": "Non comune",
+      "ps_int": 12,
+      "pi": 4,
+      "reperibilita": "MR",
+      "_nota_a306": "A.306 (Davide, 29/11/2026): 0,5 kg, Qualità Non comune, PS Integrità 12, 4 PI, Reperibilità Molto Rara; valori che il Magia 1.20 §28.6 lasciava da definire."
     },
     {
       "id": "modulo-esorcizzare-corruzione-12-warden-tc",
@@ -2986,15 +2984,13 @@
       },
       "costo": 37800,
       "creazione_cr": 4200,
-      "peso": null,
-      "da_definire": [
-        "peso",
-        "qualita",
-        "ps_int",
-        "pi",
-        "reperibilita"
-      ],
-      "_nota_prezzo": "A.256: creazione 4.200 cr (supporto/adattamento 1.000 + nucleo da 6 CM 1.200 + reagenti 2.000) × 3 × coefficiente 3 (Molto Rara) = 37.800 cr: la cifra del manuale («Vendita indicativa»)."
+      "peso": 0.5,
+      "_nota_prezzo": "A.256: creazione 4.200 cr (supporto/adattamento 1.000 + nucleo da 6 CM 1.200 + reagenti 2.000) × 3 × coefficiente 3 (Molto Rara) = 37.800 cr: la cifra del manuale («Vendita indicativa»).",
+      "qualita": "Non comune",
+      "ps_int": 12,
+      "pi": 4,
+      "reperibilita": "MR",
+      "_nota_a306": "A.306 (Davide, 29/11/2026): 0,5 kg, Qualità Non comune, PS Integrità 12, 4 PI, Reperibilità Molto Rara; valori che il Magia 1.20 §28.6 lasciava da definire."
     },
     {
       "id": "cofanetto-del-silenzio-corazzato-warden-tc",
@@ -3033,11 +3029,10 @@
         "totale": 4,
         "magica": 0
       },
-      "da_definire": [
-        "reperibilita"
-      ],
       "_nota_prezzo": "A.256: creazione 3.000 cr (supporto 1.000 + infusione passiva 2.000) × 3 × coefficiente 3 (Molto Rara) = 27.000 cr: la cifra del manuale («Vendita indicativa»). Dotazione mistica complessiva del Warden TC 74.700 cr (9.900 + 37.800 + 27.000), compresa nel prezzo arrotondato del veicolo.",
-      "_nota_ar": "Lotto 254 (rif. 07 del collaudo del 25/11/2026): l’AR era scritta come numero mentre le altre 151 voci del catalogo hanno { totale, magica }. Una cosa con due forme: la scheda leggeva `ar.totale` e scriveva «AR undefined». È l’AR del cofanetto (Magia §28.6), non di chi lo porta: la voce è un `artefatto` e non entra fra le protezioni del personaggio."
+      "_nota_ar": "Lotto 254 (rif. 07 del collaudo del 25/11/2026): l’AR era scritta come numero mentre le altre 151 voci del catalogo hanno { totale, magica }. Una cosa con due forme: la scheda leggeva `ar.totale` e scriveva «AR undefined». È l’AR del cofanetto (Magia §28.6), non di chi lo porta: la voce è un `artefatto` e non entra fra le protezioni del personaggio.",
+      "reperibilita": "MR",
+      "_nota_a306": "A.306 (Davide, 29/11/2026): Reperibilità Molto Rara."
     }
   ],
   "fuori_scala": {

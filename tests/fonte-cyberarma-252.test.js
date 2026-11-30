@@ -26,7 +26,8 @@ test('LA CARTA DELL’ARMA DICE LA FONTE: PM personali, riserva di CM, NeC', () 
   // lotto 254: la riga dice anche la capacità dichiarata dai dati e che aspetta la A.314; quello che questo
   // controllo pretende resta lo stesso — senza il valore della sessione non si inventa un numero di cariche.
   assert.match(cm.testo, /cariche di adesso: da registrare|cariche: da registrare/, 'senza il valore della sessione la riga lo dice, non inventa un numero');
-  assert.match(cm.testo, /in attesa della A.314/, 'e la capacità aspetta la A.314, non la scegliamo noi');
+  assert.match(cm.testo, /capacità 10 CM/, 'A.314: la capacità della conversione è 10 CM, dai dati');
+  assert.doesNotMatch(cm.testo, /in attesa/, 'la A.314 è risolta: nessuna riga dice più che aspetta');
 
   const nec = rigaAlimentazione({ rif: 'armi:cyberarma-nec' }, dati);
   assert.match(nec.fonte, /NeC/);

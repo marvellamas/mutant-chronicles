@@ -271,9 +271,9 @@ export function rigaAlimentazione(voce, dati, cariche = null) {
       parti.push(`adesso ${cariche.attuali}${Number.isFinite(cariche.massime) ? ` / ${cariche.massime}` : ''} ${u}`);
       if (consumo?.round) parti.push(`${cariche.attuali * consumo.round} Round con queste`);
     } else {
-      // lotto 254: dove la sessione non ha il valore si dice la capacità dichiarata dai dati, e che aspetta la A.314
+      // lotto 254: dove la sessione non ha il valore si dice la capacità dichiarata dai dati, (A.314: 10 CM, 5 cariche)
       const cap = capacitaConversione(stato.conversione, dati);
-      parti.push(cap ? `capacità ${cap.n} ${cap.unita} (in attesa della ${cap.attesa}) · cariche di adesso: da registrare` : 'cariche: da registrare');
+      parti.push(cap ? `capacità ${cap.n} ${cap.unita} · cariche di adesso: da registrare` : 'cariche: da registrare');
     }
   }
   return { testo: parti.join(' · '), fonte: fam ? fam.nome : 'PM personali', conversione: stato.conversione ?? null, round: consumo?.round ?? null };
@@ -286,11 +286,11 @@ export function rigaAlimentazione(voce, dati, cariche = null) {
  * `armi:cyberarma-nec`): quelle voci restano nei dati come **portatrici del profilo convertito**, non come articoli
  * da comprare (A.309: «Nessuna voce aggiuntiva per originale, CM, NeC o SIN»). La capacità si legge da lì.
  *
- * **La A.314 non si risolve qui.** Nel rapporto di collaudo Davide scrive «CM verde da 10 o NeC rosso da 5»; i dati
- * hanno 5 CM (revisione delle Cariche Mistiche del 02/11) e 10 cariche di NeC (A.237), cioè i due numeri scambiati, e
- * sono due sue decisioni precedenti. Si mostra il numero dei dati e si dice che la capacità aspetta la A.314:
- * scegliere fra due risposte sue non è una cosa che facciamo noi.
- * @returns {{ n, unita, rif, attesa }} oppure null
+ * **A.314 (Davide, mail del 29/11/2026, lotto 262): 10 CM e 5 cariche.** Nel rapporto di collaudo i dati avevano i due
+ * numeri scambiati (5 CM, 10 cariche); Davide ha deciso: una riserva da 10 CM del colore del focalizzatore o un NeC
+ * rosso da 5 cariche, ciascuna CM o carica intera per 10 Round consecutivi (100 o 50 Round in tutto). I numeri stanno
+ * nei dati (la voce portatrice) e **qui non si scrive nessun numero**: chi li cambia di nuovo li cambia lì.
+ * @returns {{ n, unita, rif }} oppure null
  */
 export function capacitaConversione(id, dati) {
   const fam = famigliaAlimentazione(id, dati);
@@ -298,9 +298,9 @@ export function capacitaConversione(id, dati) {
   const def = vocePerRif(fam.voce, dati);
   // la riserva di CM di una voce-Artefatto sta nel suo blocco di artefatti.json, non nella voce dell’arma
   const cm = bloccoArtefatto(fam.voce, dati)?.contenitore?.capacita_cm ?? def?.contenitore?.capacita_cm;
-  if (Number.isFinite(cm)) return { n: cm, unita: 'CM', rif: fam.voce, attesa: 'A.314' };
+  if (Number.isFinite(cm)) return { n: cm, unita: 'CM', rif: fam.voce };
   const usi = def?.alimentazione?.usi;
-  if (Number.isFinite(usi)) return { n: usi, unita: def.alimentazione?.unita_usi ?? 'cariche', rif: fam.voce, attesa: 'A.314' };
+  if (Number.isFinite(usi)) return { n: usi, unita: def.alimentazione?.unita_usi ?? 'cariche', rif: fam.voce };
   return null;
 }
 
@@ -313,6 +313,25 @@ export function capacitaConversione(id, dati) {
  * una SIN non le ripristina). Avvisa e lascia procedere: la scelta è del Direttore, non dell'app.
  * @returns [{ id, nome, attiva, conversione, perde, testo, capacita, consumo }]
  */
+/**
+ * **L'uso (costo e durata) di una voce, secondo la fonte che ha installata** (lotto 262, A.314).
+ *
+ * `uso_per_classe` sta nei dati della voce di catalogo ed è quello dell'originale: 2 PM personali per 10 Round per il
+ * Tecnomante. Una CyberArma convertita a riserva di CM o a NeC non si accende più con i PM personali (A.251): la sua
+ * fonte è la conversione, e il costo giusto è quello della voce che porta il profilo convertito (1 CM, o 1 carica
+ * intera, per 10 Round). Senza questo la scheda di un'arma convertita avrebbe continuato a offrire «Attiva (−2 PM)».
+ * Un esemplare a PM personali, e ogni voce che non è una CyberArma, restano com'erano (Dimitri non cambia).
+ * @returns l'`uso_per_classe` da mostrare e da pagare, o null
+ */
+export function usoPerClasseDellaVoce(voce, def, dati) {
+  const proprio = def?.uso_per_classe ?? null;
+  if (!eCyberArma(voce)) return proprio;
+  const stato = alimentazioneDellaVoce(voce, dati);
+  if (!stato.conversione) return proprio;
+  const fam = famigliaAlimentazione(stato.conversione, dati);
+  return (fam?.voce ? vocePerRif(fam.voce, dati)?.uso_per_classe : null) ?? proprio;
+}
+
 export function opzioniEsemplare(voce, dati) {
   if (!regoleAlimentazione(dati) || !eCyberArma(voce)) return [];
   const stato = alimentazioneDellaVoce(voce, dati);

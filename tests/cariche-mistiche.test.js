@@ -54,7 +54,7 @@ test('dati: quali riserve passano alle CM, quali restano in PM; il validatore lo
     'armi_corporative:bordone-templare': [5, 'Rosso', 5], 'armi_corporative:spada-vindicator': [5, 'Rosso', 5],
     'armi_corporative:spada-deliverer': [5, 'Rosso', 5], 'armi_corporative:lancia-castigator': [5, 'Rosso', 5],
     'armi_corporative:lama-demontooth': [5, 'Rosso', 5], 'scudi:scudo-delle-guardie-sacre': [5, 'Rosso', 5],
-    'armi:cyberarma-batteria-verde': [5, 'Verde', 10],
+    'armi:cyberarma-batteria-verde': [10, 'Verde', 10],
     // lotto 173: l'Anello con Rigenerazione 9 nasce in CM (configurazione del 02/11/2026), senza una capacità di prima
     'artefatti:anello-di-rigenerazione-9': [5, 'Verde', undefined],
     // lotto 231: i due moduli del Warden TC (Magia 1.20 §28.6): 6 CM Verdi ciascuno, senza capacità di prima
@@ -103,11 +103,11 @@ test('i Guanti con le CM: usati fino a scaricarli (Pugno 1, Getto 3, Doppio 6) e
   assert.equal(6 * pmPerGruppo(c, 3, dati), 36);
 });
 
-test('la batteria della CyberArma: 5 CM esclusive, 1 CM per 10 Round, nessuna alternativa dei PM personali (A.236, A.251)', () => {
+test('la batteria della CyberArma: 10 CM esclusive (A.314), 1 CM per 10 Round, nessuna alternativa dei PM personali (A.236, A.251)', () => {
   const vb = voce('cb', 'armi:cyberarma-batteria-verde', 'impugnata');
   const di = pg(FILE_DIMITRI, { equip: (e) => [...e, vb] });
   const c = di.scheda.equipaggiamento.contenitori.find((x) => x.uid === 'cb');
-  assert.deepEqual([c.unita, c.capacita, c.energia, c.riserva, c.alimentazione, c.fontePg], ['CM', 5, 'Verde', 'cariche', 'esclusiva', false]);
+  assert.deepEqual([c.unita, c.capacita, c.energia, c.riserva, c.alimentazione, c.fontePg], ['CM', 10, 'Verde', 'cariche', 'esclusiva', false]);
   // non paga Incantesimi (A.236): non è fra le fonti di «Lancia!»
   const inc = dati.incantesimi.incantesimi.find((i) => i.macrofamiglia === 'Spirituale');
   assert.ok(!contenitoriLancio({ scheda: di.scheda, sessione: di.sessione }, inc).some((x) => x.uid === 'cb'));
@@ -116,9 +116,9 @@ test('la batteria della CyberArma: 5 CM esclusive, 1 CM per 10 Round, nessuna al
   // Lotto 209 (A.271): la A.251 del 06/11 supera la A.236 — una riserva interna di CM è l'unica alimentazione e i PM personali si perdono; la voce non offre più «oppure 2 PM personali» (tests/cyberarma-a271-209.test.js lo fa fallire se torna).
   assert.deepEqual([uso.classe, uso.cm, uso.pm, uso.round], ['Tecnomante', 1, null, 10]);
   let s = { ...di.sessione, round: 1 };
-  for (let i = 0; i < 5; i++) { s = attivaArmaSessione({ ...s, attivazioniArmi: {} }, 'cb', uso, di.m); assert.ok(s, `attivazione ${i + 1}`); }
+  for (let i = 0; i < 10; i++) { s = attivaArmaSessione({ ...s, attivazioniArmi: {} }, 'cb', uso, di.m); assert.ok(s, `attivazione ${i + 1}`); }
   assert.deepEqual([s.chroma.cb.pmAttuali, s.pmAttuali], [0, di.sessione.pmAttuali]);
-  assert.equal(attivaArmaSessione({ ...s, attivazioniArmi: {} }, 'cb', uso, di.m), null, 'la sesta non c’è: avviso e «Procedi comunque»');
+  assert.equal(attivaArmaSessione({ ...s, attivazioniArmi: {} }, 'cb', uso, di.m), null, 'l’undicesima non c’è: avviso e «Procedi comunque»');
   // niente alternativa dei PM personali (A.251): a riserva vuota l'arma non si accende con i PM, e la scheda non offre il pulsante
   const t = testoAttivazione({ uso_per_classe: uso ? dati.equipaggiamento.file.armi.oggetti.find((o) => o.id === 'cyberarma-batteria-verde').uso_per_classe : null }, di.scheda, di.sessione, 'cb');
   assert.deepEqual([t.costo, t.alternativaPm], ['1 CM', null]);
@@ -214,13 +214,13 @@ test('A.237: la CyberArma convertita consuma una carica del NEC collegato per at
   const di = pg(FILE_DIMITRI, { equip: (e) => [...e, vn] });
   const chiave = Object.keys(di.m.nec).find((k) => k === 'cn' || k.startsWith('cn#'));
   assert.ok(chiave, 'il NEC Rosso da 10 cariche ha il suo contatore');
-  assert.equal(di.m.nec[chiave], 10);
+  assert.equal(di.m.nec[chiave], 5, 'A.314: NeC da 5 cariche');
   const uso = usoPerClasse(dati.equipaggiamento.file.armi.oggetti.find((o) => o.id === 'cyberarma-nec'), classiDi(di.scheda));
   const s1 = attivaArmaSessione({ ...di.sessione, round: 1 }, 'cn', uso, di.m);
-  assert.deepEqual([s1.nec[chiave], s1.pmAttuali], [9, di.sessione.pmAttuali]);
+  assert.deepEqual([s1.nec[chiave], s1.pmAttuali], [4, di.sessione.pmAttuali]);
   assert.equal(s1.chroma.cn, undefined, 'nessuna CM: le cariche tecnologiche non sono energia mistica');
   // la carica residua si conserva da una sessione all'altra
-  assert.equal(allineaSessione(s1, di.m).nec[chiave], 9);
+  assert.equal(allineaSessione(s1, di.m).nec[chiave], 4);
   // a 0 cariche non si attiva (avviso), con «Procedi comunque» resta a 0
   const vuoto = modificaSessione(s1, { nec: { ...s1.nec, [chiave]: 0 } }, di.m);
   assert.equal(attivaArmaSessione({ ...vuoto, attivazioniArmi: {} }, 'cn', uso, di.m), null);
