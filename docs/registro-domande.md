@@ -8,7 +8,7 @@
 
 **I numeri che non sono qui sono nel Doc**, perché riguardano Davide o sono lavoro in corso: A.296, da A.299 a A.306, A.312, A.313 e A.314. (La A.311 è qui: l’abbiamo ritirata.)
 
-## Decisioni ricevute per mail il 29/11/2026 — ricevute, in implementazione (lotto 261)
+## Decisioni ricevute per mail il 29/11/2026 — ricevute; A.306, A.313 e A.314 applicate (lotto 262), le altre in implementazione
 
 Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo integro, com'è arrivato, sta in [`docs/mail-davide-2026-11-29.md`](mail-davide-2026-11-29.md) (fonte primaria). Sono **ricevute e non ancora applicate** — i lotti dopo — tranne la priorità di quel giorno, la CyberArma Verde di Dimitri («Attiva», lotto 261, `docs/diff-lotto261-2026-11-30.md`). Finché non compaiono nell'E&L restano voci vive del Doc «Per Davide» (sezioni 1–3): la riga qui, con la data e il lotto, si scrive quando l'app le applica.
 
@@ -16,9 +16,9 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 - **A.301** calendario unico del gruppo; i giocatori aggiornano la giornata, il Direttore preme «Giorno successivo»; ultimo contatto di ogni Pietra di Luna e segnalazione dei sette giorni.
 - **A.302–A.303** ogni pubblicazione, anche minima, aumenta la versione e conserva lo stesso documento su Drive; Veicoli v0.25 («Veloce», settore frontale di 180° anche in didascalia).
 - **A.304–A.305** approvati i 22 modelli dei capitoli 16–18 (compatibilmente con le priorità per lunedì); il Direttore assegna i mezzi e i PG che usano lo stesso veicolo di gruppo rimandano allo stesso esemplare; i dieci sistemi di artiglieria compaiono nelle schede dei veicoli che li montano.
-- **A.306** Warden TC: moduli rimovibili 0,5 kg, Non Comune, PS Integrità 12, 4 PI, reperibilità Molto Rara; anche il Cofanetto del Silenzio corazzato Molto Rara.
-- **A.313** le correzioni di Caratteristica aggiornano il VA attuale; i punti spesi ai livelli precedenti restano validi; per i nuovi vale il VA visibile quando si assegnano.
-- **A.314** CyberArma: l'esemplare attuale di Dimitri usa 2 PM personali per 10 round; conversioni alternative = riserva da 10 CM del colore del focalizzatore o NeC rosso da 5 cariche; ogni CM o carica intera alimenta la lama per 10 round consecutivi (autonomia 100 o 50 round).
+- **A.306** Warden TC: moduli rimovibili 0,5 kg, Non Comune, PS Integrità 12, 4 PI, reperibilità Molto Rara; anche il Cofanetto del Silenzio corazzato Molto Rara. **Applicata il 30/11 (lotto 262)**: i due moduli e il Cofanetto nel catalogo; nessuno dei sette li porta. Resta fuori il veicolo Warden TC (A.304).
+- **A.313** le correzioni di Caratteristica aggiornano il VA attuale; i punti spesi ai livelli precedenti restano validi; per i nuovi vale il VA visibile quando si assegnano. **Applicata il 30/11 (lotto 262)**: le prime due frasi erano già così (solo il test che le blocca); la terza era diversa e l'avviso dei punti nuovi ora conta il solo VA visibile. Nessun file di personaggio toccato.
+- **A.314** CyberArma: l'esemplare attuale di Dimitri usa 2 PM personali per 10 round; conversioni alternative = riserva da 10 CM del colore del focalizzatore o NeC rosso da 5 cariche; ogni CM o carica intera alimenta la lama per 10 round consecutivi (autonomia 100 o 50 round). **Applicata il 30/11 (lotto 262)** per i numeri della riserva di conversione (10 CM, 5 cariche) e per il costo di «Attiva» su un'arma convertita; restano fuori il NEC Rosso da 5 cariche (non c'è nel catalogo) e i prezzi delle modifiche (A.261, il manuale elenca 5 e 10 CM).
 
 ## Le domande, una riga per numero
 

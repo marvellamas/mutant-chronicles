@@ -802,7 +802,8 @@ function controllaVoce(prima, voce, dati, { corrette = false } = {}) {
       // lotto 241: il VA che il giocatore vede (con le correzioni del Direttore) nel testo; i punti inattivi con i due conti del ricalcolo
       const va = grezzoDi(conGradoApplicato, a, x.daClasse + x.liberi, dati, { corrette });
       const lim = limiteDi(conGradoApplicato, a, dati);
-      const { inattivi } = puntiUtiliDueConti(conGradoApplicato, a, x.daClasse + x.liberi, lim.valore, p, dati);
+      // A.313: per i punti che si stanno assegnando vale il VA visibile (con le correzioni), non il massimo dei due conti
+      const { inattivi } = puntiUtiliDueConti(conGradoApplicato, a, x.daClasse + x.liberi, lim.valore, p, dati, { soloVisibile: corrette });
       if (inattivi) {
         errori.push({
           campo: `puntiAbilita.${a}`, tipo: 'violazione', inattivi,
@@ -851,12 +852,17 @@ function testoAlLimite(stato, nome, va, lim, punti, inattivi) {
  * contava senza. Con FOR corretta in meno (Dimitri, 2/11) la pagina prometteva Atletica 11 e il file salvato dava 10, con un
  * «punto da riassegnare» che non esisteva; contare tutto con le correzioni avrebbe invece reso inattivi, a posteriori, punti scelti
  * quando erano giusti (Dimitri, 4 al 4° livello) e abbassato VA di oggi. Così nessun valore esistente scende e nessun avviso è falso.
- * Se le correzioni di Caratteristica debbano cambiare anche i punti dei livelli passati lo decide Davide (A.313).
+ * **A.313 (Davide, mail del 29/11/2026, lotto 262):** le correzioni di Caratteristica aggiornano il VA attuale; i punti spesi ai
+ * livelli precedenti restano validi; **per i punti nuovi vale il VA visibile quando si assegnano**. Quindi i due conti restano per
+ * i livelli già scritti (il massimo dei due: un punto già assegnato non diventa «da riassegnare» perché una correzione è arrivata
+ * dopo), mentre per l'avviso del livello che si sta assegnando (`soloVisibile`) vale il solo conto con le correzioni, cioè il VA
+ * che il giocatore ha davanti: un punto che non lo fa salire è segnalato, anche se senza le correzioni sarebbe stato utile.
  */
-function puntiUtiliDueConti(stato, nome, avanzamento, limite, punti, dati) {
+function puntiUtiliDueConti(stato, nome, avanzamento, limite, punti, dati, { soloVisibile = false } = {}) {
   const senza = puntiUtili(grezzoDi(stato, nome, avanzamento, dati), limite, punti);
   if (!(stato.correzioniMaster ?? []).length) return senza;
   const con = puntiUtili(grezzoDi(stato, nome, avanzamento, dati, { corrette: true }), limite, punti);
+  if (soloVisibile) return con;
   return con.utili > senza.utili ? con : senza;
 }
 

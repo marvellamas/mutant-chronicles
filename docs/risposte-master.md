@@ -3534,3 +3534,10 @@ prove da sbloccare, quattro voci di catalogo e interfaccia, e i controlli chiusi
   un NEC Rosso 10 (A.237, 02/11). Non è stato cambiato niente: la riga del rapporto è una parentesi in una domanda,
   non una decisione numerata. Con la A.260 (una carica intera alimenta 10 Round) al tavolo la differenza è fra 50 e
   100 Round a piena carica. **Primo numero libero: A.315.**
+
+## 29/11/2026 — A.306, A.313 e A.314 applicate (lotto 262, `docs/diff-lotto262-2026-11-30.md`; mail in `docs/mail-davide-2026-11-29.md`)
+
+- **A.314 (risposta):** l'esemplare di Dimitri usa 2 PM personali per 10 round; le conversioni sono una riserva da **10 CM** del colore del focalizzatore o un NeC rosso da **5 cariche**; ogni CM o carica intera alimenta la lama per 10 round consecutivi. **Applicata:** la capacità si legge dai dati (10 CM, 5 cariche) e `usoPerClasseDellaVoce` fa seguire a «Attiva» l'alimentazione installata; Dimitri non cambia. Supera la riga della sezione «Le cariche della CyberArma» del lotto 252 (i due numeri erano scambiati).
+- **A.306 (risposta):** moduli del Warden TC 0,5 kg, Non Comune, PS Integrità 12, 4 PI, Reperibilità Molto Rara; Cofanetto del Silenzio corazzato Reperibilità Molto Rara. **Applicata** nel catalogo.
+- **A.313 (risposta):** le correzioni di Caratteristica aggiornano il VA attuale; i punti dei livelli precedenti restano validi; per i nuovi vale il VA visibile quando si assegnano. **Applicata:** prime due già così; la terza corretta nell'avviso del livello che si assegna.
+- **Domande nuove:** **A.315** — il catalogo NEC non ha un Rosso da 5 cariche (Rosso 1, 3, 10): la conversione a NeC legge 5 cariche ma il NEC collegato resta il Rosso 10 (A.237); si aggiunge un NEC Rosso 5? **A.316** — i prezzi delle modifiche di CyberArma (riserva da 5 CM 2.000 cr, da 10 CM 4.000 cr, `totali`) sono del manuale e non sono stati ricalcolati: con la conversione a 10 CM, quale vale? Primo numero libero: **A.317**.
