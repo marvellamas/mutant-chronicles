@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { fermaSeSconosciuti } from './argomenti.mjs';
 import { dichiaraCopiaDiProva, MARCATORE_COPIA } from './protezione-reali.mjs';
 import { personaggiDellaCartella } from './personaggi-cartella.mjs';
+import { copiaScrivibile, fileNonScrivibili, riparaCopia } from './copia-scrivibile.mjs';
 
 fermaSeSconosciuti('copia-di-prova.mjs', process.argv.slice(2));
 const arg = (n) => process.argv.slice(2).find((x) => x.startsWith(`--${n}=`))?.split('=').slice(1).join('=') ?? null;
@@ -37,6 +38,16 @@ function ultimaIstantanea() {
   return dirs.sort().at(-1) ? join(base, dirs.sort().at(-1)) : null;
 }
 
+// --ripara=<cartella>: una copia di prova già fatta (nata prima del lotto 265) i cui file sono in sola lettura. Solo se la cartella si dichiara copia
+// di prova: una cartella vera non si tocca.
+if (arg('ripara')) {
+  const c = resolve(arg('ripara'));
+  const dichiarata = [c, resolve(c, '..')].some((d) => existsSync(join(d, MARCATORE_COPIA)));
+  if (!dichiarata) { console.error(`${c} non è una copia di prova dichiarata (manca ${MARCATORE_COPIA}): non la tocco.`); process.exit(2); }
+  const n = riparaCopia(c);
+  console.log(`Copia riparata: ${n} file resi scrivibili in ${c}.`);
+  process.exit(0);
+}
 const da = arg('da') ? resolve(arg('da')) : ultimaIstantanea();
 if (!da || !existsSync(da)) {
   console.error('Non trovo da dove copiare: metti un’istantanea aperta in istantanee/ oppure indica --da=<cartella>.');
@@ -70,7 +81,7 @@ const dichiarazione = dichiaraCopiaDiProva(dove, {
 // i personaggi: **il file attuale di ciascuno** (lotto 200), non tutte le versioni datate
 let copiati = 0;
 for (const p of pg) {
-  copyFileSync(p.percorso, join(dove, 'personaggi', p.file));
+  copiaScrivibile(p.percorso, join(dove, 'personaggi', p.file));
   copiati += 1;
 }
 // e le altre cartelle di dati, se la sorgente le ha: veicoli, tavolo, scontri, scene, nemici, px
@@ -79,10 +90,13 @@ for (const c of CARTELLE.filter((x) => x !== 'personaggi')) {
   const sorgente = join(da, c);
   if (!existsSync(sorgente)) continue;
   for (const f of readdirSync(sorgente).filter((x) => x.endsWith('.json'))) {
-    copyFileSync(join(sorgente, f), join(dove, c, f));
+    copiaScrivibile(join(sorgente, f), join(dove, c, f));
     altri += 1;
   }
 }
+// la copia deve nascere scrivibile: se un file non lo è, lo strumento lo dice e non finge che vada bene
+const rotti = fileNonScrivibili(dove);
+if (rotti.length) { console.error(`ERRORE: ${rotti.length} file della copia non sono scrivibili (${rotti.slice(0, 3).join(', ')}…).`); process.exit(1); }
 // un LEGGIMI che si vede aprendo la cartella, oltre al marcatore che legge la guardia
 writeFileSync(join(dove, 'LEGGIMI — COPIA DI PROVA.txt'), [
   'QUESTA NON È LA CARTELLA VERA.',

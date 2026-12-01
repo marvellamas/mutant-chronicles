@@ -2,6 +2,7 @@
 // server non c'è (npx serve, GitHub Pages) ogni funzione risponde «niente server» e l'app resta com'era:
 // localStorage più export e import.
 import { intestazioneDispositivo } from './dispositivo.js';
+import { mandaAvviso } from '../avvisi-invio.js';
 
 let disponibile = null; // null: non ancora chiesto
 // «Modifica master» (12/10): la pagina è aperta sul PC dove gira il server? Lo dice il server in /api/ping («master»)
@@ -65,7 +66,7 @@ export async function creaInCartella(file, testo) {
   const r = await fetch(`api/personaggi/${encodeURIComponent(file)}`, { method: 'PUT', body: testo, headers: { 'Content-Type': 'application/json', 'X-Mutant-Nuovo': '1', ...intestazioneDispositivo() } });
   const j = await r.json().catch(() => ({}));
   if (r.status === 409 && j.esiste) return { esiste: true };
-  if (!r.ok) throw new Error(j.errore ?? `errore ${r.status}`);
+  if (!r.ok) throw (r.status >= 500 ? erroreScrittura(file, j, r.status) : new Error(j.errore ?? `errore ${r.status}`));
   return { scritto: true, ...j };
 }
 
@@ -81,6 +82,40 @@ export async function leggiCartellaConRevisione(file) {
  * scrittura se il file è cambiato nel frattempo: errore con `conflitto: true`. Se il file contiene un altro
  * personaggio il server rifiuta: errore con `altroPersonaggio: true`.
  */
+/**
+ * **Una scrittura sul personaggio che non riesce lo dice, in parole da tavolo** (lotto 265; la guida del 264 aveva trovato «Colpito» che, con il file
+ * in sola lettura, mostrava il testo tecnico del sistema — «EPERM: operation not permitted, rename 'C:\\…\\Dimitri….json.tmp-20972-19' -> …» — e
+ * nessuno lo diceva al Direttore). Tutte le scritture di un personaggio passano da `scriviCartella` (o `creaInCartella`): qui sta l'unica
+ * traduzione, quindi «Colpito», l'annullo del colpo, le perdite periodiche, i bonus del master e il salvataggio della scheda ne hanno la stessa forma.
+ * L'errore porta `scrittura: true` e il testo grezzo in `tecnico`; il Direttore trova una voce nel diario (una volta al minuto per file e causa).
+ */
+export function nomeDelFile(file) {
+  return String(file ?? '').replace(/\.json$/i, '').replace(/_liv\d+.*$/i, '').replace(/[-_]+/g, ' ').trim() || 'questo personaggio';
+}
+export function spiegaScrittura(file, grezzo, stato = null) {
+  const nome = nomeDelFile(file);
+  const g = String(grezzo ?? '');
+  let causa;
+  if (/EPERM|EACCES|EROFS|read-only|sola lettura/i.test(g)) causa = 'il file è in sola lettura o non si può modificare';
+  else if (/EBUSY|resource busy|locked/i.test(g)) causa = 'il file è aperto in un altro programma';
+  else if (/ENOSPC|no space/i.test(g)) causa = 'il disco è pieno';
+  else causa = stato ? `il server ha risposto con un errore (${stato})` : 'il server non ha potuto scrivere';
+  return { nome, causa, testo: `Il file di ${nome} non si riesce a salvare: ${causa}. Togli il blocco al file (o chiudi chi lo tiene aperto) e riprova: finché non si salva, niente è cambiato.` };
+}
+const giaDetti = new Map();
+function dilloAlDirettore(nome, causa, file) {
+  const k = `${file}|${causa}`;
+  const adesso = Date.now();
+  if (adesso - (giaDetti.get(k) ?? 0) < 60000) return;
+  giaDetti.set(k, adesso);
+  mandaAvviso({ chi: nome, cosa: 'file non salvato', motivo: causa, numeri: 'la modifica non è stata scritta', dove: 'file del personaggio nella cartella', gravita: 'grossa' });
+}
+function erroreScrittura(file, j, stato, extra = {}) {
+  const s = spiegaScrittura(file, j?.errore, stato);
+  dilloAlDirettore(s.nome, s.causa, file);
+  return Object.assign(new Error(s.testo), { scrittura: true, tecnico: j?.errore ?? `errore ${stato}`, ...extra });
+}
+
 export async function scriviCartella(file, testo, { mtime } = {}) {
   // «il tablet è una vista» (21/10/2026): l'identificativo del dispositivo, così il server sa chi scrive e
   // può rifiutare chi prova a scrivere un personaggio che non è il proprio. Sul PC del Direttore non ha
@@ -93,6 +128,10 @@ export async function scriviCartella(file, testo, { mtime } = {}) {
   // `nonAutorizzato` (21/10/2026): questo dispositivo non può scrivere questo personaggio (non l'ha scelto, o ne
   // ha scelto un altro). Nemmeno questo è un conflitto di revisione: non si ritenta da soli, il messaggio resta
   // finché il giocatore non sceglie il personaggio giusto (o il Direttore corregge l'abbinamento).
+  if (!r.ok) {
+    const speciale = r.status === 409 || j.altroPersonaggio || j.nonAutorizzato || r.status === 403;
+    if (!speciale && r.status >= 500) throw erroreScrittura(file, j, r.status);
+  }
   if (!r.ok) throw Object.assign(new Error(j.errore ?? `errore ${r.status}`), { conflitto: r.status === 409 && !j.altroPersonaggio, altroPersonaggio: !!j.altroPersonaggio, nonAutorizzato: !!j.nonAutorizzato });
   return j;
 }
