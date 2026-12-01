@@ -10,7 +10,9 @@ import { tira, tiroManuale } from '../tiri.js';
 import {
   nuovoScontro, aggiungiPartecipante, attaccoManuale, togliPartecipante, registraTiro, ordineIniziativa, spostaAlleato,
   diTurno, registraDurata, avanti, chiudi, dadoIniziativa, durataStato, aggiungiNemici,
+  aggiungiPgAlTavolo, momentoStrano, pgFuoriDalloScontro,
 } from '../scontro.js';
+import { mandaAvviso } from '../avvisi-invio.js';
 import { stessaChiave } from '../veicoli-registro.js';
 import { apriAggiungiNemico } from './aggiungi-nemico.js';
 import { baseIniziativaNemico } from '../iniziativa-creature.js';
@@ -96,7 +98,7 @@ export const idNuovo = (d = new Date()) => {
  * @param tablet (fase 2, lotto 7) { collegati: [chiavi dei PG con il tablet collegato], chiama(p) }: accanto a ogni PG
  *   l'indicatore del tablet e, se è collegato, il campanellino
  */
-export function pannelloScontro(ctx, st, { modifica, crea, prepara = null, ridisegna, annullaColpo = null, attacca = null, indietro: indietroUi = null, reimposta = null, centra = null, chiediIniziativa: chiediUi = null, tablet = null }, parte = 'tutto') {
+export function pannelloScontro(ctx, st, { modifica, crea, prepara = null, riapri = null, ridisegna, annullaColpo = null, attacca = null, indietro: indietroUi = null, reimposta = null, centra = null, chiediIniziativa: chiediUi = null, tablet = null }, parte = 'tutto') {
   const s = st.scontro;
   const dado = dadoIniziativa(ctx.dati);
   if (!s) {
@@ -111,7 +113,11 @@ export function pannelloScontro(ctx, st, { modifica, crea, prepara = null, ridis
           onclick: () => crea(nuovoScontro({ id: idNuovo(), pg: st.pgAlTavolo.map(pgDaVista) })),
         }, 'Nuovo scontro al volo'),
         // 09/10 (Marcello): accanto, la preparazione (bozze con i nemici, «Inizia»)
-        prepara ? h('button', { type: 'button', class: 'btn', title: 'Bozze di scontro: nemici, quanti, note, difficoltà; «Inizia» le apre e chiede l’Iniziativa', onclick: prepara }, 'Prepara scontro') : null));
+        prepara ? h('button', { type: 'button', class: 'btn', title: 'Bozze di scontro: nemici, quanti, note, difficoltà; «Inizia» le apre e chiede l’Iniziativa', onclick: prepara }, 'Prepara scontro') : null),
+      // lotto 265: uno scontro chiuso per sbaglio si riapre com'era (stesso comando della riga «Scontro terminato» di una scena)
+      riapri && st.scontriChiusi?.length ? h('details', { class: 'scontri-chiusi' },
+        h('summary', {}, `Scontri chiusi (${st.scontriChiusi.length})`),
+        h('ul', {}, st.scontriChiusi.slice(0, 8).map((c) => h('li', {}, h('strong', {}, c.nome), h('small', { class: 'nota' }, ` · chiuso al Round ${c.round}${c.chiuso ? ` · ${new Date(c.chiuso).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''} `), h('button', { type: 'button', class: 'btn btn-piccolo', title: 'Rimette lo scontro com’era alla chiusura: Round, turno, Iniziativa, registro, PV', onclick: () => riapri(c) }, 'Riapri lo scontro'))))) : null);
   }
   const { ordinati, daTirare, spareggi, scelteAlleati } = ordineIniziativa(s);
   const diT = diTurno(s);
@@ -241,8 +247,29 @@ export function pannelloScontro(ctx, st, { modifica, crea, prepara = null, ridis
       dado.mancante ? h('p', { class: 'nota' }, dado.motivo) : h('button', { type: 'button', class: 'btn btn-piccolo', onclick: () => modifica((x) => daTirare.reduce((acc, p) => registraTiro(acc, p.id, 'd10', tira(dado).tiro, ctx.dati), x)) }, 'Tira per tutti con l’app'),
       h('ul', {}, daTirare.map((p) => h('li', {}, h('strong', {}, p.nome), p.provvisorio ? h('span', { class: 'etichetta' }, 'provvisorio') : null, ' · Iniziativa ', baseConProvenienza(p), ' + ', tiroDalVivo(p, 'd10'))))) : null,
   ];
+  // lotto 265: i giocatori spuntati in «Chi è al tavolo» dopo l'inizio entrano con i valori della loro scheda (nessun blocco: a metà Round
+  // entrano lo stesso e il Direttore lo legge nel diario)
+  const pgTavolo = st.pgAlTavolo.map(pgDaVista);
+  const mancano = pgFuoriDalloScontro(s, pgTavolo);
+  const aggiungiPgRiga = h('div', { class: 'riga-azioni riga-pg-in-ritardo' },
+    h('button', {
+      type: 'button', class: 'btn',
+      spento: !mancano.length && (pgTavolo.length ? 'Tutti i giocatori spuntati in «Chi è al tavolo» sono già nello scontro.' : 'Nessun giocatore spuntato in «Chi è al tavolo»: spuntalo prima.'),
+      title: mancano.length ? `Fa entrare nello scontro: ${mancano.map((p) => p.nome).join(', ')}. Hanno l'Iniziativa della scheda e restano «da tirare»; l'ordine e il turno degli altri non cambiano` : undefined,
+      onclick: async () => {
+        const a = pgFuoriDalloScontro(s, pgTavolo);
+        if (!a.length) return;
+        const strano = momentoStrano(s);
+        const di = diTurno(s);
+        const ok = await modifica((x) => aggiungiPgAlTavolo(x, a).scontro);
+        if (ok && strano) {
+          mandaAvviso({ chi: a.map((p) => p.nome).join(', '), cosa: `entrato${a.length > 1 ? 'i' : ''} nello scontro a metà (Round ${s.round}${di ? `, di turno ${di.nome}` : ''})`, numeri: 'ordine e turno degli altri invariati', motivo: 'aggiunti dal Direttore con «Aggiungi i giocatori spuntati allo scontro»', dove: 'registro dello scontro', gravita: 'media' });
+        }
+      },
+    }, 'Aggiungi i giocatori spuntati allo scontro'));
   const gestione = [
     aggiungiNemiciRiga,
+    aggiungiPgRiga,
     // aperto o chiuso resta com'era dopo il ridisegno periodico
     h('details', { class: 'aggiungi-partecipante', open: !!st.manualeAperto, ontoggle: (e) => { st.manualeAperto = e.target.open; } }, h('summary', {}, 'Aggiungi partecipante a mano (provvisorio, senza scheda)'),
       h('div', { class: 'riga-aggiungi' },

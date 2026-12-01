@@ -66,6 +66,43 @@ export function nuovoScontro({ id, nome, pg = [], adesso = new Date() }) {
   return conRiga(s, `Scontro aperto con ${pg.length ? pg.map((p) => p.nome).join(', ') : 'nessun PG'}.`, adesso);
 }
 
+/**
+ * **Giocatori che entrano a scontro iniziato** (lotto 265; la guida del 264 aveva trovato che un giocatore spuntato in «Chi è al tavolo»
+ * dopo «Nuovo scontro al volo» non entrava: restava solo il partecipante a mano, senza scheda).
+ * Quelli al tavolo che non sono già nello scontro (per chiave: un giocatore è un record solo, mai due) entrano come gli altri PG, con
+ * l'Iniziativa della scheda come base, e restano «da tirare». Niente che già c'era si tocca: né l'Iniziativa tirata, né il turno, né il Round.
+ * Nessun blocco: a metà Round entra lo stesso (chi chiama avvisa il Direttore con `momentoStrano`).
+ * @param pg [{ chiave, nome, iniziativa, des, int }] come per nuovoScontro
+ * @returns { scontro, aggiunti: [nome], gia: [nome] }
+ */
+export function aggiungiPgAlTavolo(s, pg = [], adesso) {
+  const dentro = new Set(s.partecipanti.filter((p) => p.tipo === 'pg').map((p) => p.chiave));
+  const nuovi = [];
+  const gia = [];
+  const visti = new Set();
+  for (const p of pg) {
+    if (visti.has(p.chiave)) continue; // la lista lo ripete: una volta sola
+    visti.add(p.chiave);
+    if (dentro.has(p.chiave)) { gia.push(p.nome); continue; }
+    nuovi.push(p);
+  }
+  if (!nuovi.length) return { scontro: s, aggiunti: [], gia };
+  const partecipanti = [...s.partecipanti, ...nuovi.map((p) => ({ id: `pg:${p.chiave}`, tipo: 'pg', chiave: p.chiave, nome: p.nome, lato: 'alleato', base: p.iniziativa, des: p.des ?? null, int: p.int ?? null, d10: null, spareggio: null }))];
+  const scontro = conRiga({ ...s, partecipanti }, `Entra a scontro iniziato: ${nuovi.map((p) => p.nome).join(', ')} (Iniziativa della scheda, da tirare). L'ordine e il turno degli altri restano com'erano.`, adesso);
+  return { scontro, aggiunti: nuovi.map((p) => p.nome), gia };
+}
+
+/** Il Round o il turno sono già avanti: l'ingresso di un giocatore o la riapertura sono «a metà» e il Direttore lo deve sapere (avviso, mai un blocco). */
+export function momentoStrano(s) {
+  return s.round > 1 || (s.turno ?? 0) > 0;
+}
+
+/** I giocatori al tavolo che non sono ancora nello scontro (per chiave). */
+export function pgFuoriDalloScontro(s, pg = []) {
+  const dentro = new Set(s.partecipanti.filter((p) => p.tipo === 'pg').map((p) => p.chiave));
+  return pg.filter((p) => !dentro.has(p.chiave));
+}
+
 /** Partecipante scritto a mano (i nemici arrivano con il pezzo 3): provvisorio. */
 export function aggiungiPartecipante(s, { nome, base, lato = 'avversario', des = null, int = null, attacco = null }, adesso) {
   if (!String(nome ?? '').trim() || !Number.isInteger(base)) throw new Error('servono un nome e un’Iniziativa intera');
@@ -324,7 +361,13 @@ export function registraTiro(s, id, campo, tiro, dati, adesso) {
   if (!s.partecipanti.some((x) => x.id === id)) throw new Error('partecipante non trovato');
   if (campo === 'd10') s = conBasiAggiornate(s, [id], dati);
   const p = s.partecipanti.find((x) => x.id === id);
-  const t = { ...s, partecipanti: s.partecipanti.map((x) => (x.id === id ? { ...x, [campo]: { valore: tiro.valore, origine: tiro.origine } } : x)) };
+  let t = { ...s, partecipanti: s.partecipanti.map((x) => (x.id === id ? { ...x, [campo]: { valore: tiro.valore, origine: tiro.origine } } : x)) };
+  // lotto 265: chi tira dopo (un giocatore entrato a scontro iniziato, un nemico aggiunto) può cadere prima di chi è di turno: il turno è un
+  // indice nell'ordine, quindi si rimette sulla stessa persona di prima (come già fa registraIniziative)
+  // (non vale mentre gli altri stanno ancora tirando: nella fase iniziale chi tira più alto va in cima, com'è sempre stato)
+  const chi = diTurno(s);
+  const altriDaTirare = ordineIniziativa(s).daTirare.some((x) => x.id !== id);
+  if (chi && !altriDaTirare && momentoStrano(s)) t = { ...t, turno: turnoDello(t, chi.id, s.turno) };
   const testo = campo === 'd10'
     ? `Iniziativa di ${p.nome}: ${p.base}${conPenalita(p)} + ${spec.formula} ${tiro.valore} (${tiro.origine === 'app' ? 'tirato dall’app' : 'dal vivo'}) = ${p.base + tiro.valore}.`
     : `Spareggio di ${p.nome}: ${spec.formula} ${tiro.valore} (${tiro.origine === 'app' ? 'tirato dall’app' : 'dal vivo'}).`;
@@ -739,6 +782,18 @@ export function cambiaMusica(s, file, adesso) {
 }
 
 /** Fine scontro: lo stato diventa «chiuso» (il server lo sposta in scontri/archivio/, senza cancellarlo). */
+/**
+ * **Riapre uno scontro chiuso** (lotto 265; la guida del 264: «Fine scontro» si preme in fretta e non si riapriva).
+ * Si rimette lo stato com'era alla chiusura — Round, turno, Iniziativa, durate, colpi, registro, partecipanti con i loro PV e Stati — e nient'altro:
+ * non si ricalcola niente. Cambiano soltanto lo stato («aperto»), il segno `chiuso` che si toglie e una riga nel registro che dice che è stato
+ * riaperto. `riaperto: { quando, round }` ricorda l'ultima riapertura. Uno scontro non chiuso torna com'è.
+ */
+export function riapri(s, adesso) {
+  if (!s || s.stato !== 'chiuso') return s;
+  const { chiuso, ...resto } = s;
+  return conRiga({ ...resto, stato: 'aperto', riaperto: { quando: ora(adesso), round: s.round, chiusoAl: chiuso ?? null } }, `Scontro riaperto (era chiuso al Round ${s.round}). Stato com'era alla chiusura.`, adesso);
+}
+
 export function chiudi(s, adesso) {
   if (s.stato !== 'aperto') return s;
   return conRiga({ ...s, stato: 'chiuso', chiuso: ora(adesso) }, `Scontro chiuso al Round ${s.round}.`, adesso);
