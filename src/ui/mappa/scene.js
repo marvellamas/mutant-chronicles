@@ -71,7 +71,7 @@ const chiediNome = async (titolo, attuale, conferma = 'OK') => (await chiediTest
 /**
  * @param scontroAperto id dello scontro aperto (dalla plancia, sempre aggiornato) per l'etichetta «In corso»
  */
-export function pannelloScene(ctx, st, { ridisegna, apri, scontroAperto = undefined }) {
+export function pannelloScene(ctx, st, { ridisegna, apri, scontroAperto = undefined, riapri = null, riapribili = null }) {
   const azioni = {
     nuova: async () => {
       const nome = await chiediNome('Nuova scena (per esempio «Cripta di Mishima»)', '', 'Crea');
@@ -124,6 +124,7 @@ export function pannelloScene(ctx, st, { ridisegna, apri, scontroAperto = undefi
   st.elenco === null ? h('p', { class: 'vuoto' }, 'Lettura delle scene…')
     : elenco.length ? h('ul', { class: 'scene-elenco' }, elenco.map((v) => h('li', {},
       h('button', { type: 'button', class: 'nome-scena', title: 'Apre la mappa di questa scena', onclick: () => apri(v.id) }, v.nome),
+      v.statoScontro === 'terminato' && riapri && riapribili?.has(v.collegamento?.scontro) ? h('button', { type: 'button', class: 'btn btn-piccolo', title: 'Rimette lo scontro collegato com’era alla chiusura', onclick: () => riapri(v) }, 'Riapri lo scontro') : null,
       v.statoScontro ? h('span', { class: `etichetta-scena ${v.statoScontro}`, title: ETICHETTE_SCENA[v.statoScontro].titolo }, ETICHETTE_SCENA[v.statoScontro].testo) : null,
       h('small', { class: 'nota' }, ` ${v.colonne} × ${v.righe} Q · ${v.mappa ? 'con immagine' : 'senza immagine'} · rev. ${v.revisione}`),
       h('span', { class: 'scene-azioni' },

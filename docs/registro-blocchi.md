@@ -16,13 +16,13 @@ liberato l'avanzamento, il **lotto 246** (24/11) ha censito tutta l'app.
 
 ## Il conto
 
-**Totale 468** blocchi: **pagina 124**, **motore 171**, **server 173**.
+**Totale 476** blocchi: **pagina 125**, **motore 171**, **server 180** (otto nuovi dal lotto 265, tutti nel gruppo B).
 Più **26 tolti** dal lotto 246, **7 liberati** dal lotto 248 e **6 liberati** dal lotto 259, che restano scritti qui sotto perché non tornino.
 
 | gruppo | che cos'è | quanti |
 | :-- | :-- | --: |
 | gruppo A | giudica una scelta o un contenuto del giocatore: **tolti tutti**, sono diventati avvisi | 0 (26 tolti) |
-| gruppo B | impedisce una scrittura sbagliata (un altro che salva, un dato impossibile, l'impianto del server) | 413 |
+| gruppo B | impedisce una scrittura sbagliata (un altro che salva, un dato impossibile, l'impianto del server) | 421 |
 | gruppo C | una regola che Davide ha approvato, con il numero della risposta | 41 |
 | gruppo D | l'app non sa che cosa fare: manca un dato. Dal lotto 248 lo dice e lascia passare; dove resta spento è perché non cambierebbe niente | 14 |
 | gruppo E | aspettavano Marcello (lotti 247 e 248): dal lotto 259 **vuoto** — sei sono stati liberati, quattro sono passati al gruppo B con l'esempio di che cosa si romperebbe | 0 (6 liberati, 4 passati a B) |
@@ -221,7 +221,7 @@ Questi non ci sono più: erano del gruppo A. Il controllo fallisce se tornano.
 | `motore:controllaPuntiDaTablet:rifiuto dichiarato#2` | Server del Direttore, salvataggio della scheda da un tablet | Il giocatore sposta Punti Abilità già spesi in un evento registrato | il tablet riceve «Spostare i punti Abilità già spesi … lo fa il Direttore» e la modifica non si salva | spostare i propri punti fra Abilità dal proprio dispositivo | A | TOLTO dal lotto 247: sono i punti di quel personaggio, e quello che non torna lo dice l’avviso coi numeri (lotto 241). Resta il «no» sul blocco «puntiDirettore», che è una decisione del Direttore | storico del PG (lo scrive la scheda che salva) |
 | `motore:controllaTalentiDaTablet:rifiuto dichiarato#8` | Server del Direttore, salvataggio della scheda da un tablet (Talenti) | Il tablet cambia la scelta di un livello già registrato con un Talento che non rispetta requisiti o categoria | Il tablet riceve un rifiuto e la modifica non si salva: «<motivo>. Una scelta non ammessa la può fare solo il Direttore» | Correggere un Talento di un livello passato con una scelta fuori regola | A | Giudica quale Talento il giocatore ha preso: è esattamente la famiglia di blocchi che il lotto 241 ha reso avvisi, qui rimasta fuori dall'avanzamento | storico del PG |
 
-## Gruppo B — impediscono una scrittura sbagliata (413)
+## Gruppo B — impediscono una scrittura sbagliata (421)
 
 La coda lunga: l'impianto del server (metodo sbagliato, indirizzo inesistente, corpo non leggibile), i `throw` su un
 identificativo che non esiste, i pulsanti che non cambierebbero niente, il 409 di due tablet sulla stessa scheda, il
@@ -642,6 +642,14 @@ filtro dei dati segreti dei nemici. Se Marcello ne toglie uno, la colonna «perc
 | `server:/api/avvisi/letti:403` | Server del Direttore, «Segna lette» da un tablet | La richiesta non viene dal PC del Direttore | Dal tablet non c’è nessun pulsante che lo chieda | Segnare lette le voci del diario del Direttore | B | lotto 249: è la coda di lettura del Direttore, e un tablet non la svuota. Non ferma niente: segnare letto non è un passo del gioco |
 | `server:/api/avvisi/letti:400` | Server del Direttore, «Segna lette» | Il corpo non è JSON leggibile | Niente | Segnare lette le voci | B | lotto 249: impianto, come sopra |
 | `server:/api/avvisi/letti:405` | Server del Direttore, rotte del diario | Un metodo HTTP che non è GET o POST | Niente | — | B | lotto 249: impianto delle rotte |
+| `pagina:pannelloScontro:disabled#3` | Plancia, riquadro «Scontro», «Aggiungi i giocatori spuntati allo scontro» (lotto 265) | Tutti i giocatori spuntati in «Chi è al tavolo» sono già nello scontro, o nessuno è spuntato | Pulsante spento, che al tocco dice perché | Niente: non c'è nessuno da far entrare | B | Non è un blocco: un pulsante senza effetto resta spento e lo dice (la riga di mezzo del lotto 246). Con qualcuno da far entrare è acceso, a metà Round entra lo stesso e il Direttore lo legge nel diario |
+| `server:/api/scontri/archivio:403` | Server, elenco degli scontri chiusi | La richiesta non arriva dal PC del master | Rifiuto «Gli scontri chiusi li vede solo il PC del master» | Leggere l'archivio dal tablet | B | Come per lo scontro intero: i dati dei nemici non escono dal PC del master (12/10) |
+| `server:/api/scontri/archivio:400` | Server, riapertura di uno scontro | L'identificativo non ha la forma di uno scontro | Errore «id di scontro non valido» | Riaprire uno scontro che non esiste | B | Impianto del server (indirizzo inesistente) |
+| `server:/api/scontri/archivio:405` | Server, riapertura di uno scontro | La richiesta non è un POST | Errore «metodo non ammesso» | Riaprire con una lettura | B | Impianto del server |
+| `server:/api/scontri/archivio:403#2` | Server, riapertura di uno scontro | La richiesta non arriva dal PC del master | Rifiuto «Lo scontro lo riapre solo il PC del master» | Riaprire uno scontro dal tablet | B | Lo scontro lo cambia solo il PC del master: da un tablet arriverebbe senza i dati dei nemici |
+| `server:/api/scontri/archivio:404` | Server, riapertura di uno scontro | Lo scontro non è nell'archivio degli scontri chiusi | Errore «Questo scontro non è nell'archivio degli scontri chiusi» (la pagina aggiunge «non si è perso niente») | Riaprire ciò che non c'è | B | Niente da rimettere: si dice invece di far finta |
+| `server:/api/scontri/archivio:409` | Server, riapertura di uno scontro | Lo scontro non è chiuso (è già aperto) | Errore «non è chiuso: non c'è niente da riaprire» | Riaprire due volte lo stesso | B | Aprirlo due volte lo duplicherebbe: lo scontro è un file solo |
+| `server:/api/scontri/archivio:409#2` | Server, riapertura di uno scontro | C'è già un altro scontro aperto e il Direttore non ha ancora scelto | Risposta con i nomi e il Round dello scontro aperto; la pagina chiede «Chiudi «X» e riapri «Y»» o «Lascia aperto «X»» | Riaprire senza scegliere | B | **Caso di integrità (lotto 265).** Il Tavolo tiene un solo scontro aperto: riaprire il secondo senza dire niente farebbe sparire il primo dalla plancia (restano due file «aperto» e la plancia ne mostra uno), e le sue pedine sulla mappa e il suo Round non si leggerebbero più. Per questo non si sceglie da soli: **tutte e due le strade salvano i dati** (l'altro si chiude e va in archivio, riapribile allo stesso modo; oppure resta com'è e quello chiuso resta in archivio), la scelta è del Direttore e non c'è nessuna strada che chiude il gioco |
 
 ## I sette del gruppo E, in parole da tavolo (lotto 251, 26/11/2026)
 

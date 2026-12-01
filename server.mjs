@@ -164,7 +164,7 @@ import { leggiConfigAvvisi } from './tools/config-avvisi.mjs';
 import { creaGestore, leggiConfig } from './tools/salva-sessione.mjs';
 import { avvisoCartellaVuota, postiSalvataggi, rigaSalvataggio } from './tools/ripristina.mjs';
 import { bordoToken } from './src/mappa/colori.js';
-import { validaScontro, rigaOpportunita, rigaAiutoMaster, rigaMovimentoAvvisato, diTurno, registraRiga, scontroPerGiocatori } from './src/scontro.js';
+import { riapri as riapriScontro, chiudi as chiudiScontro, validaScontro, rigaOpportunita, rigaAiutoMaster, rigaMovimentoAvvisato, diTurno, registraRiga, scontroPerGiocatori } from './src/scontro.js';
 import { nuovoDiario, normalizzaDiario, aggiungi as aggiungiAvviso, nuovaVoce as nuovaVoceAvviso, segnaLetti as segnaLettiAvvisi, vista as vistaAvvisi } from './src/avvisi-direttore.js';
 import { validaBozza, STATO_BOZZA_ELIMINATA } from './src/preparazione.js';
 import { NOME_FILE, fileProvvisorio, ultimiPerPersonaggio, ultimiPerPg, fileAttuale, chiaveDaFile, chiavePersonaggio } from './src/cartella.js';
@@ -457,6 +457,76 @@ export async function scriviAtomico(dove, contenuto) {
 const scriviJson = (dove, v) => scriviAtomico(dove, `${JSON.stringify(v, null, 2)}\n`);
 
 /**
+ * Lotto 265: gli scontri chiusi (scontri/archivio/) e «Riapri lo scontro». Sta in una funzione sua perché sono rotte nuove e perché il censimento dei
+ * blocchi (tools/blocchi.mjs) dà ai rifiuti il nome della rotta in cui li trova. Torna true se la richiesta era sua.
+ */
+async function apiScontriChiusi(req, res, percorso, scontri, dopoScrittura = null) {
+  const master = !!req.mutantMaster;
+  if (percorso === '/api/scontri/archivio' && req.method === 'GET') {
+    if (!master) return json(res, 403, { errore: 'Gli scontri chiusi li vede solo il PC del master.' });
+    const dir = join(scontri, 'archivio');
+    let nomi = [];
+    try { nomi = (await readdir(dir)).filter((f) => f.endsWith('.json') && ID_SCONTRO.test(f.slice(0, -5))); } catch { /* nessun archivio */ }
+    const lista = [];
+    for (const f of nomi) {
+      try {
+        const s = await leggiJson(join(dir, f));
+        if (s.stato !== 'chiuso') continue; // le bozze eliminate stanno nello stesso posto e non sono scontri
+        lista.push({ id: s.id, nome: s.nome, round: s.round, chiuso: s.chiuso ?? null, partecipanti: (s.partecipanti ?? []).length, mtime: (await stat(join(dir, f))).mtimeMs });
+      } catch { /* file rovinato: non si elenca */ }
+    }
+    return json(res, 200, lista.sort((a, b) => b.mtime - a.mtime));
+  }
+  const rp = /^\/api\/scontri\/([^/]+)\/riapri$/.exec(percorso);
+  if (rp) {
+    if (!ID_SCONTRO.test(rp[1])) return json(res, 400, { errore: 'id di scontro non valido' });
+    if (req.method !== 'POST') return json(res, 405, { errore: 'metodo non ammesso' });
+    if (!master) return json(res, 403, { errore: 'Lo scontro lo riapre solo il PC del master.' });
+    let d = {};
+    try { d = JSON.parse((await leggiCorpo(req)).toString('utf8') || '{}'); } catch { d = {}; }
+    const archivio = join(scontri, 'archivio');
+    const daArchivio = join(archivio, `${rp[1]}.json`);
+    const attivo = join(scontri, `${rp[1]}.json`);
+    let chiuso;
+    try { chiuso = await leggiJson(daArchivio); } catch { return json(res, 404, { errore: 'Questo scontro non è nell’archivio degli scontri chiusi.' }); }
+    if (chiuso.stato !== 'chiuso') return json(res, 409, { errore: 'Questo scontro non è chiuso: non c’è niente da riaprire.' });
+    // un altro scontro aperto: niente si sovrascrive e niente si perde. Due strade, entrambe senza perdere dati: lasciare com'è, oppure
+    // chiudere quello aperto (finisce nell'archivio, e si riapre allo stesso modo) e riaprire questo. Qui si sceglie solo con «sostituisci».
+    const aperti = [];
+    for (const f of (await readdir(scontri)).filter((x) => x.endsWith('.json') && ID_SCONTRO.test(x.slice(0, -5)))) {
+      try { const x = await leggiJson(join(scontri, f)); if (x.stato === 'aperto' && x.id !== rp[1]) aperti.push(x); } catch { /* file rovinato */ }
+    }
+    if (aperti.length && !(typeof d.sostituisci === 'string' && aperti.some((x) => x.id === d.sostituisci) && aperti.length === 1)) {
+      return json(res, 409, { errore: 'C’è già uno scontro aperto.', aperti: aperti.map((x) => ({ id: x.id, nome: x.nome, round: x.round, creato: x.creato ?? null })) });
+    }
+    return inCoda(attivo, async () => {
+      let chiusoOra = null;
+      if (aperti.length) {
+        // l'altro scontro si chiude come con «Fine scontro»: il file passa in archivio, con la riga nel registro
+        const a = aperti[0];
+        const fa = join(scontri, `${a.id}.json`);
+        const nuovoA = { ...chiudiScontro(a), revisione: a.revisione + 1 };
+        await mkdir(archivio, { recursive: true });
+        await rinomina(fa, join(archivio, `${a.id}.json`));
+        await scriviJson(join(archivio, `${a.id}.json`), nuovoA);
+        chiusoOra = { id: a.id, nome: a.nome, round: a.round };
+        try { dopoScrittura?.(a, nuovoA); } catch { /* l'archiviazione resta */ }
+      }
+      const nuovo = { ...riapriScontro(chiuso), revisione: (chiuso.revisione ?? 0) + 1 };
+      // la copia chiusa non si cancella: resta in scontri/archivio/riaperti/ (con la data), così nulla si perde se la riapertura non era quella voluta
+      const sicurezza = join(archivio, 'riaperti');
+      await mkdir(sicurezza, { recursive: true });
+      await scriviJson(join(sicurezza, `${rp[1]}-${Date.now().toString(36)}.json`), chiuso);
+      await scriviJson(attivo, nuovo);
+      await unlink(daArchivio).catch(() => {});
+      try { dopoScrittura?.(null, nuovo); } catch { /* l'avviso ai tablet non ferma la riapertura */ }
+      return json(res, 200, { scontro: nuovo, chiusoOra });
+    });
+  }
+  return false;
+}
+
+/**
  * Scontri (pezzo 2): un file per scontro, revisione per non sovrascrivere le modifiche di un'altra finestra.
  * 12/10: i dati dei nemici non escono dal PC del master (punto 2 della sessione di gioco). A un dispositivo che non è
  * il master (un tablet, lo schermo dei giocatori) lo scontro arriva filtrato (src/scontro.js → scontroPerGiocatori) e
@@ -478,6 +548,8 @@ async function apiScontri(req, res, percorso, scontri, dopoScrittura = null) {
     }
     return json(res, 200, lista.sort((a, b) => b.mtime - a.mtime));
   }
+  // lotto 265: scontri chiusi e riapertura (apiScontriChiusi)
+  if (await apiScontriChiusi(req, res, percorso, scontri, dopoScrittura)) return;
   // una riga nel registro (i tiri di dado e gli attacchi della scheda, anche dal tablet): l'unica scrittura non del master
   const r = /^\/api\/scontri\/([^/]+)\/riga$/.exec(percorso);
   if (r) {

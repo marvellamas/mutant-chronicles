@@ -50,6 +50,7 @@ import { cartaVeicoloPlancia } from './veicoli.js';
 import { stessaChiave } from '../veicoli-registro.js';
 import { elencoVeicoli, aggiornaVeicolo } from './veicoli-registro.js';
 import { statoScene, pannelloScene, apriElencoScene } from './mappa/scene.js';
+import { riapriScontro, leggiScontriChiusi } from './riapri-scontro.js';
 import { scontriInCorso } from '../mappa/stato-scene.js';
 import { elencoScene, leggiScena, salvaScena } from './mappa/api.js';
 import { nuovaScena, idScena, collegaAScontro } from '../mappa/scena.js';
@@ -150,6 +151,7 @@ export function renderTavolo(radice, ctx) {
     uiGalleria: { categoria: null, cerca: '', inCorso: false },
     // A.105: registro unico dei veicoli (veicoli/ sul server), stato dei pannelli «Colpito» delle carte
     veicoli: [],
+    scontriChiusi: [],
     firmaVeicoli: null,
     uiVeicoli: {},
   };
@@ -472,7 +474,8 @@ export function renderTavolo(radice, ctx) {
     const stScontro = Object.assign(stato, { pgAlTavolo: alTavolo.map((r) => stato.viste.get(r.file)).filter((v) => v?.completa) });
     const azScontro = { modifica, crea: (s) => salva(s), prepara: () => preparaScontro(), ridisegna: disegna, annullaColpo, indietro: indietroUi, reimposta: (id) => reimpostaUi(id), chiediIniziativa: () => iniziativaUi(null), centra: ctx.inMappa?.centra ? (p) => ctx.inMappa.centra(`partecipante:${p.id}`, ctx.inMappa?.volo ?? ctx.volo) : null, attacca: (p) => attacca(p, alTavolo),
       // fase 2, lotto 7: tablet dei giocatori collegati e campanellino
-      tablet: { collegati: stato.tablet ?? [], chiama: (p) => chiamaTablet(p) } };
+      tablet: { collegati: stato.tablet ?? [], chiama: (p) => chiamaTablet(p) },
+      riapri: ctx.master ? (c) => riapriDalTavolo(c.id, c.nome, 'dall’elenco degli scontri chiusi') : null };
     const cartePg = alTavolo.length
       ? h('div', { class: 'plancia-griglia' }, alTavolo.map((r) => (r.mancante ? cartaMancante(r.mancante)
         : stato.viste.get(r.file) ? conPezzo(cartaPg(ctx, stato.viste.get(r.file), r, turnoDi(r), colpitoPg, durateDi(stato.viste.get(r.file)), roundDi(stato.viste.get(r.file))), `partecipante:pg:${chiaveDaFile(r.file)}`, ctx.inMappa?.volo ?? ctx.volo) : cartaErrore(r, stato.errori.get(r.file)))))
@@ -480,7 +483,7 @@ export function renderTavolo(radice, ctx) {
     const carteNemici = nemiciInScontro().length
       ? h('div', { class: 'plancia-griglia' }, nemiciInCarta().map((p) => conPezzo(cartaNemico(ctx, p, { modifica, scontro: stato.scontro, durate: durateNemico(p), diTurnoOra: diTurno(stato.scontro)?.id === p.id, onColpito: () => colpitoNemico(p), onAttacca: () => attacca(p, alTavolo), onLancia: (i) => lancia(p, i, alTavolo), onRiduci: (v) => modifica((x) => riduciNemico(x, p.id, v)), onRegime: (k, r) => modifica((x) => confermaRegimeNemico(x, p.id, k, r, new Date())), onImmagine: () => immagineNemico(p) }), `partecipante:${p.id}`, ctx.inMappa?.volo ?? ctx.volo)))
       : null;
-    const scene = pannelloScene(ctx, stato.scene, { ridisegna: disegna, apri: (id) => ctx.azioni.mappa(id), scontroAperto: stato.ultimo ? (stato.scontro?.id ?? null) : undefined });
+    const scene = pannelloScene(ctx, stato.scene, { ridisegna: disegna, apri: (id) => ctx.azioni.mappa(id), riapri: ctx.master ? (v) => riapriDalTavolo(v.collegamento.scontro, v.nome, `dalla scena «${v.nome}»`) : null, riapribili: new Set((stato.scontriChiusi ?? []).map((c) => c.id)), scontroAperto: stato.ultimo ? (stato.scontro?.id ?? null) : undefined });
     // Galleria (N1): la stessa tab nella barra della mappa e nella pagina del Tavolo
     const galleria = pannelloGalleria(ctx, Object.assign(stato.uiGalleria, { indice: stato.galleria, errore: stato.erroreGalleria ?? null }), {
       ridisegna: () => { stato.galleria = stato.uiGalleria.indice ?? stato.galleria; stato.firmaGalleria = null; disegna(); },
@@ -661,7 +664,7 @@ export function renderTavolo(radice, ctx) {
         try {
           await scriviCartella(r.file, testoConSessione(testo, { pvAttuali: dopo.pv, ferite: dopo.ferite, statiAttivi: dopo.stati, ...(morente ? { morente } : {}) }, ctx.dati), { mtime });
         } catch (e) {
-          throw new Error(e.conflitto ? `${v.nome} è stato salvato altrove proprio ora: chiudi e riapri «Colpito».` : e.message);
+          throw new Error(e.conflitto ? `${v.nome} è stato salvato altrove proprio ora: chiudi e riapri «Colpito».` : e.scrittura ? `${e.message} Il colpo NON è stato applicato: ${v.nome} è ancora a ${v.pv.attuali} PV.` : e.message);
         }
         const ok = await modifica((x) => {
           let t = registraColpo(x, { bersaglio: `pg:${v.chiaveCartella}`, nome: v.nome, tipo: 'pg', file: r.file, testo: testoColpo(v.nome, colpo, ris), prima, dopo });
@@ -1224,6 +1227,19 @@ export function renderTavolo(radice, ctx) {
   // 12/10: la fascia «cartella vuota» e' cambiata? allora si ridisegna
   let cambiatoAvvio = false;
   const visti = new Map(); // file → mtime letto
+  // lotto 265: «Riapri lo scontro» (src/ui/riapri-scontro.js): il server rimette lo stato com'era; qui i file dei PG si riallineano al Round dello
+  // scontro come per uno scontro che comincia (seguiScontro: «nuovo»), e il Tavolo lo mostra subito
+  const riapriDalTavolo = (id, nome, da) => riapriScontro({
+    id, nome, da,
+    dopo: async (scontro) => {
+      const prima = stato.scontro;
+      stato.scontro = scontro;
+      stato.avvisoScontro = null;
+      await seguiScontro(prima, scontro);
+      stato.scontriChiusi = await leggiScontriChiusi();
+      disegna();
+    },
+  });
   const aggiorna = async (forza = false) => {
     const [elenco, selezione] = await Promise.all([elencoCartella(), forza ? Promise.resolve(stato.selezione) : leggiSelezione()]);
     if (!stato.attivo) return;
@@ -1293,6 +1309,13 @@ export function renderTavolo(radice, ctx) {
     try {
       if (!ctx.inMappa && await aggiornaInCorso()) cambiato = true;
     } catch { /* senza elenco: la testa non compare */ }
+    // lotto 265: gli scontri chiusi, per «Riapri lo scontro» (solo il PC del master, e solo quando non c'è uno scontro aperto)
+    try {
+      if (ctx.master && !stato.scontro) {
+        const chiusi = await leggiScontriChiusi();
+        if (JSON.stringify(chiusi) !== JSON.stringify(stato.scontriChiusi ?? [])) { stato.scontriChiusi = chiusi; cambiato = true; }
+      }
+    } catch { /* senza elenco: la voce non compare */ }
     // scontro aperto: si rilegge quando cambia la revisione (un'altra finestra, un altro PC)
     try {
       const aperto = await leggiScontroAperto();
