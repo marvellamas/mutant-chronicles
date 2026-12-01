@@ -266,6 +266,7 @@ button[aria-disabled="true"][data-motivo] { opacity: 0.45; cursor: not-allowed; 
 .barra-passi .motivo { flex: 1 1 0; min-width: 0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--tenue); }
 .barra-cima { margin: 0.5rem 0 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--bordo); }
 .barra-fondo { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--bordo); }
+.btn-avvisi[hidden] { display: none; }
 .barra-fondo[hidden] { display: none; }
 .etichetta-corta { display: none; }
 @media (max-width: 480px) {
@@ -2294,6 +2295,8 @@ body.schermo-intero .giocatori-pagina .mappa-tela { border-radius: 0; }
 /* «Mappa semplice» (N3): interruttore sempre visibile sulla mappa, in alto a destra */
 .mappa-badge-semplice { top: 0.6rem; left: auto; right: 0.6rem; cursor: pointer; font-weight: 600; }
 .mappa-badge-semplice.acceso { border-color: var(--accento); }
+/* lotto 265: l'area di movimento è nascosta (tasto M): un segno piccolo sotto «Semplice», dentro la mappa */
+.mappa-badge-area { top: 2.9rem; left: auto; right: 0.6rem; cursor: pointer; font-weight: 600; font-size: 0.8rem; border-color: var(--attenzione, var(--accento)); }
 
 /* 07/10: l'interruttore della nebbia automatica, in cima alla sezione Nebbia, ben visibile */
 .interruttore-mappa.interruttore-evidente { font-weight: 700; padding: 0.35rem 0.6rem; border: 2px solid var(--bordo); border-radius: var(--raggio); }

@@ -25,6 +25,8 @@ import { conLineaDallaMappa, presetDaLinea } from '../../dalla-mappa.js';
 import { h, svuota } from '../dom.js';
 import { spegni } from '../spento.js';
 import { pulsanteSchermoIntero } from '../schermo-intero.js';
+import { pulsanteAvvisi, pannelloAvvisi } from '../avvisi-direttore.js';
+import { leggiAvvisi } from '../../avvisi-invio.js';
 import { avviso, avvisoErrore } from '../avvisi.js';
 import { cameraIniziale, zoomVerso, sposta, adatta, mappaDaSchermo, schermoDaMappa, rettangoloVisibile, mantieniCentro, riadattaCentro } from '../../mappa/camera.js';
 import { DISPOSIZIONI, NOMI_DISPOSIZIONI, prossimaDisposizione, normalizzaDisposizione, larghezzaBarra, trascinaBordo, chiaveSchermo, etichettaVista } from '../../mappa/disposizione.js';
@@ -304,8 +306,13 @@ export function renderMappa(radice, ctx) {
       // suoni (07/10): musica di fondo dello scontro e, accanto, muto e volumi (disegnaAudio)
       el.audio = h('span', { class: 'mappa-audio', role: 'group', 'aria-label': 'Suoni' }),
       el.stato,
+      // lotto 265: il diario del Direttore anche sulla mappa (regola ferrea: il Direttore è sempre informato): lo stesso pulsante e lo stesso conteggio del
+      // Tavolo, nella barra che c'è già (nessuna riga in più). Compare solo se il server il diario lo dà (cioè sul PC del Direttore)
+      el.avvisi = pulsanteAvvisi(() => pannelloAvvisi()),
       // lotto 166: schermo intero (src/ui/schermo-intero.js), in fondo alla barra con lo stato del salvataggio
       pulsanteSchermoIntero()));
+  el.avvisi.hidden = true;
+  leggiAvvisi().then((v) => { if (v) el.avvisi.hidden = false; });
   el.riquadro = h('div', { class: 'mappa-tela', tabindex: '0', 'aria-label': 'Mappa: rotella per lo zoom, barra spaziatrice e mouse o trascinamento per spostarsi' });
   el.suggerimento = h('div', { class: 'mappa-suggerimento', hidden: true, role: 'status' });
   el.riquadro.append(el.suggerimento);
@@ -317,7 +324,10 @@ export function renderMappa(radice, ctx) {
   el.semplice = h('button', { type: 'button', class: 'mappa-badge mappa-badge-semplice segno-semplice', hidden: true, onclick: () => apriRegolazioniSemplice() });
   // A.198: la scala della mappa si legge sempre (decide quale misura hanno le creature), in un angolo; un clic porta alle regolazioni
   el.scalaBadge = h('button', { type: 'button', class: 'mappa-badge mappa-badge-scala', hidden: true, onclick: () => apriRegolazioniScala() });
-  el.riquadro.append(el.liberoInfo, el.gruppoInfo, el.semplice, el.scalaBadge);
+  // lotto 265: con M (o dal menu del token) l'area di movimento si spegne e la scelta si ricorda nel browser; l'avviso c'era solo nell'istante del tasto.
+  // Adesso un segno fisso, piccolo e dentro la mappa (come «Semplice»: nessuna riga in più in alto), dice che è spenta e la riaccende con un clic
+  el.areaNascosta = h('button', { type: 'button', class: 'mappa-badge mappa-badge-area', hidden: true, title: 'L’area di movimento è nascosta (tasto M). Clic per mostrarla di nuovo.', onclick: () => cambiaMostraArea(true) }, 'Area nascosta (M)');
+  el.riquadro.append(el.liberoInfo, el.gruppoInfo, el.semplice, el.areaNascosta, el.scalaBadge);
   el.pannello = h('div', { class: 'mappa-pannello', 'aria-label': 'Collegamento, template, muri, nebbia, luci, vista giocatori e griglia' });
   // 13/10 (richiesta di Marcello): «Mappa semplice» sta qui, con le altre regolazioni
   el.sempliceInt = h('button', { type: 'button', role: 'switch', class: 'interruttore-mappa', onclick: () => cambiaSemplice() });
@@ -3004,6 +3014,8 @@ export function renderMappa(radice, ctx) {
   /** L'interruttore sulla mappa: testo e stato dalla scena. */
   function aggiornaSemplice() {
     const v = mappaSemplice(st.scena);
+    // con la Mappa semplice l'area non conta: il segno serve solo quando l'area sarebbe attiva e invece è spenta
+    if (el.areaNascosta) el.areaNascosta.hidden = !st.scena || v || st.mostraArea !== false;
     if (el.semplice) {
       // 13/10: solo un segno di stato, e solo quando è accesa (nella barra resta spazio)
       el.semplice.hidden = !st.scena || !v;
@@ -3328,6 +3340,7 @@ export function renderMappa(radice, ctx) {
   function cambiaMostraArea(v = !st.mostraArea) {
     st.mostraArea = v;
     scriviLocale('mutant-mappa-mostra-area', v);
+    aggiornaSemplice();
     avviso(v ? 'Area di movimento mostrata (M per nasconderla).' : 'Area di movimento nascosta (M per mostrarla); il percorso resta.', { chiave: 'mostra-area' });
     disegnaPannelli();
     ridisegna(['aree', 'sopra']);
