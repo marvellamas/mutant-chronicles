@@ -7,7 +7,7 @@ import { avvisoIncantesimo, contoDaScheda, motivoBloccoIncantesimi } from '../qu
 import { contaComeConosciuto } from '../incantesimi-a-mano.js';
 import { calcolaScheda, validaLivello, modOrdinario } from '../calc.js';
 import { prossimoLivello, applicaLivello } from '../character.js';
-import { passiDelLivello, descriviVoce } from '../avanzamento.js';
+import { passiDelLivello, descriviVoce, contoIncantesimiDelLivello } from '../avanzamento.js';
 import { info, etichettaMacro, pallini } from './tooltip.js';
 import { classeMacrofamiglia } from '../palette.js';
 import { componenteTiro } from './tiro.js';
@@ -388,7 +388,8 @@ function passoIncantesimi(c) {
   // A.176: un aggiunto a mano APPRESO conta come conosciuto (resta fuori dalle quote): lo si dice, senza bloccare la scelta
   const apprendiAMano = new Set((prima.incantesimi.aMano ?? []).filter(contaComeConosciuto).map((i) => i.nome));
   const nuovi = voce.incantesimi ?? [];
-  const conto = contoDaScheda(q);
+  // lotto 267: lo stesso conto della conferma (src/avanzamento.js → contoIncantesimiDelLivello); la scheda calcolata nasconderebbe l'incantesimo oltre quota
+  const conto = contoIncantesimiDelLivello(c.personaggio, voce, dati) ?? contoDaScheda(q);
   const catalogo = dati.incantesimi.incantesimi;
   const cambia = (nome, aggiungi) => c.aggiornaVoce({ incantesimi: aggiungi ? [...nuovi, nome] : nuovi.filter((n) => n !== nome) });
   // A.188 (28/10): il conto è quello unico di src/quote-incantesimi.js; quote, famiglie e livello massimo valgono di nuovo:
@@ -398,9 +399,14 @@ function passoIncantesimi(c) {
     // lotto 216 (A.287, C): chi non può procedere deve sapere cosa manca e chi lo sblocca — una riga, non un riquadro
     (() => { const m = motivoBloccoIncantesimi(conto, catalogo, { noti, nuovi, master: c.master }); return m ? h('p', { class: 'nota attenzione', role: 'status' }, m) : null; })(),
     h('div', { class: 'contatori' },
-      h('p', { class: `contatore ${conto.residuo === 0 ? 'ok' : 'attenzione'}` }, h('strong', {}, `${conto.imparati} / ${conto.totale}`), ' incantesimi conosciuti'),
+      h('p', { class: `contatore ${conto.residuo === 0 && !conto.oltre ? 'ok' : 'attenzione'}` }, h('strong', {}, `${conto.imparati} / ${conto.totale}`), ' incantesimi conosciuti'),
       Object.entries(conto.perMacro).map(([m, x]) => h('p', { class: 'contatore piccolo' }, h('strong', {}, m), `: ${x.scelti} conosciuti, quota di Classe ${x.quota}`)),
       h('p', { class: 'contatore piccolo' }, h('strong', {}, 'Liberi'), `: ${conto.liberiUsati} usati su ${conto.liberi}`)),
+    // lotto 267: oltre la quota si sceglie lo stesso (regola ferrea), ma si dice, con i numeri; la conferma resta accesa
+    conto.oltre ? h('p', { class: 'nota attenzione avviso-oltre-quota', role: 'status' },
+      `Hai scelto ${conto.imparati} incantesimi, la quota è ${conto.totale}${conto.liberiUsati > conto.liberi ? ` (liberi ${conto.liberiUsati} su ${conto.liberi})` : ''}: ${conto.oltre === 1 ? 'uno resta' : `${conto.oltre} restano`} nello storico, senza effetto. Puoi procedere comunque: il Direttore lo trova nel diario.`) : null,
+    // lotto 267: che cosa scriverà la conferma, con i nomi (gli stessi del Riepilogo)
+    conto.daRegistrare?.length ? h('p', { class: 'nota da-registrare' }, h('strong', {}, 'Verranno registrati a questo livello: '), conto.daRegistrare.join(', '), '.') : null,
     dati.incantesimi.macrofamiglie.map((m) => h('section', { class: 'famiglia' },
       h('h3', {}, m.nome),
       m.specializzazioni.map((sp) => h('fieldset', { class: 'specializzazione' },

@@ -33,7 +33,7 @@ import { bozzaDi, impostaBozza, leggiBozzaSalvata, salvaBozza } from '../bozza-a
 import { confermaScadenzaVincolo } from '../pietre-di-luna.js';
 import { confermaAssegnazione, assegna as assegnaAdeguamento, adeguamentoAperto, puntiDellEvento, conPunti } from '../adeguamento-abilita.js';
 import { modalitaMaster, mostraMarchio, statoContestoMaster, registro as registroMaster, nuovaCorrezione, aggiungiCorrezione, annullaCorrezione, avvisoAnnulla, registraDiretta, nascondiNote, differenzeDirette, differenzeOggetti, ripristinoDiretta, descriviScelte, soloScelte, ripristinaScelte, masterDiverso, normalizzaCircostanzeMaster } from '../correzioni-master.js';
-import { descriviVoce, postiTalenti, applicaSceltaTalento, eccezioneSpecializzazione, scelteSuccessive, applicaSceltaSuccessiva, adattaScelteSuccessive } from '../avanzamento.js';
+import { descriviVoce, postiTalenti, applicaSceltaTalento, eccezioneSpecializzazione, scelteSuccessive, applicaSceltaSuccessiva, adattaScelteSuccessive, contoIncantesimiDelLivello } from '../avanzamento.js';
 import { riquadroTalenti } from './talenti-scelta.js';
 import { registraTiro as registraTiroAvanzamento, correggiTiro as correggiTiroAvanzamento, liberaTiri as liberaTiriAvanzamento, registraDaEvento as tiriDaEvento, classeBloccata, tiriPerVoce } from '../tiri-avanzamento.js';
 import { segnaModalitaMaster, modalitaMasterDi, esciModalitaMaster } from './ritorno.js';
@@ -66,6 +66,7 @@ import { bloccoControNemico } from './attacco-pg.js';
 import { registraIncantesimo, terminaIncantesimo, concentrazioniInterrotte } from '../durate-incantesimi.js';
 import { usaConsumabile, consumabiliMistici, applicaCreazione } from '../consumabili-mistici.js';
 import { rigaStorico, testoProcedi, allineaStorico } from '../storico.js';
+import { leggiBozzaSalita, salvaBozzaSalita } from '../bozza-salita.js';
 import { applicaMedita } from '../medita.js';
 import { aggiungiTiro } from '../tiri-scheda.js';
 import { conAvviso } from './procedi.js';
@@ -379,7 +380,7 @@ function daIndirizzo() {
       location.hash = hashDaIgnorare;
       return;
     }
-    stato.sali = null;
+    chiudiBozzaSali();
   }
   const completa = location.hash.match(/^#\/p\/([\w-]+)\/(completa|togli)$/);
   if (stato.completa && !(completa && completa[1] === stato.id && completa[2] === stato.completa.modo)) stato.completa = null;
@@ -1416,6 +1417,15 @@ function registraStorico(testo) {
  * con «Procedi comunque» la salita si apre lo stesso e nello storico resta la riga.
  */
 /** La bozza di una salita nuova. A.297: se il primo tiro di questo livello è già registrato, riparte da lì (Classe e dadi), anche dopo aver chiuso la schermata. */
+/** Lotto 267: la bozza della salita si salva nel browser a ogni cambio (un ricaricamento non la perde) e si toglie quando la salita finisce. */
+function salvaBozzaSali() {
+  if (stato.sali && !stato.sali.correzione) salvaBozzaSalita(globalThis.localStorage, stato.id, 2 + stato.livelli.length, stato.sali);
+}
+function chiudiBozzaSali() {
+  if (stato.sali && !stato.sali.correzione) salvaBozzaSalita(globalThis.localStorage, stato.id, 2 + stato.livelli.length, null);
+  stato.sali = null;
+}
+
 function bozzaSalita(extra = {}) {
   const liv = 2 + stato.livelli.length;
   const classe = classeBloccata(stato.scelte, liv);
@@ -1454,6 +1464,7 @@ async function saliDiLivello() {
   const motivo = [sp.completa === false ? 'la creazione non risulta completa' : null, avvisoPrimaDiSalire(sp)].filter(Boolean).join('; ') || null;
   await conAvviso(registraStorico, { azione: `Sali al livello ${2 + stato.livelli.length}`, motivo, fai: (forza) => {
     stato.sali = bozzaSalita(forza ? { procedi: true } : {});
+    salvaBozzaSali();
     vai(`#/p/${stato.id}/sali/0`);
   } });
 }
@@ -1643,8 +1654,13 @@ function apriSali(passo) {
   // A.187: l'indirizzo scritto a mano non aggira il blocco dei PX (la correzione di un livello passato non è una salita)
   const g = !stato.sali ? permessoPx() : null;
   if (g && !g.ok) { stato.messaggioScheda = { tipo: 'attenzione', testo: g.motivo }; return vai(`#/p/${stato.id}`); }
-  if (!stato.sali) stato.sali = bozzaSalita();
+  if (!stato.sali) {
+    // lotto 267: dopo un ricaricamento (Safari su iPhone ricarica le schede in secondo piano) la bozza torna dal browser, spunte comprese
+    const salvata = leggiBozzaSalita(globalThis.localStorage, stato.id, 2 + stato.livelli.length);
+    stato.sali = salvata ? { ...bozzaSalita(), ...salvata, ui: { aperti: new Set(), filtroTalenti: null } } : bozzaSalita();
+  }
   stato.sali.passo = passo;
+  salvaBozzaSali();
   renderSaliPagina();
   window.scrollTo(0, 0);
 }
@@ -1707,6 +1723,7 @@ function renderSaliPagina() {
         if (v === undefined || v === null || (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length) || (Array.isArray(v) && !v.length)) delete voce[k];
       }
       bozza.voce = voce;
+      salvaBozzaSali();
       renderSaliPagina();
     },
     vaiPasso: (i) => vai(`#/p/${stato.id}/sali/${i}`),
@@ -1752,13 +1769,18 @@ function renderSaliPagina() {
         if (!ok) return undefined;
         bozza.procedi = true;
         registraStorico(testoProcedi(`salita ${conOrdinale('al', livelloNuovo)} livello`, avvisiSalita.map((e) => e.problema).join('; ')));
+        // lotto 267: al Direttore, come la correzione di un livello (lotto 249): mancava per la salita
+        mandaAvviso({ chi: stato.scelte?.nome, cosa: `salita ${conOrdinale('al', livelloNuovo)} livello con «Procedi comunque»`, motivo: avvisiSalita.map((e) => e.problema).join('; '), dove: 'storico del personaggio', gravita: 'grossa' });
       }
+      // lotto 267 (regola ferrea): la salita oltre la quota non si ferma, e il Direttore la legge nel diario con nome, quota e scelte
+      const contoInc = contoIncantesimiDelLivello(personaggio(), bozza.voce, dati);
+      if (contoInc?.oltre) mandaAvviso({ chi: stato.scelte?.nome, cosa: `salita ${conOrdinale('al', 2 + stato.livelli.length)} livello con incantesimi oltre la quota`, numeri: `${contoInc.imparati} su ${contoInc.totale} di quota (liberi ${contoInc.liberiUsati} su ${contoInc.liberi}); scelti: ${contoInc.daRegistrare.join(', ')}`, motivo: `${contoInc.oltre === 1 ? 'uno resta' : `${contoInc.oltre} restano`} nello storico, senza effetto`, dove: 'storico del personaggio', gravita: 'grossa' });
       if (forzati.length) storicoIncantesimi(`Aggiunti ${(bozza.voce.incantesimi ?? []).join(', ')} (${2 + stato.livelli.length}° livello) oltre le regole, con l’avviso: ${forzati[0].problema}`);
       const primaSalita = personaggio();
       cambiaLivelli(applicaLivello(personaggio(), bozza.voce).livelli);
       // gli incantesimi forzati hanno già la loro riga (sopra); gli altri, scelti nelle regole, una riga qui
       if (!forzati.length) storicoVariazione(primaSalita, personaggio(), `${1 + stato.livelli.length}° livello`);
-      stato.sali = null;
+      chiudiBozzaSali();
       stato.passo = PASSO_SCHEDA;
       persisti();
       if (!stato.salvataggioOk) alert(`Livello aggiunto, ma non salvato nel browser. ${testoSalvataggioFallito()}`);
@@ -1766,7 +1788,7 @@ function renderSaliPagina() {
     },
     esci() {
       if (bozzaModificata() && !confirm(MSG_USCITA)) return;
-      stato.sali = null;
+      chiudiBozzaSali();
       vai(`#/p/${stato.id}`);
     },
   }));

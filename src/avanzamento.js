@@ -486,6 +486,30 @@ export function statoQuote(stato, dati) {
 }
 
 /**
+ * Lotto 267 (T10 di Davide, collaudo del 1/12): il conto degli incantesimi del livello che si sta scegliendo. Il passo
+ * «Incantesimi» di «Sali di livello» contava sulla scheda calcolata, dove un incantesimo oltre la quota finisce nello
+ * storico (A.184) e quindi **non** si vede: tre spunte e «20/20», nessun avviso. La conferma invece contava giusto (21 su 20,
+ * `controllaIncantesimi`). Adesso il passo e la conferma leggono lo stesso conto: `statoQuote` dello stato col livello
+ * applicato. Una regola, un posto. `daRegistrare` sono i nomi che la conferma scrive nella voce del livello, senza doppioni.
+ * @returns { livelloMassimo, accesso, perMacro: { m: { quota, scelti } }, liberi, liberiUsati, totale, imparati, residuo, oltre, daRegistrare } o null
+ */
+export function contoIncantesimiDelLivello(personaggio, voce, dati) {
+  const { stato } = ricalcola(personaggio, dati);
+  if (!stato) return null;
+  const v = isOggetto(voce) ? voce : {};
+  const q = statoQuote(applicaVoce(stato, v, dati), dati);
+  const perMacro = Object.fromEntries(Object.entries(q.perMacro).map(([m, quota]) => [m, { quota, scelti: q.noti.filter((i) => i.macrofamiglia === m).length }]));
+  const imparati = q.noti.length;
+  return {
+    livelloMassimo: q.livelloMassimo, accesso: !!q.accesso, perMacro, liberi: q.liberi, liberiUsati: q.liberiUsati,
+    totale: q.totale, imparati, residuo: q.totale - imparati,
+    // quanti sono oltre: il più grande dei due modi di sforare (il totale, o i liberi quando una famiglia supera la sua quota)
+    oltre: Math.max(0, imparati - q.totale, q.liberiUsati - q.liberi),
+    daRegistrare: [...new Set(Array.isArray(v.incantesimi) ? v.incantesimi : [])],
+  };
+}
+
+/**
  * A.184: nei Talenti nuovi, le Tecniche e gli incantesimi oltre le quote che il personaggio ha adesso (perché il
  * Talento da cui dipendevano non è stato ripreso) sono «storico»: restano leggibili, senza effetti. Si tengono attivi,
  * nell'ordine in cui sono stati scelti, quelli che le quote coprono; la Tecnica di una fonte indipendente (Tecniche del

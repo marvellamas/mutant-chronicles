@@ -141,6 +141,11 @@ function vietato(ctx, proposta, campi) {
 
 export function contatore(rimasti, totale, etichetta) {
   const classe = rimasti === 0 ? 'ok' : rimasti < 0 ? 'errore' : 'attenzione';
+  // lotto 267: oltre il totale il contatore non dice «−1 da spendere» (che non si capisce): dice quanti sono in più, e che si procede
+  if (rimasti < 0) {
+    return h('p', { class: `contatore ${classe}`, role: 'status' },
+      h('strong', {}, `${totale - rimasti} su ${totale}`), ` ${etichetta}: ${-rimasti} in più. Puoi procedere comunque: alla conferma resta un avviso, e il Direttore lo trova nel diario.`);
+  }
   return h('p', { class: `contatore ${classe}`, role: 'status' },
     h('strong', {}, String(rimasti)), ` ${etichetta} da spendere su ${totale}`);
 }
