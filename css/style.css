@@ -3237,3 +3237,13 @@ p.da-applicare { margin: 0.2rem 0 0.5rem; }
 .avviso-segno { grid-row: span 2; align-self: start; }
 .avviso-riga { }
 .avviso-dove { grid-column: 2; }
+
+/* lotto 266 — «Così lo lanci»: la riga della versione scelta, a vista sotto i pulsanti del livello (src/ui/lancio.js) */
+.cosi-lo-lanci { margin: 0.35rem 0 0; padding: 0.3rem 0.5rem; border-left: 3px solid var(--bordo); }
+.cosi-lo-lanci .cosi-titolo { margin: 0 0 0.15rem; font-size: 0.85rem; }
+.cosi-lo-lanci .cosi-voci { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.05rem 0.8rem; margin: 0; font-size: 0.85rem; }
+.cosi-lo-lanci .cosi-voci > div { display: flex; gap: 0.35rem; align-items: baseline; min-width: 0; }
+.cosi-lo-lanci .cosi-voci dt { margin: 0; color: var(--tenue); white-space: nowrap; }
+.cosi-lo-lanci .cosi-voci dt::after { content: ':'; }
+.cosi-lo-lanci .cosi-voci dd { margin: 0; font-weight: 600; }
+.cosi-lo-lanci .cosi-voci .cosi-costo { grid-column: 1 / -1; }

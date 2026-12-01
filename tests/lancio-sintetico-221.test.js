@@ -29,6 +29,9 @@ function righeFinoA(pannello, fino) {
       if (x === fino) { trovato = true; return; }
       if (String(x.testo ?? '').trim()) n++;
       if (x.tagName === 'DETAILS' && !x.open) { for (const c of x.children) if (c.tagName === 'SUMMARY') visita({ children: [c] }); continue; }
+      // lotto 266: «Così lo lanci» è una griglia (tre colonne a 820 px, misurate nel browser: 96 px per sei voci). Contare dt e dd come
+      // righe a sé la farebbe sembrare quattro volte più alta di quanto è: qui vale una riga ogni due voci, per difetto prudente.
+      if (String(x.className ?? '').includes('cosi-voci')) { n += Math.ceil(x.children.length / 2); continue; }
       visita(x);
     }
   };
@@ -69,11 +72,12 @@ test('A VISTA: i PM che si pagano, il livello dichiarato e, quando serve, la Pro
   const { pannello } = lancio();
   const t = pannello.textContent;
   assert.match(t, /Lancia \(−3 PM\)/, 'il costo nel pulsante');
-  assert.match(t, /· 3 personali/, 'i PM che si pagano e da dove');
+  assert.match(t, /3 PM · 3 personali/, 'i PM che si pagano e da dove (in «Così lo lanci» dal lotto 266)');
   assert.match(t, /Livello 3 · 3 PM/, 'il livello dichiarato');
   assert.match(t, /Prova di Potere/, 'la Prova di Potere (anche «non richiesta») è detta');
   assert.match(t, /Da dove prendi i PM/, 'con due batterie c’è una scelta: resta a vista');
-  assert.match(t, /Durata:/, 'la durata');
+  // lotto 266: la durata si legge in «Così lo lanci» (anche «istantanea»), non più nella riga «Durata:» del risultato
+  assert.match(pannello.querySelector('.cosi-lo-lanci')?.textContent ?? '', /Durata/, 'la durata');
 });
 
 test('L’AVVISO «⚠ oltre il livello massimo» si raggruppa, non si nasconde: la riga resta scritta, e un livello sconsigliato scelto lo dice', () => {

@@ -8,7 +8,7 @@ import { pillola } from './attacco.js';
 import { listaProvenienza } from './tooltip.js';
 import { riquadroDanno, rigaScelte, interruttore, pannelloPassi, pannelloSintetico, disponi } from './pannello-passi.js';
 import { rigaProvenienzaIncantesimo, edizioneCorrenteIncantesimi, motivoIndietro } from '../provenienza-incantesimi.js';
-import { calcolaLancio, dichiarazioneLancio, versioniLancio, contenitoriLancio, livelloVersione } from '../lancio.js';
+import { calcolaLancio, dichiarazioneLancio, versioniLancio, contenitoriLancio, livelloVersione, cosiLoLanci } from '../lancio.js';
 import { incantesimiDaOggetti, trovaIncantesimoOggetto, attivazioneOggetto } from '../incantesimi-artefatti.js';
 import { classeMacrofamiglia } from '../palette.js';
 import { avviso } from './avvisi.js';
@@ -159,6 +159,8 @@ function corpo(ctx, inc, intestazione) {
   // regole del lancio. Le scelte fatte lì e diverse dal normale restano a vista come «Attive: … ✕».
   const sint = {};
   const risultatoSint = risultato(ctx, inc, r, sint);
+  // lotto 266: «Così lo lanci», la riga della versione scelta a vista (prima stava dietro «Altro ▾» come «La versione»)
+  const cosi = riquadroCosi(cosiLoLanci(inc, r, sint.durata.durata));
   const motivoOltre = versioni.find((v) => v.motivo)?.motivo ?? null;
   const bottoneVersione = (v) => h('button', {
     type: 'button', class: `btn scelta-btn${v.livello === d.versione ? ' scelta' : ''}`, 'aria-pressed': String(v.livello === d.versione),
@@ -175,6 +177,7 @@ function corpo(ctx, inc, intestazione) {
       h('summary', {}, `⚠ Oltre il tuo livello massimo: ${oltre.map((v) => v.livello).join(', ')}`),
       h('div', { class: 'scelta-pulsanti' }, oltre.map(bottoneVersione))) : null,
     sceltaOltre ? h('p', { class: 'motivo', role: 'status' }, `⚠ Livello ${d.versione}: ${motivoOltre}; si può scegliere comunque.`) : null,
+    cosi,
     // lotto 211: il segno compare solo se un campo della scheda non è della Magia corrente, e si spegne da sé
     (() => {
       const riga = rigaProvenienzaIncantesimo(inc, edizioneCorrenteIncantesimi(ctx.dati.incantesimi), motivoIndietro(ctx.dati.incantesimi, inc));
@@ -194,11 +197,9 @@ function corpo(ctx, inc, intestazione) {
   ].filter(Boolean);
   const attive = tutteAttive.length ? h('p', { class: 'voci-attive', role: 'group', 'aria-label': 'Opzioni attive' }, h('strong', {}, 'Attive: '),
     tutteAttive.map((v) => h('button', { type: 'button', class: 'etichetta voce-attiva', title: 'Tocca per toglierla', 'aria-label': `Togli: ${v.testo}`, onclick: () => imposta(v.togli) }, `${v.testo} ✕`))) : null;
-  const riga = passi.Versione[2]; // la scheda della versione (dl): dietro «Altro ▾»
   const altro = [
     { titolo: 'Anticipazione', contenuto: passi.Anticipazione },
     { titolo: 'Condizioni', contenuto: passi.Condizioni },
-    { titolo: 'La versione', contenuto: riga },
     { titolo: 'Bersagli', contenuto: sint.durata.soloBersagli },
     { titolo: 'Regole di questo lancio', contenuto: sint.dettagli },
   ];
@@ -206,6 +207,21 @@ function corpo(ctx, inc, intestazione) {
     ...intestazione, modalita: h('div', { class: 'lancio-sintesi-scelte' }, livelli, sceltaFonte ? disponi(sceltaFonte) : null),
     risultato: risultatoSint, attive, altro, altroNota: 'Anticipazione, Condizioni, bersagli, regole del lancio…', stato, ridisegna: ctx.azioni.ridisegna,
   });
+}
+
+/**
+ * Lotto 266 — «Così lo lanci»: una riga corta per ogni caratteristica della versione scelta, poi il costo. I valori vengono da
+ * `cosiLoLanci` (src/lancio.js), che li prende dagli stessi posti del lancio: il riquadro non calcola niente da sé.
+ */
+function riquadroCosi(c) {
+  if (!c?.righe) return null;
+  return h('div', { class: 'cosi-lo-lanci', role: 'status', 'aria-live': 'polite', 'aria-label': 'Così lo lanci' },
+    h('p', { class: 'cosi-titolo' }, h('strong', {}, 'Così lo lanci'), c.livello ? ` · livello ${c.livello}` : ''),
+    h('dl', { class: 'cosi-voci' },
+      c.righe.map((x) => h('div', {}, h('dt', {}, x.colonna), h('dd', {}, x.valore,
+        x.nota ? h('small', { class: 'nota' }, ` (${x.da ? `era ${x.da}, ` : ''}${x.nota})`) : null))),
+      c.pm !== null ? h('div', { class: 'cosi-costo' }, h('dt', {}, 'Costo'), h('dd', {}, `${c.pm} PM${c.fonte ? ` · ${c.fonte}` : ''}${c.azioni ? ` · ${c.azioni}` : ''}`,
+        c.perche ? h('small', { class: 'nota' }, ` (${c.perche})`) : null)) : null));
 }
 
 /**
@@ -261,7 +277,7 @@ function risultato(ctx, inc, r, sint = null) {
       // danno (e cura) da tirare in evidenza in cima: una riga per colonna della scheda, con la provenienza piccola
       riquadroDanno([...(r.danno?.voci ?? []).map((x) => ({ etichetta: (r.danno.voci.length > 1 ? x.colonna : 'Danno'), valore: x.testo, dettagli: [x.provenienza && x.provenienza !== x.base ? x.provenienza : null] })),
         ...(r.cura?.voci ?? []).map((x) => ({ etichetta: 'Cura', valore: x.testo, dettagli: [x.colonna, x.provenienza && x.provenienza !== x.base ? x.provenienza : null] }))]),
-      h('p', { class: 'costo-lancio' }, h('strong', {}, `${r.pm_costo} PM`), ` · ${doveSpesa || '—'}`,
+      sint ? null : h('p', { class: 'costo-lancio' }, h('strong', {}, `${r.pm_costo} PM`), ` · ${doveSpesa || '—'}`,
         r.costo.length > 1 ? h('small', { class: 'nota' }, ` (${r.costo.map((c, i) => (i ? `${segno(c.valore)} ${c.etichetta}` : `${c.valore} ${c.etichetta}`)).join(', ')})`) : null),
       r.prova_richiesta
         ? [h('p', { class: 'va-attacco' }, 'Prova di Potere ', pillola(inc.nome, r.va_potere_finale, r.provenienza), h('small', { class: 'nota' }, ` · ${r.motivi_prova.join('; ')}`)),
@@ -274,7 +290,7 @@ function risultato(ctx, inc, r, sint = null) {
           ? [h('div', { class: 'riga-anticipata' }, h('dt', {}, `${r.anticipazione.valore.aspetto} (anticipata)`), h('dd', {}, h('strong', {}, 'valore da definire al tavolo'), h('small', { class: 'nota' }, ` (${r.anticipazione.valore.daDefinire})`)))]
           : r.anticipazione.valore.righe.map((x) => h('div', { class: 'riga-anticipata' }, h('dt', {}, `${x.colonna} (anticipata)`),
             h('dd', {}, h('strong', {}, x.a), h('small', { class: 'nota' }, ` (era ${x.da}${x.nota ? `; ${x.nota}` : ''})`))))) : []),
-        h('div', {}, h('dt', {}, 'Azioni'), h('dd', {}, azioni ?? '—', r.azioni.focalizzazione ? ' + 1 AP di Focalizzazione prima' : '')),
+        sint ? null : h('div', {}, h('dt', {}, 'Azioni'), h('dd', {}, azioni ?? '—', r.azioni.focalizzazione ? ' + 1 AP di Focalizzazione prima' : '')),
         h('div', {}, h('dt', {}, 'Concentrazione'), h('dd', {}, CONCENTRAZIONE[r.concentrazione] ?? 'da verificare')),
         r.tiro_per_colpire ? h('div', {}, h('dt', {}, 'Tiro per colpire'), h('dd', {}, `${r.tiro_per_colpire.abilita} ${numero(r.tiro_per_colpire.va)} (${segno(r.tiro_per_colpire.bonus)})`)) : null,
         r.contatto ? h('div', {}, h('dt', {}, 'Contatto'), h('dd', {}, `${r.contatto.abilita} ${numero(r.contatto.va)} (${segno(L.contatto.va)}) `, h('small', { class: 'nota' }, r.contatto.nota))) : null,
@@ -324,8 +340,8 @@ function bloccoDurata(ctx, inc, r) {
     : durata.tipo === 'tempo' ? `${durata.testo}, promemoria senza contatore` : durata.testo;
   // lotto 221: la durata (con modalità e Concentrazione) e i bersagli si possono dare separati: il pannello sintetico tiene a vista
   // la durata e mette i bersagli dietro «Altro ▾»; chi li vuole insieme (l'incantesimo da oggetto) usa `elemento`
-  const partiDurata = () => [
-    h('p', {}, h('strong', {}, 'Durata: '), testo, durata.anticipata ? h('small', { class: 'nota' }, ' (anticipata)') : null,
+  const partiDurata = (senzaTesto = false) => [
+    senzaTesto ? null : h('p', {}, h('strong', {}, 'Durata: '), testo, durata.anticipata ? h('small', { class: 'nota' }, ' (anticipata)') : null,
       durata.concentrazione ? h('small', { class: 'nota' }, ' · a Concentrazione: si mantiene un solo incantesimo') : null),
     op.modalita.length ? rigaScelte('Modalità', op.modalita.map((m) => ({ valore: m.id, etichetta: m.nome })), durata.modalita ?? op.modalita[0].id, (v) => { u.modalita = v; ridisegna(); }) : null,
     op.concentrazioneAScelta ? interruttore('Con Concentrazione', u.concentrazione, (v) => { u.concentrazione = v; ridisegna(); }, { mod: 'durata massima' }) : null,
@@ -342,7 +358,9 @@ function bloccoDurata(ctx, inc, r) {
     ] : null,
   ];
   const elemento = h('div', { class: 'riquadro durata-lancio' }, ...partiDurata(), ...partiBersagli());
-  const soloDurata = h('div', { class: 'riquadro durata-lancio' }, ...partiDurata());
+  // lotto 266: nel pannello sintetico la durata si legge in «Così lo lanci»; qui restano modalità e Concentrazione, se ci sono
+  const scelteDurata = partiDurata(true).filter(Boolean);
+  const soloDurata = scelteDurata.length ? h('div', { class: 'riquadro durata-lancio' }, ...scelteDurata) : null;
   const soloBersagli = conDurata ? h('div', { class: 'durata-lancio' }, ...partiBersagli()) : null;
   const registrazione = () => {
     if (!conDurata) return null;
@@ -354,7 +372,7 @@ function bloccoDurata(ctx, inc, r) {
     const ar = u.se ? arIncantesimo(inc, r.livello, ctx.dati, r.anticipazione?.valore) : null;
     return { nome: inc.nome, livello: r.livello, durata, bersagli, ...(ar ? { ar } : {}) };
   };
-  return { elemento, soloDurata, soloBersagli, registrazione };
+  return { elemento, soloDurata, soloBersagli, registrazione, durata };
 }
 
 /**

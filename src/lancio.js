@@ -137,6 +137,60 @@ export function versioniLancio(incantesimo, scheda, dati = null) {
 }
 
 /**
+ * Lotto 266 — «Così lo lanci»: con la versione scelta, che cosa si ottiene (richiesta di Marcello: con Piattaforma Levitante non
+ * capiva mai con che potenza lanciava, perché la riga della versione stava dietro «Altro ▾»).
+ *
+ * Tutti e 90 gli incantesimi hanno la tabella delle versioni (`versioni`, una riga per livello, colonne della scheda del manuale):
+ * la scalatura è sempre lì, e qui se ne legge la riga del livello scelto. **Nessun numero si calcola due volte**: ogni valore viene
+ * dallo stesso posto da cui lo prende il lancio —
+ *   - danno e cura dal calcolo del lancio (`r.danno`, `r.cura`: col bonus di SAG e dei Talenti, quello che si tira);
+ *   - la durata da `durataLancio` (src/durate-incantesimi.js), cioè quella che «Lancia» registra fra gli incantesimi in corso, con la
+ *     modalità e la Concentrazione scelte; le colonne di durata dell'altra modalità non si mostrano (non valgono per questo lancio);
+ *   - l'aspetto anticipato col valore nuovo della scala (`r.anticipazione.valore`, lo stesso che legge `durataLancio` e `arIncantesimo`);
+ *   - il resto è la cella della tabella così come la scrive il manuale (gittata, dimensioni, carico, bersagli…): l'app non la ricalcola
+ *     e non ci aggiunge numeri che non sa.
+ * Livello e PM stanno già sul pulsante della versione; il costo vero (con Anticipazione e Talenti) è `r.pm_costo`.
+ * @param r il risultato di `calcolaLancio` (o dell'adattatore dei nemici)
+ * @param durata il risultato di `durataLancio` per questo lancio, o null
+ * @returns {{ livello, righe: { colonna, valore, nota?, da? }[], pm, azioni }}
+ */
+export function cosiLoLanci(incantesimo, r, durata = null) {
+  const riga = (incantesimo?.versioni ?? []).find((x) => livelloVersione(x) === r?.livello) ?? {};
+  const D = incantesimo?.meccanica?.durata;
+  const colonneDurata = new Set(D?.tipo === 'durata' ? [D.colonna, D.concentrazione, ...(D.modalita ?? []).map((m) => m.colonna)].filter(Boolean) : []);
+  const calcolati = new Map([...(r?.danno?.voci ?? []), ...(r?.cura?.voci ?? [])].map((x) => [x.colonna, x]));
+  const anticipate = new Map((r?.anticipazione?.valore?.righe ?? []).map((x) => [x.colonna, x]));
+  const righe = [];
+  let durataMessa = false;
+  for (const [colonna, cella] of Object.entries(riga)) {
+    if (colonna === 'Livello' || colonna === 'PM' || colonna === 'Livello e PM') continue;
+    if (colonneDurata.has(colonna)) {
+      // una sola durata: quella che il lancio registra (modalità e Concentrazione scelte)
+      if (durata && !durataMessa && ['round', 'tempo', 'condizione', 'istantanea'].includes(durata.tipo)) {
+        durataMessa = true;
+        const nota = [durata.anticipata ? 'anticipata' : null, durata.concentrazione ? 'a Concentrazione' : null].filter(Boolean).join(', ');
+        righe.push({ colonna: 'Durata', valore: durata.testo, ...(nota ? { nota } : {}) });
+      }
+      continue;
+    }
+    const c = calcolati.get(colonna);
+    if (c) { righe.push({ colonna, valore: c.testo }); continue; }
+    const a = anticipate.get(colonna);
+    if (a?.a) { righe.push({ colonna, valore: a.a, nota: 'anticipata', da: a.da }); continue; }
+    righe.push({ colonna, valore: String(cella) });
+  }
+  // una durata si dice sempre, anche «istantanea»: è una delle risposte a «cosa ottengo»
+  if (durata && !durataMessa) righe.push({ colonna: 'Durata', valore: durata.testo });
+  const az = r?.azioni ?? {};
+  const azioni = az.azioni_principali ? `${az.azioni_principali} AP${az.focalizzazione ? ` + ${az.focalizzazione} AP di Focalizzazione prima` : ''}` : (az.tempo ?? null);
+  // da dove si pagano i PM (r.fonte_pm, la stessa quota che «Lancia» spende) e, se il costo non è quello della versione, perché
+  const f = r?.fonte_pm ?? {};
+  const fonte = [f.personali ? `${f.personali} personali` : null, f.contenitore ? `${f.contenitore.pm} da ${f.contenitore.nome}` : null].filter(Boolean).join(' + ') || null;
+  const perche = (r?.costo ?? []).length > 1 ? r.costo.slice(1).map((c) => c.etichetta).join(', ') : null;
+  return { livello: r?.livello ?? null, righe, pm: r?.pm_costo ?? null, fonte, perche, azioni };
+}
+
+/**
  * Stato del pulsante «Lancia!» di un incantesimo conosciuto: si lancia se almeno una versione è
  * accessibile, qualunque siano i livelli della scheda (anche solo 3 e 6) e le sue colonne. Altrimenti
  * il pulsante resta, disabilitato, con il motivo «richiede livello N» (la versione più bassa).
