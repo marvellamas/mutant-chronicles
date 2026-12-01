@@ -80,13 +80,13 @@ test('il nome nidificato dell\'attacco e i tasti dichiarati esistono (Avanti: «
   for (const tasto of ['M', 'Z', 'L']) assert.match(codice, new RegExp(`\\(tasto ${tasto}\\)|\\(${tasto}\\)|\\[${tasto}\\]|'${tasto.toLowerCase()}'`), `il tasto ${tasto} è dichiarato nell'interfaccia`);
 });
 
-test('la guida è corta e le immagini ci sono: 4 immagini, tabella sotto le trenta righe, sotto le 1.400 parole', () => {
+test('la guida è corta e le immagini ci sono: 5 immagini, tabella sotto le trenta righe, sotto le 1.400 parole', () => {
   const parole = guida.split(/\s+/).filter(Boolean).length;
   assert.ok(parole <= 1400, `${parole} parole`);
   const righe = guida.split('\n').filter((r) => r.startsWith('| ') && !r.startsWith('| ---')).length - 1;
   assert.ok(righe <= 30, `${righe} righe di tabella`);
   const img = [...guida.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((m) => m[1]);
-  assert.equal(img.length, 4, 'una immagine per base: scontro, mappa, mostro, pedina');
+  assert.equal(img.length, 5, 'una immagine per base: scontro, mappa, mostro, pedina, giocatore in ritardo');
   for (const i of img) assert.ok(existsSync(join(RADICE, 'docs', i)), `immagine mancante: ${i}`);
 });
 

@@ -52,10 +52,15 @@ Ogni nome fra virgolette alte è scritto così sullo schermo. I clic descritti s
 
 ### E. Un giocatore che non c'era all'inizio
 
-Oggi **non c'è un pulsante**: lo scontro prende i personaggi solo quando nasce. Se ne spunti uno dopo in «Chi è al tavolo», **non entra**. Due strade:
+Nel Tavolo, riquadro «Scontro»:
 
-- «Fine scontro» e ripartire con tutti spuntati (si perde l'Iniziativa già tirata);
-- nel Tavolo, riquadro «Scontro», apri «Aggiungi partecipante a mano (provvisorio, senza scheda)», scrivi nome e Iniziativa e premi «Aggiungi». Compare in «Da tirare» (premi «Tira 1d10»). Non ha i valori della sua scheda.
+1. In «Chi è al tavolo» spunta il giocatore arrivato dopo.
+2. Premi «Aggiungi i giocatori spuntati allo scontro».
+3. Entra con i valori della sua scheda, in «Da tirare»: premi «Tira 1d10» accanto al suo nome.
+
+L'Iniziativa già tirata degli altri, l'ordine e il turno in corso **non cambiano**. Anche a metà Round entra: il diario avvisa, nessuno ti ferma. «Aggiungi partecipante a mano» resta per chi non ha una scheda.
+
+![Il pulsante per il giocatore in ritardo](quickstart/img/05-giocatore-in-ritardo.jpg)
 
 ### F. Muovere una pedina
 
@@ -81,7 +86,7 @@ Premi «Avanti» (in alto sopra la mappa, o nel riquadro «Scontro»). **Cosa de
 
 - **Salvare:** nel Tavolo, «Salva sessione». Vedi «Sessione salvata: zip …».
 - **Chiudere:** «Fine scontro», poi conferma con «Fine scontro» nella finestra «Chiudere lo scontro?». Lo scontro finisce nell'archivio.
-- **Riaprire:** uno scontro chiuso **non si riapre**. La mappa sì: nel Tavolo, «Mappe di battaglia», «Apri» accanto al nome. Si vede «Scontro terminato» e le pedine restano, ma non c'è più «Avanti». Per rigiocare serve un nuovo scontro.
+- **Riaprire:** nel Tavolo, quando non c'è uno scontro aperto, apri «Scontri chiusi» e premi «Riapri lo scontro» accanto a quello giusto. Lo stesso pulsante c'è nella riga della scena «Scontro terminato» (stessa funzione). Round, turno, Iniziativa, registro, pedine, PV e riserve tornano **com'erano alla chiusura**. Se nel frattempo è stato aperto un altro scontro, l'app lo dice con nome e ora e ti fa scegliere: «Chiudi «…» e riapri «…»» oppure «Lascia aperto «…»». Nessuna delle due strade perde dati: quello che non resta aperto va nell'archivio e si riapre allo stesso modo.
 
 ## 3. Le altre funzioni
 
@@ -94,7 +99,7 @@ Premi «Avanti» (in alto sopra la mappa, o nel riquadro «Scontro»). **Cosa de
 | Vedere le zone di controllo | Tasto **Z** (o «Nascondi ZoC» nel menu della pedina) | Zone intorno agli avversari |
 | Annullare l'ultima cosa fatta sulla mappa | **Ctrl+Z** | Torna com'era |
 | Tirare di nuovo l'Iniziativa | «Reimposta Iniziativa» | Finestra «Ritira per tutti…» o uno solo |
-| Leggere cosa è successo di strano | **🔔** in alto nel Tavolo | «Diario del Direttore» (legge e basta) |
+| Leggere cosa è successo di strano | **🔔** in alto nel Tavolo e nella barra della mappa (stesso diario, stesso numero) | «Diario del Direttore» (legge e basta) |
 | Cominciare una scena nuova | Tavolo, gruppo «Campagna», «Nuova scena…» | «Comincia la scena 2» / «Non ancora» |
 | Coprire o scoprire la nebbia | Martello 🛠 (menu «Strumenti») → «Nebbia» | Scheda «Mappa» con «Pennello», «Rettangolo», «Rivela», «Copri», «Copri tutto», «Rivela tutto» |
 | Preparare uno scontro prima | «Prepara scontro» | Elenco di bozze: «Apri», «Duplica», «Elimina» |
@@ -103,9 +108,9 @@ Premi «Avanti» (in alto sopra la mappa, o nel riquadro «Scontro»). **Cosa de
 
 ## 4. Se qualcosa non si vede
 
-- **Non vedo i quadretti verdi.** Tre cause: (1) la scheda «Mappa» dice «Mappa semplice: sì» — premila, deve diventare «no» (la mappa semplice non conta il movimento); (2) non hai cliccato prima la pedina; (3) hai premuto **M**, che li spegne: premilo ancora. Sullo schermo compare «Area di movimento nascosta (M per mostrarla)».
+- **Non vedo i quadretti verdi.** Tre cause: (1) la scheda «Mappa» dice «Mappa semplice: sì» — premila, deve diventare «no» (la mappa semplice non conta il movimento); (2) non hai cliccato prima la pedina; (3) hai premuto **M**, che li spegne: premilo ancora. In alto a destra della mappa compare il segno «Area nascosta (M)»: un clic lo riaccende, e la scelta resta anche dopo aver ricaricato la pagina.
 - **«Metti» non fa niente.** Dopo «Metti» devi cliccare un quadretto («Clic sulla mappa…»).
 - **«Non c'è posto per: …» con «Metti tutti».** La scena è troppo piccola per quel pezzo (una nave): mettila a mano su una scena più grande.
-- **Il «Colpito» resta su «Un attimo: sto applicando il colpo.»** Il file del personaggio non si riesce a scrivere (succede su una copia i cui file sono in sola lettura). Chiudi, togli la sola lettura dai file e riprova.
+- **«Colpito» dice «Il file di … non si riesce a salvare».** Il colpo **non è stato applicato** (la finestra lo scrive coi PV di adesso) e una voce grossa è finita nel diario. Togli il blocco al file (o chiudi chi lo tiene aperto) e premi di nuovo «Applica»: la finestra è ancora lì.
 - **Un giocatore non compare nello scontro.** Vedi la base E.
-- **Ho chiuso lo scontro per sbaglio.** Non si riapre: vedi la base I.
+- **Ho chiuso lo scontro per sbaglio.** Si riapre: vedi la base I.
