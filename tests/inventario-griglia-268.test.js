@@ -151,3 +151,15 @@ test('lotto 269: i pulsanti delle categorie e «Altro» sono alti almeno 44 px, 
     }
   }
 });
+
+// Lotto 270: nei 44 px del 269 il testo ha più spazio, e lo usa. Etichetta 0,9rem (14,4 px): a 820 px, con un numero a due
+// cifre, già a 0,95rem «Sopravvivenza» e «Comunicazioni e Sensori» non entrano più (misurato nel browser, il DOM dei test
+// non impagina). Il numero, che si legge a colpo d'occhio, 1,25rem. Il carattere di questi pulsanti sta in un posto solo.
+test('lotto 270: il carattere dei pulsanti delle categorie è 0,9rem (numero 1,25rem), scritto in un posto solo', () => {
+  const regole = regoleCss(readFileSync(new URL('../css/style.css', import.meta.url), 'utf8'));
+  const conCarattere = regole.filter((r) => /\.cat-(btn|nome|numero)/.test(r.sel) && r.decl['font-size'] != null);
+  assert.deepEqual(conCarattere.map((r) => r.sel).sort(), ['.cat-btn', '.cat-btn .cat-numero'], 'il carattere dei pulsanti delle categorie sta solo in .cat-btn e nel suo numero');
+  const di = (sel) => px(conCarattere.find((r) => r.sel === sel).decl['font-size']);
+  assert.equal(di('.cat-btn'), 0.9 * 16, 'etichetta 0,9rem: più grande taglia le etichette lunghe con due cifre, più piccola spreca lo spazio');
+  assert.ok(di('.cat-btn .cat-numero') >= 1.25 * 16, 'il numero almeno 1,25rem');
+});
