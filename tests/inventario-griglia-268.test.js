@@ -126,3 +126,28 @@ test('la ricerca dice dove sta ogni oggetto: le etichette delle sue categorie, o
   assert.equal(doveSta(lista.find((r) => r.nome === 'Zaino da viaggio'), dati), 'Contenitori');
   assert.equal(doveSta(lista.find((r) => r.nome === 'Accendino'), dati), 'Altro');
 });
+
+// Lotto 269: al tablet i pulsanti delle categorie erano bassi (20,8 px) e sei giocatori su sette faticavano a toccarli.
+// Il doppio (41,6 px) è sotto i 44 px di un bersaglio da dito, quindi vale 44 (2,75rem) come altezza minima — anche per
+// «Altro» — con 8 px fra un pulsante e l'altro. Il DOM dei test non impagina, quindi il controllo legge il foglio di stile:
+// ogni regola che tocca .cat-btn, anche dentro una media query, non può portarlo sotto i 44 px.
+const ALTEZZA_MIN_PX = 44;
+const GAP_MIN_PX = 8;
+const px = (v) => { const m = String(v).trim().match(/^([\d.]+)(px|rem)$/); return m ? Number(m[1]) * (m[2] === 'rem' ? 16 : 1) : null; };
+const regoleCss = (testo) => [...testo.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+  .map(([, sel, corpo]) => ({ sel: sel.trim(), decl: Object.fromEntries(corpo.split(';').map((d) => d.split(':')).filter((d) => d.length >= 2).map(([k, ...v]) => [k.trim(), v.join(':').trim()])) }));
+
+test('lotto 269: i pulsanti delle categorie e «Altro» sono alti almeno 44 px, con 8 px fra l’uno e l’altro', () => {
+  const regole = regoleCss(readFileSync(new URL('../css/style.css', import.meta.url), 'utf8'));
+  const di = (sel) => regole.find((r) => r.sel === sel);
+  assert.ok(px(di('.griglia-categorie .cat-btn')?.decl['min-height']) >= ALTEZZA_MIN_PX, 'i dodici pulsanti: min-height ≥ 44 px');
+  assert.ok(px(di('.cat-btn.rete')?.decl['min-height']) >= ALTEZZA_MIN_PX, '«Altro»: min-height ≥ 44 px');
+  assert.ok(px(di('.griglia-categorie')?.decl.gap) >= GAP_MIN_PX, 'spazio fra i pulsanti ≥ 8 px');
+  for (const r of regole.filter((x) => /\.cat-btn/.test(x.sel))) {
+    for (const k of ['height', 'max-height', 'min-height']) {
+      const v = r.decl[k];
+      if (v == null) continue;
+      assert.ok(px(v) != null && px(v) >= ALTEZZA_MIN_PX, `«${r.sel}» porta ${k}: ${v}, sotto i 44 px`);
+    }
+  }
+});
