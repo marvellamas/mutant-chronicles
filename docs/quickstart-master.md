@@ -99,6 +99,7 @@ Premi «Avanti» (in alto sopra la mappa, o nel riquadro «Scontro»). **Cosa de
 | Vedere le zone di controllo | Tasto **Z** (o «Nascondi ZoC» nel menu della pedina) | Zone intorno agli avversari |
 | Annullare l'ultima cosa fatta sulla mappa | **Ctrl+Z** | Torna com'era |
 | Tirare di nuovo l'Iniziativa | «Reimposta Iniziativa» | Finestra «Ritira per tutti…» o uno solo |
+| Vedere gli oggetti di un PG | Dal Tavolo «Modifica master» sul PG, tab «Inventario» | Dodici pulsanti in griglia col numero di voci (le vuote attenuate); un tocco apre la categoria; «Cerca nell’Inventario» dice dove sta ogni oggetto |
 | Leggere cosa è successo di strano | **🔔** in alto nel Tavolo e nella barra della mappa (stesso diario, stesso numero) | «Diario del Direttore» (legge e basta) |
 | Cominciare una scena nuova | Tavolo, gruppo «Campagna», «Nuova scena…» | «Comincia la scena 2» / «Non ancora» |
 | Coprire o scoprire la nebbia | Martello 🛠 (menu «Strumenti») → «Nebbia» | Scheda «Mappa» con «Pennello», «Rettangolo», «Rivela», «Copri», «Copri tutto», «Rivela tutto» |
