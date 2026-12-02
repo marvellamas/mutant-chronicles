@@ -81,6 +81,10 @@ Quando chiediamo a Davide di cambiare il testo di un manuale (errata, precisazio
 
 Una proposta per blocco; il testo in CANCELLA è *esattamente* quello del Doc del manuale, così Davide lo trova con Cerca.
 
+## 6bis. Un numero di versione nuovo a ogni pubblicazione (A.303)
+
+Regola di Davide (mail del 29/11/2026, A.303; scritta qui il 02/12/2026, lotto 271): **ogni pubblicazione di un manuale, anche per un solo paragrafo, fa salire il numero di versione e conserva lo stesso documento su Drive.** Il motivo: senza un numero nuovo, una modifica a numero fermo la vediamo solo al controllo successivo, e per quel manuale il confronto resta alla cieca — è già successo (Magia 1.19, Armamenti 0.89 e Veicoli 0.21, il 20/11). Il controllo di inizio sessione continua a guardare la data esatta al secondo e l’impronta del testo (regola 4 del protocollo dei manuali, in CLAUDE.md): la regola di Davide rende quel controllo più raro da far scattare, non lo sostituisce.
+
 ## 7. A ogni sessione di Claude Code
 
 1. Controllo di `docs/manuali-drive.md`: i quattro manuali, «E&L» **e il Doc «per-davide.md»** (data di modifica).

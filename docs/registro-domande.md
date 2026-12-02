@@ -6,7 +6,7 @@
 
 **Come si legge la colonna «Applicata».** Una data vuol dire che l’app fa quello che Davide ha deciso; «già così» che lo faceva già prima della risposta; «vedi A.n» che il numero è trattato dentro un’altra voce; «chiusa», «ritirata» o «mai usato» che non c’è niente da applicare. Dove la risposta ne supera un’altra, o dove resta una riserva, è scritto nella stessa riga.
 
-**I numeri che non sono qui sono nel Doc**, perché riguardano Davide o sono lavoro in corso: A.296, da A.299 a A.306, A.312, A.313 e A.314. (La A.311 è qui: l’abbiamo ritirata.)
+**I numeri che non sono qui sono nel Doc**, perché riguardano Davide o sono lavoro in corso: A.296, A.299, A.300, A.301, A.304, A.305, A.312 e da A.315 a A.319. (La A.311 è qui: l’abbiamo ritirata.)
 
 ## Decisioni ricevute per mail il 29/11/2026 — ricevute; A.306, A.313 e A.314 applicate (lotto 262), le altre in implementazione
 
@@ -309,11 +309,16 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | A.295 | Le voci SIA nel catalogo, e i soprabiti dei PG | 19/11 | 20/11 — la migrazione del soprabito: nell’istantanea del 27/11 resta da fare solo per Botha (il 21/11 erano cinque); sezione 8 | 228 |
 | A.297 | Il tiro dei PV e dei PM alla salita di livello | 19/11 | 20/11 | 228 |
 | A.298 | Pietre di Luna: l'ultimo contatto e l'avviso «Verifica il vincolo» | 19/11 | 20/11 | 228 |
+| A.302 | I due «120°» del FIAT LUX e il doppio nome «Veloce»/«Rapida» nel Manuale dei Veicoli | 29/11 (mail) | chiusa: la Veicoli 0.25 scrive «settore frontale di 180°» anche in didascalia e «Veloce» ovunque (letta nel lotto 260, nessun valore cambia; la 0.25 si recepisce con i ventidue mezzi, A.304) | 260, 271 |
+| A.303 | Un numero di versione nuovo a ogni pubblicazione, anche per un paragrafo | 29/11 (mail) | 02/12 — scritta come regola di Davide nel protocollo (`docs/protocollo-davide.md`) | 271 |
+| A.306 | Warden TC: peso, Qualità, PS, PI e Reperibilità dei due moduli e del Cofanetto | 29/11 (mail) | 30/11 — moduli 0,5 kg, Non comune, PS 12, 4 PI, Molto rara; Cofanetto Molto rara; nessuno dei sette li porta | 262 |
 | A.307 | Il cristallo Viola del Tecnomante: 1d8 Magico senza bonus fisso | 24/11 | già così — verificato nei dati il 26/11 (il Viola non ha il bonus fisso, e porta la Corruzione del singolo frammento) | 255 |
 | A.308 | Il focalizzatore Verde sulla CyberArma di Dimitri | 21/11 | 23/11 — sì, installato (riferito da Marcello; scritto poi nell’E&L del 24/11). Applicata: VA 10, danno 1d8+2, Parata 9 solo con l’arma manifestata, dichiarato nei dati per quell’esemplare | 240 |
 | A.309 | Le voci di CyberArma visibili sono cinque | 24/11 | 26/11 — cinque CyberArma nel catalogo, una per colore; originale, Batteria Verde e NeC restano `non_elencata` (si leggono, non si offrono) e l’alimentazione è un’opzione dello stesso esemplare | 254, 255 |
 | A.310 | L’Elmetto Recon ASA: 7.500 cr, Non comune, PS 12, RA | 24/11 | già così — verificato nei dati il 26/11; ASA e SIA restano due voci distinte | 255 |
 | A.311 | L’arco di tiro del Mitragliatore Leggero Punisher sullo Scout T4 di serie (domanda del lotto 237) | — | ritirata il 23/11: **errore nostro**, il manuale lo dà (Veicoli 0.23 §10, «rotazione orizzontale di 360° nei limiti degli ostacoli reali»); nei dati l’arco manca ancora e lo scriviamo noi | 239 |
+| A.313 | Le correzioni di Caratteristica e i punti Abilità dei livelli passati | 29/11 (mail) | 30/11 — le prime due frasi erano già così (solo un test che le blocca); la terza no: per i punti nuovi conta il VA visibile quando si assegnano. Nessun file di personaggio toccato | 262 |
+| A.314 | Le cariche della CyberArma: 10 CM di conversione e 5 cariche di NeC, ogni carica intera 10 Round | 29/11 (mail) | 30/11 — i due numeri della conversione erano scambiati nei dati; Dimitri a PM personali non cambia. Domande nuove A.315 (NEC Rosso da 5) e A.316 (prezzo della conversione a 10 CM) | 262 |
 
 ## Voci senza numero (manuali recepiti, schede, lavori nostri)
 
@@ -371,3 +376,12 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | I Salti ordinari a fasce di Atletica (24/11) | 26/11 | 255 |
 | Lo strumento della compensazione verifica la premessa prima di scrivere (D1: l’adeguamento di Dimitri nei file che ci arrivano non c’è) | 27/11 | 256 |
 | I pulsanti spenti dicono perché al tocco, con una funzione sola (`spento:`, src/ui/spento.js): 43 muti e 65 col motivo nel solo `title`, convertiti; nessun blocco in più né in meno | 27/11 | 258 |
+
+| I blocchi del gruppo E liberati con l’avviso nel diario (sei), quattro passati a B con il motivo | 29/11 | 259 |
+| Veicoli 0.25 letta contro la 0.24 (180° e «Veloce»); non recepita, `recepimento_in_attesa` | 30/11 | 260 |
+| La CyberArma di Dimitri si attiva: «Attiva» e «Termina» da Combattimento e Inventario, compare in Artefatti | 30/11 | 261 |
+| La guida rapida del Direttore e le sue lacune: «Aggiungi i giocatori spuntati allo scontro», «Riapri lo scontro», messaggi di scrittura, copia di prova scrivibile | 01/12 | 264, 265 |
+| «Così lo lanci» nella finestra «Lancia» (riquadro a vista, una funzione sola) | 01/12 | 266 |
+| Il passo «Incantesimi» della salita dice il vero, e la bozza della salita non si perde (T10 del collaudo) | 01/12 | 267 |
+| La griglia delle dodici categorie dell’Inventario (E&L del 30/11), pulsanti alti 44 px, carattere più grande; oggetti non assegnati in «Altro» (A.317–A.319) | 02/12 | 268, 269, 270 |
+| Il Doc «Per Davide» in pari con i lotti 258–270 e la sezione 7 col titolo vero (modifica di Marcello su Drive mantenuta) | 02/12 | 271 |

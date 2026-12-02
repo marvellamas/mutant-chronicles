@@ -3,7 +3,7 @@
  "_protocollo": "docs/manuali-drive.md e la sezione «Protocollo dei manuali» di CLAUDE.md",
  "cartella_lavoro": "1p4jh2tKIN9kRimD4ifzth_YjWUZTH6-6",
  "cartella_archivio": "1tVAzASERKxCEZPCrAf-LFHiYLqhey9Rc",
- "controllato": "2026-11-30",
+ "controllato": "2026-12-02",
  "manuali": [
   {
    "id": "giocatore",
@@ -244,8 +244,8 @@
    "drive": "1Jg5rqbBtcHGE1E10xYElO_qCDCwh8K87LAInovtpF6A",
    "formato": "doc",
    "testo": "../per-davide.md",
-   "modificato": "2026-11-27T08:47:35Z",
-   "impronta": "9509dd6dc5e8",
+   "modificato": "2026-12-01T17:50:07Z",
+   "impronta": "6e3f980b6e77",
    "nota": "Fonte unica delle domande; lo scrive solo Davide (e Cowork per il pacchetto). docs/protocollo-davide.md. Lotto 255: il cambio del 26/11 13:38 è nostro (Cowork ha applicato i pacchetti dei lotti 253 e 254: il Doc si intitola «Aggiornato al 26 novembre 2026»). Lotto 260: il cambio del 27/11 08:47 è il pacchetto del lotto 257 applicato (copia salvata ora in testo semplice, nessuna riga di Davide in coda). Riletta per intero la coda: in sezione 7 non ci sono risposte nuove — le ultime sono del 19/11, e quelle del 24/11 (Scudi, Salti, A.307–A.312) stanno nell’E&L."
   },
   {
@@ -254,8 +254,8 @@
    "drive": "1VaqZaAe4NK5P8A956Eahua_ZT60eh3ohnR2xSqh-tVs",
    "formato": "doc",
    "testo": "../risposte-master-2026-09-26.md",
-   "modificato": "2026-11-24T20:39:29Z",
-   "impronta": "6f339f8ff5a7",
+   "modificato": "2026-11-30T11:42:09Z",
+   "impronta": "b39a7519d64c",
    "nota": "Lotto 248: riscaricato per intero (regola 10). Blocchi nuovi del 24/11: risposte A.307, A.308, A.309, A.310, A.312 e le due revisioni approvate — «Scudi: protezione, penalità e Assalto Armato» e «Salti ordinari a fasce di Atletica». Registrate in docs/risposte-master.md; da applicare in un lotto a parte, perché toccano valori di combattimento e di movimento."
   }
  ],
