@@ -605,6 +605,29 @@ function validaRegole(r, err, dati = {}) {
   // conto**: sei fasce contigue, i valori con rincorsa doppi di quelli da fermo, e il passo fra le fasce uguale
   // alla formula dichiarata per quelle ulteriori. Un invariante verde su zero voci ci ha ingannato tre volte,
   // quindi il numero delle fasce è parte del controllo.
+  // lotto 268: le dodici categorie dell'Inventario (E&L del 30/11/2026) — dodici, in griglia 4 × 3, e ogni rimando a una categoria esistente
+  const inv = r.inventario;
+  if (!isOggetto(inv)) err(F, 'inventario', 'blocco delle categorie dell’Inventario mancante (E&L del 30/11/2026)');
+  else {
+    const ids = (inv.categorie ?? []).map((c) => c?.id);
+    const g = inv.griglia ?? {};
+    if (ids.length !== 12) err(F, 'inventario.categorie', `dodici categorie attese (E&L del 30/11/2026), trovate ${ids.length}`);
+    if (!(g.colonne * g.righe === ids.length)) err(F, 'inventario.griglia', `la griglia ${g.colonne} × ${g.righe} non contiene ${ids.length} categorie`);
+    if (new Set(ids).size !== ids.length) err(F, 'inventario.categorie', 'due categorie con lo stesso id');
+    for (const [i, c] of (inv.categorie ?? []).entries()) for (const k of ['id', 'etichetta', 'colore', 'contenuto']) if (!isTesto(c?.[k])) err(F, `inventario.categorie[${i}].${k}`, 'testo mancante');
+    const esiste = (id) => ids.includes(id);
+    for (const [i, x] of (inv.regole ?? []).entries()) {
+      if (!esiste(x?.categoria)) err(F, `inventario.regole[${i}].categoria`, `«${x?.categoria}» non è una delle dodici categorie`);
+      if (!x?.tipi && !x?.cataloghi) err(F, `inventario.regole[${i}]`, 'una regola senza tipi né cataloghi prenderebbe tutto');
+      if (!isTesto(x?.perche)) err(F, `inventario.regole[${i}].perche`, 'il perché (la frase di Davide) è obbligatorio');
+    }
+    for (const [k, v] of Object.entries(inv.per_rif ?? {})) if (!esiste(v)) err(F, `inventario.per_rif.${k}`, `«${v}» non è una delle dodici categorie`);
+    for (const k of ['arma_con_artefatto', 'artefatto_arma']) if (inv.doppie?.[k] && !esiste(inv.doppie[k])) err(F, `inventario.doppie.${k}`, 'categoria inesistente');
+    for (const [i, d] of (inv.da_decidere ?? []).entries()) {
+      if (!Array.isArray(d?.possibili) || d.possibili.length !== 2 || !d.possibili.every(esiste)) err(F, `inventario.da_decidere[${i}].possibili`, 'due categorie esistenti attese');
+      if (d?.rif && inv.per_rif?.[d.rif]) err(F, `inventario.da_decidere[${i}]`, `${d.rif} è da decidere e insieme assegnato in per_rif`);
+    }
+  }
   const sal = r.salti;
   if (!isOggetto(sal)) err(F, 'salti', 'blocco dei Salti mancante (§5.2.8)');
   else {

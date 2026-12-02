@@ -384,18 +384,13 @@ test('S29: gli oggetti sono in due colonne, «Addosso» e «Zaino e Deposito», 
       assert.deepEqual(c.sezioni.map((s) => s.id), ordine.filter((id) => c.sezioni.some((s) => s.id === id)));
     }
     assert.ok(colonne[1].quanti > 0, `${f}: qualcosa nel deposito`);
-    // la pagina: due colonne riducibili, con dentro i gruppi riducibili
+    // lotto 268 (E&L del 30/11/2026): la pagina non mostra più due colonne di sezioni ma la griglia delle dodici categorie;
+    // dentro la categoria aperta le stesse due liste, «Addosso» e «Zaino e Deposito», con le carte di sempre
     const r = resa(ctx);
-    const viste = r.classe('colonna-inventario');
-    assert.deepEqual(viste.map((n) => n.tagName), ['DETAILS', 'DETAILS'], 'ogni colonna si riduce con la freccia');
-    assert.match(viste[0].children[0].textContent, /^Addosso/);
-    assert.match(viste[1].children[0].textContent, /^Zaino e Deposito/);
-    for (const [i, c] of colonne.entries()) {
-      const gruppi = viste[i].querySelectorAll('.gruppo-equip');
-      assert.equal(gruppi.length, c.sezioni.length, `${f}: gruppi della colonna ${c.titolo}`);
-      assert.ok(gruppi.every((g) => g.children[0].tagName === 'DETAILS'), 'ogni gruppo si riduce con la freccia');
-      assert.equal(viste[i].querySelectorAll('.voce-equip').length, c.quanti, 'una riga per oggetto');
-    }
+    assert.equal(r.classe('griglia-categorie').length, 1, `${f}: la griglia c’è`);
+    const aperta = r.classe('categoria-aperta')[0];
+    const titoli = aperta.querySelectorAll('.etichetta-cat').map((n) => n.textContent);
+    assert.ok(titoli.every((x) => x === 'Addosso' || x === 'Zaino e Deposito'), `${f}: dentro la categoria, Addosso e Zaino e Deposito`);
   }
 });
 
@@ -406,20 +401,15 @@ test('S29: «Con sé» (oggetti senza stati) è portato e sta in «Addosso»; za
   assert.equal(colonnaInventario({ voce: { stato: 'deposito' }, deposito: true }), 'zaino');
 });
 
-test('S32: «Aggiungi» accanto a ogni categoria apre «Aggiungi oggetto» con il Tipo già scelto', () => {
+test('S32: «Aggiungi» della categoria aperta apre «Aggiungi oggetto» con il Tipo già scelto (dal lotto 268 dentro la griglia)', () => {
   const ctx = contesto(TORVALD, { attiva: 'inventario' });
   const r = resa(ctx);
-  const gruppi = r.classe('gruppo-equip');
-  assert.ok(gruppi.length > 0);
-  for (const g of gruppi) assert.equal(g.children[0].children[0].querySelectorAll('.btn-aggiungi-categoria').length, 1, 'un «Aggiungi» nell’intestazione di ogni categoria');
-  // le categorie vuote hanno il loro «Aggiungi» sotto le colonne: nessuna categoria resta senza
-  const { colonne, vuote } = colonneInventario(risolte(ctx));
-  const conOggetti = new Set(colonne.flatMap((c) => c.sezioni.map((s) => s.id)));
-  assert.equal(conOggetti.size + vuote.length, SEZIONI_INVENTARIO.length);
-  assert.equal((r.classe('categorie-vuote')[0]?.querySelectorAll('.btn-aggiungi-categoria') ?? []).length, vuote.length);
-  // Armi: il Tipo è preselezionato e la pagina si ridisegna
-  const armi = gruppi.find((g) => g.querySelectorAll('.etichetta-cat')[0].textContent === 'Armi');
-  clic(armi.querySelectorAll('.btn-aggiungi-categoria')[0]);
+  const aperta = r.classe('categoria-aperta')[0];
+  assert.ok(aperta, 'una categoria è aperta');
+  const bottoni = aperta.querySelectorAll('.btn-aggiungi-categoria');
+  assert.equal(bottoni.length, 1, 'un «Aggiungi» nella categoria aperta');
+  assert.match(bottoni[0].textContent, /^\+ Armi$/, 'si apre su Armi, la prima categoria con oggetti');
+  clic(bottoni[0]);
   assert.equal(ctx.ui.equip.tipo, 'arma_ravvicinata');
   assert.equal(ctx.ui.equip.catalogo, null);
   assert.equal(ctx.ui.equip.rif, null);
@@ -463,7 +453,7 @@ test('S27, S28, S30: nell’Inventario niente Crediti; il Carico solo qui, sopra
   assert.ok(colonna.children[0].textContent.includes(c.livello.nome), 'il livello di carico');
   for (const attiva of TAB.filter((t) => t !== 'inventario')) assert.equal(resa(contesto(TORVALD, { attiva })).classe('riquadro-carico').length, 0, `${attiva}: niente Carico`);
   // Integrità dopo gli oggetti e dopo «Aggiungi oggetto»
-  const [oggetti, aggiungi, integrita] = ['inventario-colonne', 'aggiungi-equip', 'sezione-integrita'].map((k) => r.tutti.indexOf(r.classe(k)[0]));
+  const [oggetti, aggiungi, integrita] = ['inventario-griglia', 'aggiungi-equip', 'sezione-integrita'].map((k) => r.tutti.indexOf(r.classe(k)[0]));
   assert.ok(oggetti >= 0 && aggiungi > oggetti && integrita > aggiungi, `ordine: oggetti ${oggetti}, aggiungi ${aggiungi}, integrità ${integrita}`);
 });
 
@@ -504,7 +494,7 @@ test('la scheda stampata non dipende dai riquadri tolti: stessi fogli e stessi d
 
 test('S32: arrivati da «Aggiungi» di una categoria, «Aggiungi oggetto» sale sopra gli oggetti finché non lo si chiude', () => {
   const ctx = contesto(TORVALD, { attiva: 'inventario' });
-  const posizioni = (r) => ['aggiungi-equip', 'inventario-colonne'].map((k) => r.tutti.indexOf(r.classe(k)[0]));
+  const posizioni = (r) => ['aggiungi-equip', 'inventario-griglia'].map((k) => r.tutti.indexOf(r.classe(k)[0]));
   let [pannello, oggetti] = posizioni(resa(ctx));
   assert.ok(pannello > oggetti, 'di solito sta sotto gli oggetti');
   clic(resa(ctx).classe('btn-aggiungi-categoria')[0]);

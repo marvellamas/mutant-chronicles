@@ -202,6 +202,8 @@ test('D: Inventario — il trasformatore mostra il tampone e «Ricarica…»: sc
     scelte: (sc) => { sc.equipaggiamento = [...(sc.equipaggiamento ?? []), voce('xt', 'nec:trasformatore-portatile-monocromatico'), voce('xc', 'nec:cec-blu'), voce('xw', 'nec:nec-blu-3')]; return sc; },
     cambia: (ses) => { ses.nec['xw#c'] = 0; },
   });
+  // lotto 268: l'Inventario è una griglia di categorie e il trasformatore sta in «Lavoro» (catalogo nec): si apre quella
+  c.ui.inventario = { cerca: '', categoria: 'lavoro' };
   let r1 = resa(c);
   assert.match(r1.testo(), /Tampone/);
   assert.match(r1.testo(), /vuoto cariche NEC · ricarica una carica all’ora/);

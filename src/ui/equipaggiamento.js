@@ -17,7 +17,9 @@ import {
 import { pesoVoce } from '../carico.js';
 
 import { GRUPPI_EQUIPAGGIAMENTO } from '../palette.js';
-import { colonneInventario, preselezioneAggiungi } from '../scheda-vista.js';
+import { colonneInventario, preselezioneAggiungi, colonnaInventario } from '../scheda-vista.js';
+import { grigliaInventario, doveSta, preselezioneCategoria } from '../inventario-categorie.js';
+import { mandaAvviso } from '../avvisi-invio.js';
 import { tipoRiserva, alimentazione as alimentazioneRiserva, nomeRiserva, nomeAlimentazione } from '../fonti.js';
 import { leggiImpostazioni, salvaImpostazioni } from './storage.js';
 
@@ -78,7 +80,7 @@ function elencoVoci(ctx) {
   const risolte = voci.map((v) => risolvi(v, cat));
   if (!risolte.length) {
     return h('div', {}, h('p', { class: 'vuoto' }, 'Nessun oggetto. Aggiungili dal catalogo o come oggetti personalizzati.'),
-      ctx.inventario ? categorieVuote(ctx, colonneInventario(risolte).vuote) : null);
+      ctx.inventario ? grigliaCategorie(ctx, risolte, () => null) : null);
   }
   const cambia = (uid, modifica) => ctx.aggiorna(voci.map((v) => (v.uid === uid ? { ...v, ...modifica } : v)));
   // gruppi per tipo (docs/palette.md) o, nell'Inventario, sezioni per famiglia: espandibili, con lo
@@ -108,7 +110,7 @@ function elencoVoci(ctx) {
       },
       h('summary', {}, h('span', { class: 'etichetta-cat', style: `--cat: var(--${g.colore})` }, g.titolo), ` (${delGruppo.length})`,
         // S32: «Aggiungi» accanto a ogni categoria dell'Inventario
-        ctx.inventario ? bottoneAggiungiCategoria(ctx, g.id) : null),
+        g.aggiungi ?? (ctx.inventario ? bottoneAggiungiCategoria(ctx, g.id) : null)),
       h('ul', { class: 'elenco-equip' }, delGruppo.map((r) => voceEquip(ctx, r, risolte, cambia)))),
       !aperto && attivi.length ? h('ul', { class: 'elenco-compatto', 'aria-label': `${g.titolo}: oggetti attivi` }, attivi.map((r) => h('li', {},
         h('strong', {}, r.nome), h('small', { class: 'sigla' }, ` · ${NOMI_STATI[r.voce.stato] ?? ''}${r.voce.quantita > 1 ? ` · ×${r.voce.quantita}` : ''}`)))) : null);
@@ -117,7 +119,9 @@ function elencoVoci(ctx) {
   // con le categorie nell'ordine dei dati (src/palette.js → SEZIONI_INVENTARIO); ogni gruppo si riduce con la freccia;
   // le colonne non scorrono per conto loro, scorre la pagina. Su schermi stretti una colonna sola. Nel wizard i gruppi
   // restano in una colonna.
-  if (ctx.inventario) {
+  // lotto 268: la griglia delle dodici categorie di Davide (E&L del 30/11/2026); dentro la categoria aperta, le carte di sempre
+  if (ctx.inventario) return grigliaCategorie(ctx, risolte, sezione);
+  if (ctx.inventarioDueColonne) {
     const { colonne, vuote } = colonneInventario(risolte);
     const colonna = (c) => {
       const idColonna = `colonna:${c.id}`;
@@ -138,6 +142,82 @@ function elencoVoci(ctx) {
     return h('div', { class: 'gruppi-equip' }, h('div', { class: 'inventario-colonne' }, colonne.map(colonna)), categorieVuote(ctx, vuote));
   }
   return h('div', { class: 'gruppi-equip' }, gruppi.map(sezione));
+}
+
+/**
+ * Lotto 268 — la griglia delle dodici categorie dell'Inventario (E&L del 30/11/2026, «Inventario dell'app: categorie
+ * per utilizzo»). Sopra la ricerca; poi quattro colonne × tre righe di pulsanti col numero di voci, le vuote attenuate ma al
+ * loro posto e toccabili; sotto la categoria aperta, con le carte di sempre (voceEquip) in «Addosso» e «Zaino e Deposito».
+ * Le categorie, l'ordine e chi va dove stanno in un posto solo: src/inventario-categorie.js su regole.json → inventario.
+ * Quello che non cade in nessuna categoria non sparisce: un tredicesimo pulsante «Altro (n)» e una voce nel diario.
+ * La griglia non impedisce niente: gli «Aggiungi», i cambi di stato e le azioni sono quelli di prima.
+ */
+const avvisiAltroMandati = new Set();
+function grigliaCategorie(ctx, risolte, sezione) {
+  const g = grigliaInventario(risolte, ctx.dati);
+  const ui = (ctx.ui.inventario ??= { cerca: '' });
+  const salvata = leggiImpostazioni().categoriaInventario ?? null;
+  const rete = g.altro.length ? { id: 'altro', etichetta: 'Altro', colore: 'cat-altro', voci: g.altro, rete: true } : null;
+  const tutte = [...g.categorie, ...(rete ? [rete] : [])];
+  const aperta = tutte.find((c) => c.id === (ui.categoria ?? salvata)) ?? tutte.find((c) => c.voci.length) ?? tutte[0];
+  const scegli = (id) => { ui.categoria = id; salvaImpostazioni({ ...leggiImpostazioni(), categoriaInventario: id }); ctx.ridisegna?.(); };
+  // la rete di sicurezza: il Direttore sa che qualche oggetto non ha una categoria (una volta per personaggio e per elenco)
+  if (g.altro.length) {
+    const nomi = [...new Set(g.altro.map((r) => r.nome))].sort();
+    const chiave = `${ctx.pg ?? ''}|${nomi.join(',')}`;
+    // una volta per personaggio e per elenco, anche dopo un ricaricamento (la prova a schermo del 268 l'ha vista ripetersi)
+    const giaDette = leggiImpostazioni().avvisiAltroInventario ?? [];
+    if (!avvisiAltroMandati.has(chiave) && !giaDette.includes(chiave)) {
+      avvisiAltroMandati.add(chiave);
+      salvaImpostazioni({ ...leggiImpostazioni(), avvisiAltroInventario: [...giaDette.slice(-30), chiave] });
+      mandaAvviso({ chi: ctx.pg ?? null, cosa: `${g.altro.length} ${g.altro.length === 1 ? 'oggetto senza categoria' : 'oggetti senza categoria'} nell'Inventario (in «Altro»)`, numeri: nomi.join(', '), motivo: 'la tabella delle categorie non li assegna ancora: li decide Davide (A.317–A.319)', dove: 'tab Inventario, pulsante «Altro»', gravita: 'piccola' });
+    }
+  }
+  // la ricerca: in tutto l'Inventario, e dice dove sta ogni oggetto (un tocco apre quella categoria)
+  const risultati = h('ul', { class: 'risultati-ricerca risultati-inventario' });
+  const mostra = () => {
+    const q = ui.cerca.trim().toLowerCase();
+    risultati.replaceChildren?.();
+    if (q.length < 2) return;
+    const trovati = risolte.filter((r) => String(r.nome).toLowerCase().includes(q));
+    if (!trovati.length) { risultati.append(h('li', { class: 'vuoto' }, 'Nessun oggetto con questo nome nell’Inventario.')); return; }
+    for (const r of trovati) {
+      const dove = doveSta(r, ctx.dati);
+      const id = g.categorie.find((c) => c.voci.includes(r))?.id ?? 'altro';
+      risultati.append(h('li', {}, h('button', { type: 'button', class: 'btn btn-piccolo', title: `Apre «${dove.split(' · ')[0]}»`, onclick: () => { ui.cerca = ''; scegli(id); } },
+        r.nome, h('small', { class: 'sigla' }, ` · ${dove}`))));
+    }
+  };
+  const ricerca = h('label', { class: 'campo ricerca-inventario' },
+    h('input', { type: 'search', value: ui.cerca, placeholder: 'Cerca nell’Inventario', 'aria-label': 'Cerca nell’Inventario', oninput: (e) => { ui.cerca = e.target.value; mostra(); } }));
+  mostra();
+  const pulsante = (c) => h('button', {
+      type: 'button', class: `cat-btn${c.voci.length ? '' : ' vuota'}${c.rete ? ' rete' : ''}`, style: `--cat: var(--${c.colore})`,
+      'aria-pressed': String(c === aperta), title: c.rete ? 'Oggetti che la tabella delle categorie non assegna ancora' : c.contenuto,
+      onclick: () => scegli(c.id),
+    }, h('span', { class: 'cat-nome' }, c.etichetta), h('span', { class: 'cat-numero' }, String(c.voci.length)));
+  const griglia = h('div', { class: 'griglia-categorie', role: 'group', 'aria-label': 'Categorie dell’Inventario' }, g.categorie.map(pulsante));
+  // la categoria aperta: le carte di sempre, divise in «Addosso» e «Zaino e Deposito»
+  const addosso = aperta.voci.filter((r) => colonnaInventario(r) === 'addosso');
+  const zaino = aperta.voci.filter((r) => colonnaInventario(r) !== 'addosso');
+  const p = aperta.rete ? null : preselezioneCategoria(aperta.id, ctx.dati);
+  const aggiungi = p ? h('button', {
+    type: 'button', class: 'btn btn-piccolo btn-aggiungi-categoria', title: `Aggiungi o compra un oggetto di «${p.titolo}»`,
+    onclick: () => {
+      Object.assign(statoAggiungi(ctx.ui), { tipo: p.tipo, catalogo: null, famiglia: null, rif: null, cerca: '', cataloghiRif: p.cataloghi, sezione: p.titolo, daCategoria: true });
+      ctx.ridisegna?.();
+      globalThis.setTimeout?.(() => globalThis.document?.querySelector?.('.aggiungi-equip')?.scrollIntoView?.({ block: 'center' }), 30);
+    },
+  }, `+ ${p.titolo}`) : null;
+  const corpo = aperta.voci.length
+    ? [sezione({ id: `cat:${aperta.id}:addosso`, chiave: `cat:${aperta.id}:addosso`, titolo: 'Addosso', colore: aperta.colore, voci: addosso, aggiungi: addosso.length ? aggiungi : null }),
+      sezione({ id: `cat:${aperta.id}:zaino`, chiave: `cat:${aperta.id}:zaino`, titolo: 'Zaino e Deposito', colore: aperta.colore, voci: zaino, aggiungi: addosso.length ? null : aggiungi })]
+    : [h('p', { class: 'vuoto' }, `Nessuna voce in «${aperta.etichetta}». `, aggiungi)];
+  return h('div', { class: 'gruppi-equip inventario-griglia' },
+    h('div', { class: 'barra-inventario' }, ricerca, rete ? pulsante(rete) : null), risultati, griglia,
+    h('section', { class: 'categoria-aperta', 'aria-label': aperta.etichetta },
+      aperta.rete ? h('p', { class: 'nota' }, 'Oggetti che la tabella delle categorie non assegna ancora: li decide Davide (A.317–A.319).') : null,
+      corpo));
 }
 
 /**

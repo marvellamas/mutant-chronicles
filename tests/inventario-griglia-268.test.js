@@ -1,0 +1,128 @@
+import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
+// Lotto 268 — la griglia delle dodici categorie dell'Inventario (E&L del 30/11/2026, «Inventario dell'app: categorie per
+// utilizzo»). I sette sono le copie dei file attuali dell'istantanea del 30/11/2026 (tests/fixtures/inventario-268/; gli
+// originali restano in sola lettura). Cinque cose devono restare vere:
+//   1. nessun oggetto dei sette sparisce: ognuno sta in una categoria o nella rete «Altro»;
+//   2. i numeri sui pulsanti tornano: la somma delle voci per categoria è il totale più i doppioni dichiarati;
+//   3. un oggetto in due categorie (un'arma mistica) è un esemplare solo, in tutte e due le viste;
+//   4. peso, crediti e carico dei sette sono quelli di prima della griglia (fotografati col codice di prima);
+//   5. le dodici etichette sono nell'ordine della specifica.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { contesto, resa, clic, dati } from './scheda-aiuti.js';
+import { deserializzaPersonaggio, normalizza } from '../src/character.js';
+import { catalogo, risolvi } from '../src/equipaggiamento.js';
+import { grigliaInventario, categorieDi, categorieInventario, doveSta } from '../src/inventario-categorie.js';
+import { preparaTab } from '../src/stampa.js';
+import { massimiSessione, allineaSessione } from '../src/sessione.js';
+
+const DIR = new URL('./fixtures/inventario-268/', import.meta.url);
+const FILE = readdirSync(DIR).filter((f) => f.endsWith('.json') && !f.startsWith('_'));
+const PRIMA = JSON.parse(readFileSync(new URL('_prima-della-griglia.json', DIR), 'utf8'));
+const cat = catalogo(dati);
+const personaggio = (f) => {
+  const p = deserializzaPersonaggio(readFileSync(new URL(f, DIR), 'utf8'));
+  return { p, creazione: normalizza(p.creazione, dati).scelte };
+};
+const risolte = (f) => personaggio(f).creazione.equipaggiamento.map((v) => risolvi(v, cat));
+
+// La specifica di Davide, scritta qui apposta: è il senso del test (se cambia nei dati senza che cambi qui, è rosso).
+const SPECIFICA = ['Armi', 'Protezioni', 'Rinforzi', 'Munizioni', 'Sanitari', 'Sopravvivenza', 'Viveri e Vestiario', 'Lavoro', 'Comunicazioni e Sensori', 'Artefatti', 'Contenitori', 'Valori e Documenti'];
+
+test('sette personaggi, letti dalle copie del 30/11', () => assert.equal(FILE.length, 7));
+
+test('1. NESSUN OGGETTO SPARISCE: ognuno dei sette sta in una categoria o in «Altro»', () => {
+  for (const f of FILE) {
+    const lista = risolte(f);
+    const g = grigliaInventario(lista, dati);
+    for (const r of lista) {
+      const dove = g.categorie.filter((c) => c.voci.includes(r)).length + (g.altro.includes(r) ? 1 : 0);
+      assert.ok(dove >= 1, `${f}: «${r.nome}» non compare in nessuna categoria`);
+    }
+    // e la rete «Altro» contiene solo oggetti dichiarati «da decidere» (nessun oggetto finisce lì per sbaglio)
+    const decidere = new Set(dati.regole.inventario.da_decidere.map((d) => d.rif));
+    for (const r of g.altro) assert.ok(decidere.has(r.def?.rif ?? null), `${f}: «${r.nome}» è in «Altro» senza essere fra i «da decidere»`);
+  }
+});
+
+test('2. I NUMERI TORNANO: somma delle voci per categoria + «Altro» = totale + doppioni', () => {
+  let doppie = 0;
+  for (const f of FILE) {
+    const g = grigliaInventario(risolte(f), dati);
+    const somma = g.categorie.reduce((s, c) => s + c.voci.length, 0) + g.altro.length;
+    assert.equal(somma, g.totale + g.doppie, `${f}: ${somma} contro ${g.totale} + ${g.doppie}`);
+    doppie += g.doppie;
+  }
+  assert.equal(doppie, 2, 'oggi i doppioni dei sette sono due: la CyberArma Verde di Dimitri e i Guanti di Lucas');
+});
+
+test('3. UN OGGETTO IN DUE CATEGORIE È UN ESEMPLARE SOLO: stessa voce in Armi e in Artefatti, e nella pagina lo stesso uid', () => {
+  const f = FILE.find((x) => x.startsWith('Dimitri'));
+  const { creazione } = personaggio(f);
+  const lista = creazione.equipaggiamento.map((v) => risolvi(v, cat));
+  const g = grigliaInventario(lista, dati);
+  const armi = g.categorie.find((c) => c.id === 'armi').voci;
+  const artefatti = g.categorie.find((c) => c.id === 'artefatti').voci;
+  const cyber = armi.find((r) => /CyberArma/.test(r.nome));
+  assert.ok(cyber, 'la CyberArma è in Armi');
+  assert.ok(artefatti.includes(cyber), 'ed è lo stesso oggetto in Artefatti, non una copia');
+  assert.equal(creazione.equipaggiamento.filter((v) => v.uid === cyber.uid).length, 1, 'un record solo nel file');
+  assert.deepEqual(categorieDi(cyber, dati), ['armi', 'artefatti']);
+  // nella pagina: aperta Armi e aperta Artefatti, la carta è la stessa voce (stesso uid), e un cambio da una vista si vede nell'altra
+  const ctx = contesto(new URL(f, DIR).href, { attiva: 'inventario' });
+  const uidIn = (categoria) => {
+    ctx.ui.inventario = { cerca: '', categoria };
+    return resa(ctx).classe('categoria-aperta')[0].querySelectorAll('.voce-equip').map((n) => n.textContent).filter((x) => /CyberArma/.test(x));
+  };
+  const daArmi = uidIn('armi');
+  const daArtefatti = uidIn('artefatti');
+  assert.equal(daArmi.length, 1);
+  assert.equal(daArtefatti.length, 1);
+  assert.equal(daArmi[0], daArtefatti[0], 'la stessa carta, con gli stessi valori, nelle due viste');
+});
+
+test('4. PESO, CREDITI E CARICO DEI SETTE SONO QUELLI DI PRIMA DELLA GRIGLIA', () => {
+  for (const f of FILE) {
+    const { p, creazione } = personaggio(f);
+    const riposo = preparaTab({ creazione, livelli: p.livelli }, dati);
+    const sessione = allineaSessione(p.sessione, massimiSessione(riposo.scheda, creazione, dati));
+    const tab = preparaTab({ creazione, livelli: p.livelli }, dati, { sessione });
+    assert.deepEqual({ carico: tab.scheda.carico, crediti: sessione.crediti ?? null, voci: creazione.equipaggiamento.length }, PRIMA[f], f);
+    // e rendere la tab Inventario non li tocca
+    const ctx = contesto(new URL(f, DIR).href, { attiva: 'inventario' });
+    const prima = JSON.stringify(ctx.tab.scheda.carico);
+    resa(ctx);
+    assert.equal(JSON.stringify(ctx.tab.scheda.carico), prima);
+  }
+});
+
+test('5. LE DODICI ETICHETTE SONO NELL’ORDINE DELLA SPECIFICA, nei dati e sulla pagina (4 × 3, le vuote attenuate e toccabili)', () => {
+  assert.deepEqual(categorieInventario(dati).map((c) => c.etichetta), SPECIFICA);
+  assert.deepEqual(dati.regole.inventario.griglia, { colonne: 4, righe: 3 });
+  const f = FILE.find((x) => x.startsWith('BOTHA'));
+  const ctx = contesto(new URL(f, DIR).href, { attiva: 'inventario' });
+  const r = resa(ctx);
+  const bottoni = r.classe('griglia-categorie')[0].querySelectorAll('.cat-btn');
+  const nomi = bottoni.map((b) => b.querySelectorAll('.cat-nome')[0].textContent);
+  assert.deepEqual(nomi, SPECIFICA);
+  const g = grigliaInventario(risolte(f), dati);
+  for (const [i, c] of g.categorie.entries()) {
+    assert.equal(bottoni[i].querySelectorAll('.cat-numero')[0].textContent, String(c.voci.length), `${c.etichetta}: il numero sul pulsante`);
+    assert.equal(bottoni[i].className.includes('vuota'), c.voci.length === 0, `${c.etichetta}: attenuata solo se vuota`);
+  }
+  // la griglia ha sempre dodici caselle (4 × 3); la rete «Altro» sta accanto alla ricerca e c'è solo se qualcosa non ha una categoria
+  assert.equal(bottoni.length, 12);
+  assert.equal(r.classe('barra-inventario')[0].querySelectorAll('.rete').length, g.altro.length ? 1 : 0);
+  // una vuota si tocca e dice che è vuota
+  const vuota = bottoni.find((b) => b.className.includes('vuota'));
+  clic(vuota);
+  assert.match(resa(ctx).classe('categoria-aperta')[0].textContent, /Nessuna voce in «/);
+});
+
+test('la ricerca dice dove sta ogni oggetto: le etichette delle sue categorie, o «Altro»', () => {
+  const lista = risolte(FILE.find((x) => x.startsWith('Dimitri')));
+  assert.equal(doveSta(lista.find((r) => /CyberArma/.test(r.nome)), dati), 'Armi · Artefatti');
+  assert.equal(doveSta(lista.find((r) => r.nome === 'Zaino da viaggio'), dati), 'Contenitori');
+  assert.equal(doveSta(lista.find((r) => r.nome === 'Accendino'), dati), 'Altro');
+});

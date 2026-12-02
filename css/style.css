@@ -3247,3 +3247,19 @@ p.da-applicare { margin: 0.2rem 0 0.5rem; }
 .cosi-lo-lanci .cosi-voci dt::after { content: ':'; }
 .cosi-lo-lanci .cosi-voci dd { margin: 0; font-weight: 600; }
 .cosi-lo-lanci .cosi-voci .cosi-costo { grid-column: 1 / -1; }
+
+/* lotto 268 — la griglia delle dodici categorie dell'Inventario (E&L del 30/11/2026): 4 colonne × 3 righe, le vuote attenuate */
+.inventario-griglia .barra-inventario { display: flex; gap: 0.3rem; align-items: stretch; margin: 0 0 0.25rem; }
+.inventario-griglia .ricerca-inventario { flex: 1 1 auto; margin: 0; }
+.inventario-griglia .ricerca-inventario input { width: 100%; max-width: 24rem; padding: 0.2rem 0.4rem; }
+.inventario-griglia .barra-inventario .cat-btn { flex: 0 0 auto; }
+.risultati-inventario { list-style: none; margin: 0 0 0.3rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.risultati-inventario:empty { display: none; }
+.griglia-categorie { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.2rem; margin: 0 0 0.3rem; }
+.griglia-categorie .cat-btn { display: flex; justify-content: space-between; align-items: center; gap: 0.3rem; min-width: 0; padding: 0.15rem 0.35rem; font-size: 0.8rem; line-height: 1.1; text-align: left; border: 1px solid var(--bordo); border-left: 4px solid var(--cat); border-radius: 4px; background: var(--sfondo); color: inherit; cursor: pointer; }
+.griglia-categorie .cat-btn .cat-nome { overflow: hidden; text-overflow: ellipsis; }
+.griglia-categorie .cat-btn .cat-numero { font-weight: 700; font-variant-numeric: tabular-nums; }
+.griglia-categorie .cat-btn.vuota { opacity: 0.45; }
+.griglia-categorie .cat-btn[aria-pressed="true"] { outline: 2px solid var(--cat); background: color-mix(in srgb, var(--cat) 14%, var(--sfondo)); }
+.cat-btn.rete { border-style: dashed; display: inline-flex; gap: 0.3rem; align-items: center; padding: 0.15rem 0.4rem; font-size: 0.8rem; border-left: 4px solid var(--cat); border-radius: 4px; background: var(--sfondo); color: inherit; }
+.categoria-aperta .titolo-categoria { margin: 0.2rem 0; }

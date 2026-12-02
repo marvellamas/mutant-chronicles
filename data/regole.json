@@ -4831,5 +4831,295 @@
       "_nota": "Rincorsa e salto sono compresi nel Movimento disponibile della stessa AzM, compreso il raggiungimento del Q di atterraggio: non concedono movimento aggiuntivo. Esempio del manuale con Atletica 18: il lungo massimo con rincorsa richiede 7 Q di movimento, 2 di rincorsa e 5 dallo stacco all’arrivo."
     },
     "al_tavolo": "Un salto agevole e senza conseguenze significative non richiede una Prova; al limite, sopra un vuoto pericoloso o con appoggi difficili, richiede Atletica con i modificatori pertinenti e l’eventuale Specializzazione Acrobatiche. L’app mostra i quattro valori e non li applica da sé: quando serve una Prova lo decide il Direttore."
+  },
+  "inventario": {
+    "fonte": "E&L, 30/11/2026 — «Inventario dell’app: categorie per utilizzo» (specifica di interfaccia approvata)",
+    "nota": "Lotto 268: dodici categorie nell’ordine di Davide, griglia 4 × 3. Un oggetto entra in una categoria solo se il testo di Davide lo dice: per tipo, per catalogo o oggetto per oggetto (per_rif). Quello che non cade in nessuna va in «Altro» (rete di sicurezza, con avviso al Direttore) e, se è un oggetto dei sette, nella lista «da_decidere» con le due categorie possibili.",
+    "griglia": {
+      "colonne": 4,
+      "righe": 3
+    },
+    "categorie": [
+      {
+        "id": "armi",
+        "etichetta": "Armi",
+        "colore": "cat-ravvicinate",
+        "contenuto": "Armi da mischia, da tiro e da lancio."
+      },
+      {
+        "id": "protezioni",
+        "etichetta": "Protezioni",
+        "colore": "cat-armature",
+        "contenuto": "Armature, scudi, elmetti e protezioni autonome."
+      },
+      {
+        "id": "rinforzi",
+        "etichetta": "Rinforzi",
+        "colore": "cat-armature",
+        "contenuto": "Rinforzi e modifiche applicabili alle protezioni."
+      },
+      {
+        "id": "munizioni",
+        "etichetta": "Munizioni",
+        "colore": "cat-munizioni",
+        "contenuto": "Colpi, granate, caricatori ordinari ed energetici."
+      },
+      {
+        "id": "sanitari",
+        "etichetta": "Sanitari",
+        "colore": "cat-sanitario",
+        "contenuto": "Medicinali, kit medici, iniettori e strumenti sanitari."
+      },
+      {
+        "id": "sopravvivenza",
+        "etichetta": "Sopravvivenza",
+        "colore": "cat-altro",
+        "contenuto": "Tende, corde, illuminazione, respiratori e corredi ambientali."
+      },
+      {
+        "id": "viveri_vestiario",
+        "etichetta": "Viveri e Vestiario",
+        "colore": "cat-altro",
+        "contenuto": "Cibo, acqua e razioni; abiti, uniformi e accessori d’abbigliamento."
+      },
+      {
+        "id": "lavoro",
+        "etichetta": "Lavoro",
+        "colore": "cat-altro",
+        "contenuto": "Utensili, corredi professionali e strumenti di riparazione; ricambi, materiali, reagenti e cristalli non montati; accumulatori, alimentatori e trasformatori."
+      },
+      {
+        "id": "comunicazioni_sensori",
+        "etichetta": "Comunicazioni e Sensori",
+        "colore": "cat-altro",
+        "contenuto": "Radio, comunicatori e dispositivi di trasmissione; binocoli, rilevatori, scanner e strumenti di osservazione."
+      },
+      {
+        "id": "artefatti",
+        "etichetta": "Artefatti",
+        "colore": "cat-artefatti",
+        "contenuto": "Artefatti e riserve mistiche."
+      },
+      {
+        "id": "contenitori",
+        "etichetta": "Contenitori",
+        "colore": "cat-altro",
+        "contenuto": "Zaini, borse, custodie e contenitori da trasporto."
+      },
+      {
+        "id": "valori_documenti",
+        "etichetta": "Valori e Documenti",
+        "colore": "cat-altro",
+        "contenuto": "Preziosi e merce destinata allo scambio o alla vendita; credenziali, mappe, permessi e informazioni conservate; oggetti legati agli incarichi e reperti da consegnare."
+      }
+    ],
+    "regole": [
+      {
+        "categoria": "munizioni",
+        "tipi": [
+          "arma_distanza"
+        ],
+        "famiglie": [
+          "Granate"
+        ],
+        "perche": "«granate» sta nel contenuto di Munizioni"
+      },
+      {
+        "categoria": "armi",
+        "tipi": [
+          "arma_ravvicinata",
+          "arma_distanza"
+        ],
+        "perche": "«armi da mischia, da tiro e da lancio»"
+      },
+      {
+        "categoria": "protezioni",
+        "tipi": [
+          "armatura",
+          "scudo",
+          "elmetto"
+        ],
+        "perche": "«armature, scudi, elmetti»"
+      },
+      {
+        "categoria": "rinforzi",
+        "tipi": [
+          "rinforzo"
+        ],
+        "perche": "«rinforzi»"
+      },
+      {
+        "categoria": "rinforzi",
+        "tipi": [
+          "accessorio"
+        ],
+        "cataloghi": [
+          "elmetti"
+        ],
+        "perche": "gli accessori degli elmetti sono «modifiche applicabili alle protezioni»"
+      },
+      {
+        "categoria": "munizioni",
+        "tipi": [
+          "munizioni"
+        ],
+        "perche": "«colpi, caricatori ordinari ed energetici»"
+      },
+      {
+        "categoria": "sanitari",
+        "tipi": [
+          "sanitario"
+        ],
+        "perche": "«medicinali, kit medici, iniettori e strumenti sanitari»"
+      },
+      {
+        "categoria": "artefatti",
+        "tipi": [
+          "artefatto"
+        ],
+        "perche": "«artefatti e riserve mistiche»"
+      },
+      {
+        "categoria": "lavoro",
+        "cataloghi": [
+          "strumenti_professionali"
+        ],
+        "perche": "«utensili, corredi professionali e strumenti di riparazione»"
+      },
+      {
+        "categoria": "lavoro",
+        "cataloghi": [
+          "nec"
+        ],
+        "perche": "«accumulatori, alimentatori e trasformatori»"
+      },
+      {
+        "categoria": "comunicazioni_sensori",
+        "cataloghi": [
+          "comunicazione"
+        ],
+        "perche": "«radio, comunicatori… binocoli, rilevatori, scanner»"
+      }
+    ],
+    "per_rif": {
+      "dotazioni_personali:abiti-comuni": "viveri_vestiario",
+      "dotazioni_personali:borraccia-da-un-litro": "viveri_vestiario",
+      "esplorazione:razione-da-viaggio": "viveri_vestiario",
+      "dotazioni_personali:bastoncino-luminoso": "sopravvivenza",
+      "dotazioni_personali:lampada-frontale": "sopravvivenza",
+      "dotazioni_personali:torcia-elettrica": "sopravvivenza",
+      "esplorazione:corda-da-20-q": "sopravvivenza",
+      "esplorazione:maschera-filtrante": "sopravvivenza",
+      "esplorazione:corredo-da-assalto-verticale": "sopravvivenza",
+      "dotazioni_personali:utensile-multiuso": "lavoro",
+      "dotazioni_personali:zaino-da-viaggio": "contenitori",
+      "dotazioni_personali:custodia-del-silenzio": "contenitori"
+    },
+    "doppie": {
+      "arma_con_artefatto": "artefatti",
+      "artefatto_arma": "armi",
+      "perche": "«Un’arma mistica compare sia in Armi sia in Artefatti mantenendo un unico esemplare»"
+    },
+    "da_decidere": [
+      {
+        "rif": "accessori_armi:bipiede",
+        "nome": "Bipiede",
+        "possibili": [
+          "armi",
+          "lavoro"
+        ],
+        "domanda": "A.317"
+      },
+      {
+        "rif": "accessori_armi:mirino-ottico",
+        "nome": "Mirino Ottico",
+        "possibili": [
+          "armi",
+          "comunicazioni_sensori"
+        ],
+        "domanda": "A.317"
+      },
+      {
+        "rif": "accessori_armi:torcia-tattica",
+        "nome": "Torcia tattica",
+        "possibili": [
+          "armi",
+          "sopravvivenza"
+        ],
+        "domanda": "A.317"
+      },
+      {
+        "rif": "dotazioni_personali:accendino",
+        "nome": "Accendino",
+        "possibili": [
+          "sopravvivenza",
+          "lavoro"
+        ],
+        "domanda": "A.318"
+      },
+      {
+        "rif": "dotazioni_personali:cintura-attrezzata",
+        "nome": "Cintura attrezzata",
+        "possibili": [
+          "contenitori",
+          "viveri_vestiario"
+        ],
+        "domanda": "A.318"
+      },
+      {
+        "rif": "dotazioni_personali:corredo-personale",
+        "nome": "Corredo personale per igiene e piccoli rammendi",
+        "possibili": [
+          "viveri_vestiario",
+          "lavoro"
+        ],
+        "domanda": "A.318"
+      },
+      {
+        "rif": "esplorazione:sacco-a-pelo",
+        "nome": "Sacco a pelo",
+        "possibili": [
+          "sopravvivenza",
+          "viveri_vestiario"
+        ],
+        "domanda": "A.318"
+      },
+      {
+        "rif": "esplorazione:corredo-da-cucina-da-campo",
+        "nome": "Corredo da cucina da campo",
+        "possibili": [
+          "viveri_vestiario",
+          "sopravvivenza"
+        ],
+        "domanda": "A.318"
+      },
+      {
+        "rif": "esplorazione:corredo-di-orientamento",
+        "nome": "Corredo di orientamento, con carta della zona iniziale",
+        "possibili": [
+          "sopravvivenza",
+          "valori_documenti"
+        ],
+        "domanda": "A.318"
+      },
+      {
+        "rif": "impianti:interfaccia-neurale-cybertronic",
+        "nome": "Interfaccia neurale CYBERTRONIC (e gli impianti in genere)",
+        "possibili": [
+          "lavoro",
+          "sanitari"
+        ],
+        "domanda": "A.319"
+      },
+      {
+        "rif": null,
+        "nome": "Corno di drago di sabbia (oggetto personalizzato, accessorio)",
+        "possibili": [
+          "valori_documenti",
+          "lavoro"
+        ],
+        "domanda": "A.319"
+      }
+    ]
   }
 }

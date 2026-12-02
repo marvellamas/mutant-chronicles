@@ -1,0 +1,847 @@
+{
+ "BOTHA-PRETORIUS_liv8_2026-11-30.json": {
+  "carico": {
+   "peso": 6.7,
+   "pesoOggetti": 6.7,
+   "pesoExtra": 0,
+   "senzaPeso": [
+    "Mirino Ottico",
+    "Bipiede",
+    "Pugnale da combattimento",
+    "AXIS 227",
+    "Carabina Punisher",
+    "PSG99",
+    "Divisa di servizio ASA",
+    "Divisa Operativa ASA",
+    "Soprabito SIA riservato",
+    "Elmetto Recon ASA",
+    "Torcia tattica"
+   ],
+   "parziale": true,
+   "soglie": {
+    "ordinario": 60,
+    "massimo": 120,
+    "spinta": 240,
+    "fattore": 1,
+    "talento": null
+   },
+   "livello": {
+    "id": "ordinario",
+    "nome": "Ordinario",
+    "fino_a_kg_per_punto": 10,
+    "effetto": null,
+    "promemoria": "Nessuna penalità dovuta al peso."
+   },
+   "passo": 6,
+   "righe": [
+    {
+     "nome": "Abiti comuni, comprese le calzature",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Zaino da viaggio",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Cintura attrezzata",
+     "quantita": 1,
+     "peso": 0.4
+    },
+    {
+     "nome": "Borraccia da un litro, piena d’acqua",
+     "quantita": 2,
+     "peso": 0.4
+    },
+    {
+     "nome": "Corredo personale per igiene e piccoli rammendi",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Utensile multiuso",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Accendino",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Sacco a pelo",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Binocolo",
+     "quantita": 1,
+     "peso": 0.8
+    },
+    {
+     "nome": "Comunicatore da squadra",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Bastoncino luminoso",
+     "quantita": 4,
+     "peso": 0.2
+    },
+    {
+     "nome": "Maschera filtrante",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Torcia elettrica",
+     "quantita": 1,
+     "peso": 0.3
+    }
+   ],
+   "esclusi": []
+  },
+  "crediti": 206,
+  "voci": 24
+ },
+ "Dimitri-Orlav_liv8_2026-11-30.json": {
+  "carico": {
+   "peso": 9.6,
+   "pesoOggetti": 9.6,
+   "pesoExtra": 0,
+   "senzaPeso": [
+    "AXIS 227",
+    "Pugnale da combattimento",
+    "Carabina Punisher",
+    "Divisa di servizio ASA",
+    "Divisa Operativa ASA",
+    "Elmetto Recon ASA",
+    "Granata a frammentazione",
+    "Kit di pronto soccorso standard",
+    "Spray rimarginante",
+    "Spada elettrificata CSA 404",
+    "Soprabito di ordinanza ASA",
+    "CyberArma Verde"
+   ],
+   "parziale": true,
+   "soglie": {
+    "ordinario": 50,
+    "massimo": 100,
+    "spinta": 200,
+    "fattore": 1,
+    "talento": null
+   },
+   "livello": {
+    "id": "ordinario",
+    "nome": "Ordinario",
+    "fino_a_kg_per_punto": 10,
+    "effetto": null,
+    "promemoria": "Nessuna penalità dovuta al peso."
+   },
+   "passo": 6,
+   "righe": [
+    {
+     "nome": "Abiti comuni, comprese le calzature",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Zaino da viaggio",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Cintura attrezzata",
+     "quantita": 1,
+     "peso": 0.4
+    },
+    {
+     "nome": "Borraccia da un litro, piena d’acqua",
+     "quantita": 2,
+     "peso": 0.4
+    },
+    {
+     "nome": "Corredo personale per igiene e piccoli rammendi",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Utensile multiuso",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Accendino",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Sacco a pelo",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Focus personale, già sintonizzato prima dell’avventura",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Corredo elettronico e informatico (Standard)",
+     "quantita": 1,
+     "peso": 2.5
+    },
+    {
+     "nome": "Lampada frontale",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Binocolo",
+     "quantita": 1,
+     "peso": 0.8
+    },
+    {
+     "nome": "Comunicatore da squadra",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Batteria Matrice da 10 PM (Chroma Rosso)",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Scheggia instabile da 5 PM (Chroma Verde)",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Scheggia instabile da 5 PM (Chroma Verde)",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Maschera filtrante",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Custodia del Silenzio",
+     "quantita": 1,
+     "peso": 0.3
+    }
+   ],
+   "esclusi": []
+  },
+  "crediti": 475,
+  "voci": 31
+ },
+ "DUNCAN-MCDUFF_liv8_2026-11-30.json": {
+  "carico": {
+   "peso": 14.7,
+   "pesoOggetti": 14.7,
+   "pesoExtra": 0,
+   "senzaPeso": [
+    "Pugnale da combattimento",
+    "Chainreaper",
+    "Divisa di servizio ASA",
+    "Divisa Operativa ASA",
+    "Elmetto Recon ASA",
+    "AXIS 227",
+    "Carabina Punisher",
+    "Breacher",
+    "Kit di pronto soccorso standard",
+    "Spray rimarginante",
+    "Torcia tattica",
+    "Soprabito di ordinanza ASA"
+   ],
+   "parziale": true,
+   "soglie": {
+    "ordinario": 80,
+    "massimo": 160,
+    "spinta": 320,
+    "fattore": 1,
+    "talento": null
+   },
+   "livello": {
+    "id": "ordinario",
+    "nome": "Ordinario",
+    "fino_a_kg_per_punto": 10,
+    "effetto": null,
+    "promemoria": "Nessuna penalità dovuta al peso."
+   },
+   "passo": 6,
+   "righe": [
+    {
+     "nome": "Abiti comuni, comprese le calzature",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Zaino da viaggio",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Cintura attrezzata",
+     "quantita": 1,
+     "peso": 0.4
+    },
+    {
+     "nome": "Borraccia da un litro, piena d’acqua",
+     "quantita": 2,
+     "peso": 0.4
+    },
+    {
+     "nome": "Torcia elettrica",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Corredo personale per igiene e piccoli rammendi",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Utensile multiuso",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Accendino",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Sacco a pelo",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Corredo da assalto verticale",
+     "quantita": 1,
+     "peso": 5
+    },
+    {
+     "nome": "Comunicatore da squadra",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Bastoncino luminoso",
+     "quantita": 4,
+     "peso": 0.2
+    },
+    {
+     "nome": "Maschera filtrante",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Kit di campionamento",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Corda da 20 Q",
+     "quantita": 1,
+     "peso": 2
+    },
+    {
+     "nome": "Binocolo",
+     "quantita": 1,
+     "peso": 0.8
+    }
+   ],
+   "esclusi": []
+  },
+  "crediti": 350,
+  "voci": 28
+ },
+ "LUCAS_liv8_2026-11-30.json": {
+  "carico": {
+   "peso": 10,
+   "pesoOggetti": 10,
+   "pesoExtra": 0,
+   "senzaPeso": [
+    "Divisa Operativa ASA",
+    "Soprabito di ordinanza ASA",
+    "Carabina Punisher",
+    "AXIS 227",
+    "Pugnale da combattimento",
+    "Spray rimarginante",
+    "Kit di pronto soccorso standard",
+    "Elmetto Recon ASA",
+    "Divisa di servizio ASA",
+    "Torcia tattica"
+   ],
+   "parziale": true,
+   "soglie": {
+    "ordinario": 50,
+    "massimo": 100,
+    "spinta": 200,
+    "fattore": 1,
+    "talento": null
+   },
+   "livello": {
+    "id": "ordinario",
+    "nome": "Ordinario",
+    "fino_a_kg_per_punto": 10,
+    "effetto": null,
+    "promemoria": "Nessuna penalità dovuta al peso."
+   },
+   "passo": 6,
+   "righe": [
+    {
+     "nome": "Abiti comuni, comprese le calzature",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Zaino da viaggio",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Cintura attrezzata",
+     "quantita": 1,
+     "peso": 0.4
+    },
+    {
+     "nome": "Borraccia da un litro, piena d’acqua",
+     "quantita": 2,
+     "peso": 0.4
+    },
+    {
+     "nome": "Torcia elettrica",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Corredo personale per igiene e piccoli rammendi",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Utensile multiuso",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Accendino",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Sacco a pelo",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Razione da viaggio",
+     "quantita": 3,
+     "peso": 1.5
+    },
+    {
+     "nome": "Focus personale, già sintonizzato prima dell’avventura",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Binocolo",
+     "quantita": 1,
+     "peso": 0.8
+    },
+    {
+     "nome": "Comunicatore da squadra",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Guanti da Combattimento Mistico",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Pietra della Vigilanza",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Scheggia instabile da 5 PM (Chroma Verde)",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Scheggia instabile da 5 PM (Chroma Verde)",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Batteria Matrice da 10 PM (Chroma Rosso)",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Zaino da viaggio",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Corno di drago di sabbia",
+     "quantita": 1,
+     "peso": 0.5
+    }
+   ],
+   "esclusi": []
+  },
+  "crediti": 475,
+  "voci": 30
+ },
+ "MICHELE-GIORGETTI_liv8_2026-11-30.json": {
+  "carico": {
+   "peso": 8.1,
+   "pesoOggetti": 8.1,
+   "pesoExtra": 0,
+   "senzaPeso": [
+    "Carabina Punisher",
+    "Divisa Operativa ASA",
+    "Elmetto Recon ASA",
+    "Pugnale da combattimento",
+    "Colt Hammershot",
+    "KEP 808",
+    "Divisa di servizio ASA",
+    "Proiettili pesanti",
+    "Kit di pronto soccorso standard",
+    "Spray rimarginante",
+    "Torcia tattica",
+    "Scudo Punisher Wächter",
+    "Soprabito di ordinanza ASA"
+   ],
+   "parziale": true,
+   "soglie": {
+    "ordinario": 50,
+    "massimo": 100,
+    "spinta": 200,
+    "fattore": 1,
+    "talento": null
+   },
+   "livello": {
+    "id": "ordinario",
+    "nome": "Ordinario",
+    "fino_a_kg_per_punto": 10,
+    "effetto": null,
+    "promemoria": "Nessuna penalità dovuta al peso."
+   },
+   "passo": 6,
+   "righe": [
+    {
+     "nome": "Abiti comuni, comprese le calzature",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Zaino da viaggio",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Cintura attrezzata",
+     "quantita": 1,
+     "peso": 0.4
+    },
+    {
+     "nome": "Borraccia da un litro, piena d’acqua",
+     "quantita": 2,
+     "peso": 0.4
+    },
+    {
+     "nome": "Torcia elettrica",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Corredo personale per igiene e piccoli rammendi",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Utensile multiuso",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Accendino",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Sacco a pelo",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Binocolo",
+     "quantita": 1,
+     "peso": 0.8
+    },
+    {
+     "nome": "Registratore audiovisivo",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Comunicatore da squadra",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Corda da 20 Q",
+     "quantita": 1,
+     "peso": 2
+    }
+   ],
+   "esclusi": []
+  },
+  "crediti": 475,
+  "voci": 26
+ },
+ "OSHI-NAGATA_liv8_2026-11-30.json": {
+  "carico": {
+   "peso": 11.9,
+   "pesoOggetti": 11.9,
+   "pesoExtra": 0,
+   "senzaPeso": [
+    "Katana Ryūjin",
+    "Divisa Operativa ASA",
+    "Katana",
+    "AXIS 227",
+    "Carabina Punisher",
+    "Divisa di servizio ASA",
+    "Elmetto Recon ASA",
+    "Pugnale da combattimento",
+    "Torcia tattica",
+    "Spray rimarginante",
+    "Kit di pronto soccorso standard",
+    "Soprabito di ordinanza ASA"
+   ],
+   "parziale": true,
+   "soglie": {
+    "ordinario": 90,
+    "massimo": 180,
+    "spinta": 360,
+    "fattore": 1,
+    "talento": null
+   },
+   "livello": {
+    "id": "ordinario",
+    "nome": "Ordinario",
+    "fino_a_kg_per_punto": 10,
+    "effetto": null,
+    "promemoria": "Nessuna penalità dovuta al peso."
+   },
+   "passo": 6,
+   "righe": [
+    {
+     "nome": "Abiti comuni, comprese le calzature",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Zaino da viaggio",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Cintura attrezzata",
+     "quantita": 1,
+     "peso": 0.4
+    },
+    {
+     "nome": "Borraccia da un litro, piena d’acqua",
+     "quantita": 2,
+     "peso": 0.4
+    },
+    {
+     "nome": "Torcia elettrica",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Corredo personale per igiene e piccoli rammendi",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Utensile multiuso",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Accendino",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Sacco a pelo",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Bastoncino luminoso",
+     "quantita": 4,
+     "peso": 0.2
+    },
+    {
+     "nome": "Corredo da assalto verticale",
+     "quantita": 1,
+     "peso": 5
+    },
+    {
+     "nome": "Corredo da cucina da campo",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Maschera filtrante",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Comunicatore da squadra",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Hachimaki della Disciplina Interiore",
+     "quantita": 1,
+     "peso": 0.1
+    }
+   ],
+   "esclusi": []
+  },
+  "crediti": 425,
+  "voci": 27
+ },
+ "PABLO-ZAION_liv8_2026-11-30.json": {
+  "carico": {
+   "peso": 11,
+   "pesoOggetti": 11,
+   "pesoExtra": 0,
+   "senzaPeso": [
+    "AXIS 227",
+    "Carabina Punisher",
+    "Divisa di servizio ASA",
+    "Divisa Operativa ASA",
+    "Elmetto Recon ASA",
+    "Pugnale da combattimento",
+    "Bolter 10",
+    "Kit di pronto soccorso standard",
+    "Spray rimarginante",
+    "Soprabito di ordinanza ASA"
+   ],
+   "parziale": true,
+   "soglie": {
+    "ordinario": 60,
+    "massimo": 120,
+    "spinta": 240,
+    "fattore": 1,
+    "talento": null
+   },
+   "livello": {
+    "id": "ordinario",
+    "nome": "Ordinario",
+    "fino_a_kg_per_punto": 10,
+    "effetto": null,
+    "promemoria": "Nessuna penalità dovuta al peso."
+   },
+   "passo": 6,
+   "righe": [
+    {
+     "nome": "Abiti comuni, comprese le calzature",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Zaino da viaggio",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Cintura attrezzata",
+     "quantita": 1,
+     "peso": 0.4
+    },
+    {
+     "nome": "Borraccia da un litro, piena d’acqua",
+     "quantita": 2,
+     "peso": 0.4
+    },
+    {
+     "nome": "Torcia elettrica",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Corredo personale per igiene e piccoli rammendi",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Utensile multiuso",
+     "quantita": 1,
+     "peso": 0.2
+    },
+    {
+     "nome": "Accendino",
+     "quantita": 1,
+     "peso": 0.1
+    },
+    {
+     "nome": "Sacco a pelo",
+     "quantita": 1,
+     "peso": 1
+    },
+    {
+     "nome": "Cassetta degli attrezzi (Standard)",
+     "quantita": 1,
+     "peso": 3
+    },
+    {
+     "nome": "Corredo di orientamento, con carta della zona iniziale",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Binocolo",
+     "quantita": 1,
+     "peso": 0.8
+    },
+    {
+     "nome": "Comunicatore da squadra",
+     "quantita": 1,
+     "peso": 0.3
+    },
+    {
+     "nome": "Bastoncino luminoso",
+     "quantita": 4,
+     "peso": 0.2
+    },
+    {
+     "nome": "Maschera filtrante",
+     "quantita": 1,
+     "peso": 0.5
+    },
+    {
+     "nome": "Kit di campionamento",
+     "quantita": 1,
+     "peso": 1
+    }
+   ],
+   "esclusi": []
+  },
+  "crediti": 175,
+  "voci": 26
+ }
+}

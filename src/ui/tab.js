@@ -1097,7 +1097,7 @@ function tabInventario(ctx) {
       renderEquipaggiamento({
         dati: ctx.dati, voci: ctx.scelte.equipaggiamento, ui: ctx.ui,
         aggiorna: ctx.azioni.equipaggiamento, ridisegna: ctx.azioni.ridisegna,
-        inventario: true, rigaExtra: (r) => [piRigaInventario(ctx, r), tavoloRigaInventario(ctx, r), attivazioneRigaInventario(ctx, r)],
+        inventario: true, pg: ctx.scelte?.nome ?? null, rigaExtra: (r) => [piRigaInventario(ctx, r), tavoloRigaInventario(ctx, r), attivazioneRigaInventario(ctx, r)],
         compra: ctx.azioni.compra, crediti: ctx.sessione.crediti, storico: ctx.azioni.storico,
         // S33: in modalità master «gratis (dato dal DdG)»
         gratis: ctx.master?.gratis ?? null,
