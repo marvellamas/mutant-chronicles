@@ -1026,7 +1026,7 @@
     "non_leggibili": 0,
     "campi": {
       "_nota": "Il conto per campo, non per scheda (lotto 204): «mezzo e mezzo» dev’essere un’informazione, non una sorpresa. Un campo o si legge per intero dall’edizione corrente, o si dichiara non letto e si tiene quello di prima, con scritto da dove viene.",
-      "letti": 6475,
+      "letti": 6476,
       "ereditati": 370,
       "senza_provenienza": 420,
       "miste": 203,
@@ -1047,7 +1047,7 @@
         "gs_px": 2
       },
       "dettaglio": {
-        "letti": "6.475 campi letti per intero dal Manuale dei Mostri 0.69, sulle 461 schede che ne vengono",
+        "letti": "6.476 campi letti per intero dal Manuale dei Mostri 0.69, sulle 461 schede che ne vengono",
         "ereditati": "370 campi che la 0.69 non dà in una forma leggibile e che restano quelli della 0.47, ciascuno con la propria provenienza scritta nel file",
         "senza_provenienza": "I campi delle 32 schede provvisorie: non vengono da un’edizione del manuale, quindi non ne dichiarano una (A.258)",
         "miste": "203 schede portano valori di due edizioni e lo dicono nella mini-scheda; sulle altre 258 il segno ⚑ è spento (erano 212 dopo il lotto 204 e 206 dopo il 205; il lotto 218 ne ha chiuse altre 3: Solar, Planetar e il Mimic leggono gli attacchi per intero). Il lotto 205 ha agganciato le pagine di blocco per posizione a tutte le 436 schede del catalogo.",
