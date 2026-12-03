@@ -385,3 +385,4 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | Il passo «Incantesimi» della salita dice il vero, e la bozza della salita non si perde (T10 del collaudo) | 01/12 | 267 |
 | La griglia delle dodici categorie dell’Inventario (E&L del 30/11), pulsanti alti 44 px, carattere più grande; oggetti non assegnati in «Altro» (A.317–A.319) | 02/12 | 268, 269, 270 |
 | Il Doc «Per Davide» in pari con i lotti 258–270 e la sezione 7 col titolo vero (modifica di Marcello su Drive mantenuta) | 02/12 | 271 |
+| Cinque ritocchi: contrasto delle categorie vuote, suggerimenti e barra della mappa, nome proposto alle scene nuove, anteprima di «Colpito» mentre si scrive | 03/12 | 273 |
