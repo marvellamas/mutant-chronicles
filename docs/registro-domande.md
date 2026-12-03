@@ -387,3 +387,4 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | Il Doc «Per Davide» in pari con i lotti 258–270 e la sezione 7 col titolo vero (modifica di Marcello su Drive mantenuta) | 02/12 | 271 |
 | Cinque ritocchi: contrasto delle categorie vuote, suggerimenti e barra della mappa, nome proposto alle scene nuove, anteprima di «Colpito» mentre si scrive | 03/12 | 273 |
 | «Nuova scena di battaglia»; ricognizione e piano per licantropi (A.299–A.300) e calendario unico (A.301), domande A.320–A.327 nel pacchetto | 03/12 | 274 |
+| AR per forma dei cinque licantropi e tre forme dello Sciacallo mannaro (AR 1 provvisoria, A.320); un solo «oggi di gioco» nel codice | 03/12 | 275 |

@@ -1,5 +1,9 @@
 # Licantropi e calendario unico (A.299, A.300, A.301) — ricognizione e piano
 
+**Stato al lotto 275 (03/12/2026): i lotti 1, 2 e 3 sono fatti** (AR per forma, Sciacallo a tre forme, un solo «oggi di gioco»). Restano i lotti 4, 5 e 6, che aspettano A.322–A.326; la A.327, se la risposta è «sì», è un lotto 7. Le tabelle sotto descrivono la situazione **prima** del lotto 275.
+
+Correzione del 275: nel lotto 274 l'oggi di Lucas era scritto «4 aprile 0504»; nell'istantanea del 30/11 è **7 aprile 0504**, mattina.
+
 Lotto 274, 03/12/2026. **Nessun codice**: solo lettura. Fonti rilette oggi: la mail di Davide del 29/11 (`docs/mail-davide-2026-11-29.md`), l'E&L su Drive (modificato il 30/11 alle 11:42 UTC), il Manuale dei Mostri 0.69 (su Drive invariato dal 15/11), l'istantanea del 30/11 alle 23:25.
 
 **Una cosa prima di tutto: A.299, A.300 e A.301 nell'E&L non ci sono.** Stanno solo nella mail. L'E&L contiene i blocchi collegati di prima (A.288, A.273, A.291, A.298), citati sotto. Il blocco più recente è quello del 30/11 sull'Inventario.
@@ -51,7 +55,7 @@ Il modo di contare il giorno è quindi già deciso. Mancano le regole d'uso del 
 - **A.320 — Sciacallo mannaro: AR 1 vale in tutte e tre le forme?** Il manuale scrive «AR 1 biologica» senza forme, i cinque licantropi invece hanno 0 da umanoidi. Nel frattempo: 1 in tutte.
 - **A.321 — Cambiare forma costa 1 AzP e 1 PM: l'app deve scalare il PM?** Oppure basta ricordarlo accanto al comando. Nel frattempo: non scala niente.
 - **A.322 — «Aggiornare la giornata in corso»: che cosa può fare un giocatore?** Spostare data e fascia comuni, o solo scrivere note nel giorno corrente.
-- **A.323 — Da che data parte il calendario unico?** Oggi solo Lucas ha un calendario acceso (4 aprile 0504, 36 note). Proposta: si parte da lì.
+- **A.323 — Da che data parte il calendario unico?** Oggi solo Lucas ha un calendario acceso (7 aprile 0504, 36 note). Proposta: si parte da lì.
 - **A.324 — Le note restano di ciascun personaggio o diventano comuni?** Proposta: restano personali, comune è solo il giorno.
 - **A.325 — Anche la fascia (mattina… notte) è comune, e chi la sposta?** Proposta: sì; «Giorno successivo» riporta alla mattina.
 - **A.326 — L'ultimo contatto di una Pietra lo registra anche il giocatore?** Oggi lo registra solo il Direttore.
@@ -93,7 +97,7 @@ Primo numero libero dopo queste: **A.328**.
 | PG | Calendario | Che cosa cambierebbe |
 | --- | --- | --- |
 | Botha, Dimitri, Duncan, Michele, Oshi, Pablo | nessuno | vedrebbero il giorno comune; gli usi «per giorno» e «per settimana» tornerebbero da soli invece che a mano |
-| Lucas | acceso: oggi 4 aprile 0504, mattina; inizio 14 marzo; 36 note | la sua data diventa o segue quella comune (A.323); le note non si perdono |
+| Lucas | acceso: oggi 7 aprile 0504, mattina; inizio 14 marzo; 36 note | la sua data diventa o segue quella comune (A.323); le note non si perdono |
 
 Nessun PG si tocca in questo lotto, e il piano non chiede di riscrivere file: il giorno comune sta sul server.
 
@@ -103,9 +107,9 @@ L'idea di partire dal calendario regge, perché è indipendente dalle forme. **P
 
 | # | Lotto | Che cosa fa | Che cosa vede Davide | Dimensione | Come si prova | Aspetta |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | AR per forma | `ar` dentro `configurazioni`, una funzione `arAttuale` per carta e «Colpito» | lupo umanoide AR 0; cambia forma e l'AR diventa 2 | piccolo | test che rilegge il manuale per i cinque; un «Colpito» nel browser nelle due forme | niente |
-| 2 | Sciacallo mannaro a tre forme | forme e attacchi dello Sciacallo nei dati | il selettore della forma; solo Morso, solo Pugnale o entrambi | piccolo | come il test della A.288; scontro nel browser | niente (A.320 in parallelo) |
-| 3 | Un «oggi di gioco» solo | unifica le letture di data e il conto dei giorni; niente di nuovo a schermo | niente (è la base) | piccolo | i test di Pietre e usi restano verdi, senza ritocchi | niente |
+| 1 ✅ | AR per forma | `ar` dentro `configurazioni`, una funzione `arAttuale` per carta e «Colpito» | lupo umanoide AR 0; cambia forma e l'AR diventa 2 | piccolo | test che rilegge il manuale per i cinque; un «Colpito» nel browser nelle due forme | niente |
+| 2 ✅ | Sciacallo mannaro a tre forme | forme e attacchi dello Sciacallo nei dati | il selettore della forma; solo Morso, solo Pugnale o entrambi | piccolo | come il test della A.288; scontro nel browser | niente (A.320 in parallelo) |
+| 3 ✅ | Un «oggi di gioco» solo | unifica le letture di data e il conto dei giorni; niente di nuovo a schermo | niente (è la base) | piccolo | i test di Pietre e usi restano verdi, senza ritocchi | niente |
 | 4 | Calendario unico | giorno comune sul server, «Giorno successivo» e «Annulla» del Direttore, i tablet lo leggono | la stessa data su tutte le schede | medio-grande | due ruoli, due tablet; senza server resta il calendario di oggi; copia dell'istantanea con le note di Lucas | A.323, A.324, A.325 |
 | 5 | I giocatori aggiornano la giornata | quello che dirà la A.322 | il comando sul tablet | piccolo | tablet e PC insieme | A.322 |
 | 6 | Allarme delle Pietre per tutto il gruppo | conto sul giorno comune; elenco per il Direttore e voce nel diario | «Verifica il vincolo» senza aprire le schede una per una | piccolo-medio | copia di prova con una Pietra aggiunta: contatto il 10, avviso il 17 e non il 16 | A.326, lotto 4 |
