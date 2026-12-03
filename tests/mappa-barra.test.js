@@ -70,7 +70,9 @@ test('volumi: un clic fuori chiude il menu; un clic dentro (cursori, «Muto») n
   assert.match(pagina, /e\.key === 'Escape' && \(el\.strumenti\.open \|\| el\.altro\.open \|\| el\.audioMenu\.open\)/);
 });
 
-test('barra su una riga: i gruppi non vanno a capo (tranne sul telefono), il titolo si accorcia con i puntini', () => {
-  assert.match(css, /\.mappa-barra \{ flex-wrap: nowrap; \}\n\.mappa-barra > \.mappa-gruppo \{ flex: none; \}\n\.mappa-barra > \.mappa-gruppo\.gruppo-app \{ flex: 0 1 auto; min-width: 0; \}/);
-  assert.match(css, /@media \(max-width: 46rem\) \{ \.mappa-barra \{ flex-wrap: wrap; \} \}\n/);
+// 12/10 → lotto 273: la barra stava su una riga per forza, ma sotto circa 1060 px non ci sta e il primo gruppo finiva coperto
+// («Mutant», «← Tavolo», «📺»). Adesso sta su una riga quando c’è posto e va a capo a gruppi interi quando non c’è.
+test('barra: i gruppi non si restringono, vanno a capo interi quando non ci stanno; il titolo si accorcia con i puntini', () => {
+  assert.match(css, /\.mappa-barra \{ flex-wrap: wrap; \}\n\.mappa-barra > \.mappa-gruppo \{ flex: none; \}\n/);
+  assert.match(css, /\.gruppo-app \.mappa-titolo \{[^}]*text-overflow: ellipsis/);
 });

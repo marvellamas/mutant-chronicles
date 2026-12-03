@@ -2646,11 +2646,11 @@ main:has(> .plancia:not(.plancia-in-mappa)) { max-width: 1912px; }
 .menu-audio .cursore-audio input[type=range] { width: 8rem; }
 .menu-audio .voce-muto { align-self: stretch; justify-content: center; }
 .altoparlante.muto { border-color: var(--errore); }
-.mappa-barra { flex-wrap: nowrap; }
+/* lotto 273: quando non ci sta, la barra va a capo a gruppi interi. Con «nowrap» il primo gruppo si schiacciava e quello
+   dello zoom gli passava sopra (a 820 px copriva «Mutant», «← Tavolo» e «📺»). Nessun gruppo si restringe. */
+.mappa-barra { flex-wrap: wrap; }
 .mappa-barra > .mappa-gruppo { flex: none; }
-.mappa-barra > .mappa-gruppo.gruppo-app { flex: 0 1 auto; min-width: 0; }
 .mappa-barra > .mappa-gruppo.gruppo-app .mappa-titolo { min-width: 2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 46rem) { .mappa-barra { flex-wrap: wrap; } }
 
 /* ---------------------------------------------------------------- «Modifica master» (12/10/2026) */
 .fascia-master { position: sticky; top: var(--alto-fasce, 0px); z-index: 40; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; padding: 0.5rem 0.9rem; margin-bottom: 0.5rem; background: var(--attenzione); color: #1a1205; border-radius: var(--raggio); font-size: 1rem; }
