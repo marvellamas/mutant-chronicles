@@ -163,3 +163,24 @@ test('lotto 270: il carattere dei pulsanti delle categorie è 0,9rem (numero 1,2
   assert.equal(di('.cat-btn'), 0.9 * 16, 'etichetta 0,9rem: più grande taglia le etichette lunghe con due cifre, più piccola spreca lo spazio');
   assert.ok(di('.cat-btn .cat-numero') >= 1.25 * 16, 'il numero almeno 1,25rem');
 });
+
+// Lotto 273: le categorie vuote sono più pallide (opacità), ma si devono leggere: almeno 3:1 sul fondo, nei due temi.
+// Il contrasto si calcola dai colori e dall’opacità scritti nel foglio di stile (il pulsante ha il fondo della pagina).
+const luminanza = (rgb) => { const [r, g, b] = rgb.map((v) => { const x = v / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrasto = (a, b) => { const [x, y] = [luminanza(a), luminanza(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const rgbDi = (esa) => [1, 3, 5].map((i) => parseInt(esa.slice(i, i + 2), 16));
+
+test('lotto 273: il contrasto delle categorie vuote è almeno 3:1, in tema chiaro e scuro', () => {
+  const css = readFileSync(new URL('../css/style.css', import.meta.url), 'utf8');
+  const opacita = regoleCss(css).filter((r) => /\.cat-btn\.vuota/.test(r.sel) && r.decl.opacity != null);
+  assert.equal(opacita.length, 1, 'l’opacità delle vuote sta scritta in un posto solo');
+  const a = Number(opacita[0].decl.opacity);
+  assert.ok(a < 1, 'le vuote restano più pallide delle piene');
+  const colori = (nome) => [...css.matchAll(new RegExp(nome + ':\\s*(#[0-9a-fA-F]{6})', 'g'))].map((m) => rgbDi(m[1]));
+  const [testi, fondi] = [colori('--testo'), colori('--sfondo')];
+  for (const [i, tema] of ['chiaro', 'scuro'].entries()) {
+    const mescolato = testi[i].map((v, k) => v * a + fondi[i][k] * (1 - a));
+    const c = contrasto(mescolato, fondi[i]);
+    assert.ok(c >= 3, 'tema ' + tema + ': ' + c.toFixed(2) + ':1, sotto 3:1');
+  }
+});
