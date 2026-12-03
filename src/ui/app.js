@@ -90,7 +90,7 @@ import {
   penalitaSessione, variaMunizioni, consumaColpi, scegliGranata, granateDiPartenza, ricaricaArma, togliCellaArma, inserisciCellaArma, variaPiCellaArma, separaCellaArma, riempiCaricatoriArma, togliCaricatoreArma, inserisciCaricatoreArma, riempiCaricatoreArma, caricaDaCarichino, preparaCarichino, variaChroma, variaIntegrita, variaNec, ricaricaConTrasformatore,
 } from '../sessione.js';
 import { conOrdinale } from '../lingua.js';
-import { normalizzaCalendario, calendarioAttivo, attivaCalendario, disattivaCalendario, contaNote, fileCalendario, leggiFileCalendario, momentoCalendario } from '../calendario.js';
+import { normalizzaCalendario, calendarioAttivo, attivaCalendario, disattivaCalendario, contaNote, fileCalendario, leggiFileCalendario, momentoDiOggi } from '../calendario.js';
 import { testoNote } from './calendario.js';
 import { impostaChiAvvisa } from '../avvisi-invio.js';
 import { mandaAvviso } from '../avvisi-invio.js';
@@ -2658,7 +2658,7 @@ function renderSchedaInterna({ mantieniScorrimento = false } = {}) {
         // lotto 242: la Focalizzazione torna a zero (il livello resta: src/lancio.js → azzeraDopoIlLancio), nella stessa modifica (un «Annulla» rimette tutto)
         if (nuova && nome) nuova = azzeraDopoIlLancio(nuova, nome);
         if (nuova && registrazione) {
-          const quando = calendarioAttivo(stato.calendario) ? momentoCalendario(stato.calendario, dati) : null;
+          const quando = momentoDiOggi(stato.calendario, dati);
           const con = registraIncantesimo(nuova, { ...registrazione, ...(quando ? { quando } : {}) }, dati);
           const interrotte = concentrazioniInterrotte(nuova, con);
           if (interrotte.length) avviso(`Concentrazione interrotta: ${interrotte.join(', ')} (si mantiene un solo incantesimo).`, { tipo: 'info' });
@@ -2689,7 +2689,7 @@ function renderSchedaInterna({ mantieniScorrimento = false } = {}) {
         const { scelte, avvisi } = applicaModifica(stato.scelte, { equipaggiamento: esito.voci }, dati);
         stato.scelte = scelte;
         if (registrazione) {
-          const quando = calendarioAttivo(stato.calendario) ? momentoCalendario(stato.calendario, dati) : null;
+          const quando = momentoDiOggi(stato.calendario, dati);
           const con = registraIncantesimo(stato.sessione, { ...registrazione, ...(quando ? { quando } : {}) }, dati);
           const interrotte = concentrazioniInterrotte(stato.sessione, con);
           if (interrotte.length) avviso(`Concentrazione interrotta: ${interrotte.join(', ')} (si mantiene un solo incantesimo).`, { tipo: 'info' });

@@ -93,9 +93,9 @@ export function confermaScadenzaVincolo(voci, sessione, uid, { dalDirettore = fa
 // Il «calendario della campagna» è oggi il Calendario di gioco facoltativo di ciascun personaggio (blocco `calendario`, src/calendario.js):
 // non esiste un calendario condiviso dal gruppo. Il conto usa quello del personaggio che porta la pietra, quando è attivo.
 // **Queste funzioni non scrivono mai nella pietra**: leggono, e dicono. Svuotarla resta solo `confermaScadenzaVincolo`.
-import { dataValida, aggiungiGiorni } from './calendario.js';
+import { dataValida, aggiungiGiorni, oggiDiGioco, settimanaPassata, GIORNI_SETTIMANA } from './calendario.js';
 
-export const GIORNI_VINCOLO = 7;
+export const GIORNI_VINCOLO = GIORNI_SETTIMANA;
 export const TESTO_VERIFICA = 'Verifica il vincolo';
 
 /**
@@ -110,9 +110,9 @@ export function statoVincolo(voce, calendario) {
   if (!colore) return { stato: 'neutra', ...nullo };
   if (!dataValida(contatto)) return { stato: 'senza_data', ...nullo };
   const scadeIl = aggiungiGiorni(contatto, GIORNI_VINCOLO);
-  if (!calendario?.attivo || !dataValida(calendario?.oggi?.data)) return { stato: 'calendario_spento', ultimoContatto: contatto, scadeIl, oggi: null, avviso: null };
-  const oggi = calendario.oggi.data;
-  if (oggi >= scadeIl) return { stato: 'verifica', ultimoContatto: contatto, scadeIl, oggi, avviso: TESTO_VERIFICA };
+  const oggi = oggiDiGioco(calendario);
+  if (!dataValida(oggi)) return { stato: 'calendario_spento', ultimoContatto: contatto, scadeIl, oggi: null, avviso: null };
+  if (settimanaPassata(contatto, oggi)) return { stato: 'verifica', ultimoContatto: contatto, scadeIl, oggi, avviso: TESTO_VERIFICA };
   return { stato: 'in_corso', ultimoContatto: contatto, scadeIl, oggi, avviso: null };
 }
 

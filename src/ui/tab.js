@@ -18,6 +18,7 @@ import { effettoIncantesimo } from '../descrizioni.js';
 import { fasciaMaster, toccoMaster, notaCorrezione, sezioneRegistro, conMotivoMaster, bloccoLivelloMaster } from './master.js';
 import { pulsanteSpostaPunti } from './sposta-punti.js';
 import { pulsanteSchermoIntero } from './schermo-intero.js';
+import { oggiDiGioco } from '../calendario.js';
 import { eUnaPietra, colorePietra, COLORI_PIETRA, PROMEMORIA_VINCOLO, statoVincolo, registraContatto, toglieContatto, GIORNI_VINCOLO } from '../pietre-di-luna.js';
 import { apriTiro, sezioneTiri } from './tira-valore.js';
 import { pianoGetto } from '../getti-artefatto.js';
@@ -1997,8 +1998,7 @@ function riquadroCircostanze(ctx) {
  */
 /** Lotto 175: il momento di adesso per gli usi limitati (scontro, scena e capitolo del server, giorno del Calendario). */
 function momentoUsi(ctx) {
-  const c = ctx.calendario;
-  return { scontro: ctx.roundScontro?.id ?? null, scena: ctx.momento?.scena ?? null, capitolo: ctx.momento?.capitolo ?? null, data: c?.attivo && c.oggi?.data ? c.oggi.data : null };
+  return { scontro: ctx.roundScontro?.id ?? null, scena: ctx.momento?.scena ?? null, capitolo: ctx.momento?.capitolo ?? null, data: oggiDiGioco(ctx.calendario) };
 }
 
 /**

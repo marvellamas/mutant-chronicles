@@ -14,6 +14,9 @@
 //   sessione → li toglie «Nuova sessione» (rinnovaSessione).
 // Senza Calendario (giorno, settimana) o senza server (scena, capitolo) resta il «↺» a mano, come prima.
 // `per` (Hacker: «una volta per sessione per ciascun sistema»): un contatore per ogni sistema, in `sistemi`.
+
+import { settimanaPassata } from './calendario.js';
+
 const isOggetto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
 export const FREQUENZE = ['combattimento', 'sessione', 'giorno', 'settimana', 'scena', 'capitolo'];
@@ -91,8 +94,6 @@ export function allineaUsiTalenti(v) {
 /** Il momento di adesso: { scontro, scena, capitolo, data }. Una stringa (o null) è l'id dello scontro (lotto 129). */
 export const momentoDa = (ctx) => (isOggetto(ctx) ? { scontro: ctx.scontro ?? null, scena: ctx.scena ?? null, capitolo: ctx.capitolo ?? null, data: ctx.data ?? null } : { scontro: ctx ?? null, scena: null, capitolo: null, data: null });
 
-const giorni = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
-
 /** L'uso registrato vale ancora adesso? Se no, la voce è tornata disponibile da sola. */
 function ancoraValido(x, frequenza, m) {
   switch (frequenza) {
@@ -101,7 +102,7 @@ function ancoraValido(x, frequenza, m) {
     case 'scena': return x.scena === undefined || x.scena === m.scena;
     case 'capitolo': return x.capitolo === undefined || x.capitolo === m.capitolo;
     case 'giorno': return !(m.data && x.giorno) || x.giorno === m.data;
-    case 'settimana': return !(m.data && x.data) || giorni(x.data, m.data) < 7;
+    case 'settimana': return !(m.data && x.data) || !settimanaPassata(x.data, m.data);
     default: return true; // sessione: la rinnova «Nuova sessione»
   }
 }

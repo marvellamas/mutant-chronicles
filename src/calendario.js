@@ -132,6 +132,22 @@ export function normalizzaCalendario(c, dati) {
 
 export const calendarioAttivo = (c) => !!c?.attivo;
 
+// --- L'«oggi di gioco» (lotto 275): le due domande che le regole fanno al calendario, ciascuna in un posto solo ---
+
+/**
+ * «Che giorno è?»: la data di oggi del calendario di gioco se è acceso e ne ha una, altrimenti null. Non la controlla: chi
+ * fa conti sulle date decide che cosa fare di una data che non si legge (una data strana non ferma mai il tavolo).
+ */
+export const oggiDiGioco = (c) => (calendarioAttivo(c) ? c.oggi?.data || null : null);
+
+export const GIORNI_SETTIMANA = 7;
+
+/**
+ * Sono passati sette giorni di calendario da `da` a `oggi`? Usi «a settimana» (Giocatore §3.2) e vincolo delle Pietre di Luna
+ * (A.298). Una data che non si legge conta come passata, com'era negli usi: il conto non resta fermo e non lancia errori.
+ */
+export const settimanaPassata = (da, oggi) => !(Math.round((Date.parse(`${oggi}T00:00:00Z`) - Date.parse(`${da}T00:00:00Z`)) / 86400000) < GIORNI_SETTIMANA);
+
 /**
  * Attiva il calendario. Alla prima attivazione servono inizio e fascia; se il personaggio lo
  * aveva già (disattivato), si riaccende con le sue note e il suo «oggi».
@@ -300,3 +316,6 @@ export function momentoCalendario(c, dati) {
   const fascia = fasce(dati).find((f) => f.id === c.oggi.fascia)?.nome ?? c.oggi.fascia;
   return `${nomeData(c.oggi.data, { breve: true })} ${parti(c.oggi.data)[0]}, ${String(fascia).toLowerCase()}`;
 }
+
+/** Il momento di adesso da scrivere accanto a ciò che si registra (durate a tempo): null a calendario spento o senza data. */
+export const momentoDiOggi = (c, dati) => (oggiDiGioco(c) ? momentoCalendario(c, dati) : null);
