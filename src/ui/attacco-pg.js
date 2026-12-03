@@ -13,6 +13,7 @@ import { leggiScontro, salvaScontro, rigaScontro } from './scontro.js';
 import { propostaColpo } from '../nemico-attacco.js';
 import { registraAttacco, testoAttacco, annullaUltimoColpo } from '../scontro.js';
 import { colpoSuNemico } from '../colpo-nemico.js';
+import { arAttuale } from '../forme-nemico.js';
 
 const numero = (n) => (n < 0 ? `−${-n}` : String(n));
 const TENTATIVI = 3;
@@ -100,7 +101,7 @@ export function bloccoControNemico(ctx, a, r, info) {
     if (!p) { errore(new Error(`${b.nome} non è più nello scontro aperto.`)); return; }
     st.inCorso = false; disegna();
     const prefisso = testoAttacco(datiAttacco(p.nome));
-    apriColpo(ctx, { nome: p.nome, pv: p.pv, ferite: p.ferite ?? 0, ar: p.scheda.ar }, {
+    apriColpo(ctx, { nome: p.nome, pv: p.pv, ferite: p.ferite ?? 0, ar: arAttuale(p) }, {
       proposta: propostaDaPg(a, r, e, info.pg),
       fonti: [{ id: info.pg.id, nome: info.pg.nome }],
       applica: async (ris, colpo, stati, periodici = []) => {

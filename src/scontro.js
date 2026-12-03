@@ -24,6 +24,8 @@ import { fineDurata } from './tecniche.js';
 import { segnaUso, azzeraPerRound, vistaCapacita } from './capacita-nemico.js';
 import { apriMorente, conCos, togliRound, statoMorente, gradoMorente } from './morente.js';
 import { puoEntrareInMorente, feritaDiretta, curaFerita, tornaAttiva, senzaFerite, testoSemplice } from './senza-ferite.js';
+import { configurazioneAttuale } from './forme-nemico.js';
+export { configurazioneAttuale };
 
 /** Ultimo Round di una durata registrata (`al`); i file di prima hanno solo i Round rimasti. */
 const fineDi = (d, round) => (Number.isInteger(d.al) ? d.al : round + (d.rimasti ?? 1) - 1);
@@ -1113,16 +1115,6 @@ export function conImmagineNemico(s, tipo, immagine) {
 
 // ---------------------------------------------------------------------------------------------------------------------
 // A.203 e A.202 (risposte di Davide del 30/10/2026)
-
-/**
- * A.203 — la configurazione di ingombro attuale di un nemico (la Madre delle Murene parzialmente o completamente emersa): quella
- * scelta, altrimenti quella il cui spazio è lo Spazio del profilo (la configurazione di partenza). null se il profilo non ne ha.
- */
-export function configurazioneAttuale(p) {
-  const lista = p?.scheda?.configurazioni ?? [];
-  if (!lista.length) return null;
-  return lista.find((x) => x.id === p.configurazione) ?? lista.find((x) => x.spazio === p.scheda?.spazio) ?? lista.at(-1);
-}
 
 /**
  * A.203 — il Direttore cambia la configurazione di una creatura. **Cambia solo la misura**: PV, PM, Ferite, Menomazioni, Stati,

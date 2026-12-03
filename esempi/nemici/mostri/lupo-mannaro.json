@@ -178,7 +178,11 @@
       },
       "attacchi": [
         "Colpo disarmato"
-      ]
+      ],
+      "ar": {
+        "totale": 0,
+        "magica": 0
+      }
     },
     {
       "id": "ibrida",
@@ -193,7 +197,11 @@
         "Artigli",
         "Morso",
         "Colpo disarmato"
-      ]
+      ],
+      "ar": {
+        "totale": 2,
+        "magica": 0
+      }
     },
     {
       "id": "lupo",
@@ -206,7 +214,11 @@
       },
       "attacchi": [
         "Morso"
-      ]
+      ],
+      "ar": {
+        "totale": 2,
+        "magica": 0
+      }
     }
   ],
   "limiti_attacco": [

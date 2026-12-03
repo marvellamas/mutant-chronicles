@@ -174,7 +174,11 @@
       },
       "attacchi": [
         "Colpo disarmato"
-      ]
+      ],
+      "ar": {
+        "totale": 0,
+        "magica": 0
+      }
     },
     {
       "id": "ibrida",
@@ -189,7 +193,11 @@
         "Artiglio",
         "Morso",
         "Colpo disarmato"
-      ]
+      ],
+      "ar": {
+        "totale": 1,
+        "magica": 0
+      }
     },
     {
       "id": "tigre",
@@ -203,7 +211,11 @@
       "attacchi": [
         "Artiglio",
         "Morso"
-      ]
+      ],
+      "ar": {
+        "totale": 1,
+        "magica": 0
+      }
     }
   ],
   "limiti_attacco": [

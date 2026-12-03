@@ -7,6 +7,7 @@
 // «Salva e chiudi», spiegazione di «Inizia» e «Inizia e consuma la bozza», «Prepara la mappa» (scena collegata alla
 // bozza, esistente o nuova, aperta per mettere i token).
 import { semplicePredefinita } from '../mappa/semplice.js';
+import { arAttuale } from '../forme-nemico.js';
 import { h } from './dom.js';
 import { nascondiTooltip } from './tooltip.js';
 import { avviso, avvisoErrore } from './avvisi.js';
@@ -414,7 +415,7 @@ export function apriPreparazione(ctx, { bestiario, alTavolo, scontroAperto, iniz
     return h('li', { class: 'voce-bozza' },
       h('div', { class: 'riga-aggiungi' },
         h('strong', {}, n.nome),
-        h('small', { class: 'nota' }, ` · PV ${n.pv} · AR ${n.ar?.totale ?? 0}${n.ar?.magica ? ` (${n.ar.magica} magica)` : ''} · Difese ${n.difese} · Iniziativa ${n.iniziativa} · ${info.boss ? 'Boss (etichetta), ' : ''}grado ${info.stima ? 'stimato ' : ''}${BE.gradi.find((g) => g.id === info.grado)?.nome ?? info.grado}`),
+        h('small', { class: 'nota' }, ` · PV ${n.pv} · AR ${arAttuale({ scheda: n })?.totale ?? 0}${arAttuale({ scheda: n })?.magica ? ` (${arAttuale({ scheda: n }).magica} magica)` : ''} · Difese ${n.difese} · Iniziativa ${n.iniziativa} · ${info.boss ? 'Boss (etichetta), ' : ''}grado ${info.stima ? 'stimato ' : ''}${BE.gradi.find((g) => g.id === info.grado)?.nome ?? info.grado}`),
         h('label', {}, ' Quanti ', h('input', { type: 'number', min: 1, max: 30, step: 1, class: 'input-d10', value: v.quanti, 'aria-label': `Quanti ${n.nome}`, onchange: (e) => modifica((x) => cambiaVoce(x, v.uid, { quanti: Number(e.target.value) })) })),
         h('label', {}, ' Lato ', h('select', { 'aria-label': `Lato di ${n.nome}`, onchange: (e) => modifica((x) => cambiaVoce(x, v.uid, { lato: e.target.value })) }, ['avversario', 'alleato'].map((x) => h('option', { value: x, selected: v.lato === x }, x)))),
         h('button', { type: 'button', class: 'btn btn-piccolo', 'aria-expanded': String(aperto), onclick: () => { if (aperto) st.aperti.delete(v.uid); else st.aperti.add(v.uid); disegna(); } }, aperto ? 'Chiudi' : 'Guarda'),

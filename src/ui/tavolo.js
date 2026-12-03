@@ -6,6 +6,7 @@
 import { testoConBlocchiMaster, conCircostanzaMandata, senzaCircostanza, senzaCircostanzeDelloScontro, statoContestoMaster, RIGA_CARTA_NON_MASTER } from '../correzioni-master.js';
 import { chiediCircostanza } from './master.js';
 import { procediComunque } from '../storico.js';
+import { arAttuale } from '../forme-nemico.js';
 import { h, svuota } from './dom.js';
 import { pulsanteSchermoIntero } from './schermo-intero.js';
 import { pulsanteAvvisi, pannelloAvvisi } from './avvisi-direttore.js';
@@ -688,7 +689,7 @@ export function renderTavolo(radice, ctx) {
     // Lotto 203 (Mostri 0.69 §4.2): una creatura senza tracciato delle Ferite non ne ha nemmeno zero da mostrare.
     // `ferite: null` è la forma che src/danno.js chiama «senza Ferite»: niente riga «Ferite 0» nella testata del
     // pannello, nessuna Ferita nuova, nessuna Menomazione automatica, nessun promemoria di Morente.
-    const bersaglio = { nome: p.nome, pv: p.pv, ferite: senzaFerite(p.scheda ?? p, ctx.dati) ? null : (p.ferite ?? 0), ar: p.scheda.ar };
+    const bersaglio = { nome: p.nome, pv: p.pv, ferite: senzaFerite(p.scheda ?? p, ctx.dati) ? null : (p.ferite ?? 0), ar: arAttuale(p) };
     apriColpo(ctx, bersaglio, {
       proposta,
       fonti: fontiPeriodiche(),
@@ -712,7 +713,7 @@ export function renderTavolo(radice, ctx) {
       return { id: `pg:${v.chiaveCartella}`, nome: v.nome, aTerra: statiConImplicati((v.stati ?? []).map((s) => s.id), ctx.dati).includes('a-terra'), descrizione: `PG · PV ${v.pv.attuali}/${v.pv.massimo}${v.difese ? ` · Difese ${v.difese.valore}` : ''} · AR ${v.ar?.valori[0]?.valore ?? 0}`, colpito: (proposta) => colpitoPg(v, r, proposta) };
     });
     const nemici = nemiciInScontro().filter((q) => q.id !== p.id).map((q) => ({
-      id: q.id, nome: q.nome, aTerra: statiConImplicati(q.stati, ctx.dati).includes('a-terra'), descrizione: `${q.lato} · PV ${q.pv.attuali}/${q.pv.massimo} · Difese ${difeseNemico(q, ctx.dati).valore} · AR ${q.scheda.ar.totale}`, colpito: (proposta) => colpitoNemico(q, proposta),
+      id: q.id, nome: q.nome, aTerra: statiConImplicati(q.stati, ctx.dati).includes('a-terra'), descrizione: `${q.lato} · PV ${q.pv.attuali}/${q.pv.massimo} · Difese ${difeseNemico(q, ctx.dati).valore} · AR ${arAttuale(q)?.totale ?? 0}`, colpito: (proposta) => colpitoNemico(q, proposta),
     }));
     return [...pg, ...nemici];
   };

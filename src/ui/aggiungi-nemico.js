@@ -17,6 +17,7 @@ import { nascondiTooltip } from './tooltip.js';
 import { apriCreaNemico, caricaUmano } from './crea-nemico.js';
 import { profiloNemico, scelteCreatura, fileUmano } from '../crea-nemico.js';
 import { segnoProvvisoria } from '../provvisorie.js';
+import { arAttuale } from '../forme-nemico.js';
 
 const numero = (n) => (n >= 0 ? `+${n}` : String(n));
 /** Testo su cui cerca il campo «Cerca» (nome, famiglia, descrizione, note). */
@@ -39,7 +40,7 @@ export function vociAggiungiNemico(voci, BE, cerca = '', dati = null) {
     tipo: 'prestabilito',
     nome: v.nemico.nome,
     alias: v.nemico.alias ?? [],
-    sottotitolo: `PV ${v.nemico.pv} · Iniziativa ${numero(v.nemico.iniziativa)}${v.nemico.ar?.totale ? ` · AR ${v.nemico.ar.totale}` : ''}`,
+    sottotitolo: `PV ${v.nemico.pv} · Iniziativa ${numero(v.nemico.iniziativa)}${arAttuale({ scheda: v.nemico })?.totale ? ` · AR ${arAttuale({ scheda: v.nemico }).totale}` : ''}`,
     origine: 'Bestiario della campagna (nemici/)',
     nemico: v.nemico,
     file: v.file,

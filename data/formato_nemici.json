@@ -284,6 +284,24 @@
               }
             }
           },
+          "ar": {
+            "tipo": "oggetto",
+            "obbligatorio": false,
+            "descrizione": "A.299–A.300 (mail di Davide del 29/11/2026): l'Armatura di questa forma. Senza il campo vale l'AR della scheda.",
+            "campi": {
+              "totale": {
+                "tipo": "intero",
+                "min": 0,
+                "obbligatorio": true
+              },
+              "magica": {
+                "tipo": "intero",
+                "min": 0,
+                "non_oltre": "totale",
+                "obbligatorio": true
+              }
+            }
+          },
           "nota": {
             "tipo": "testo",
             "obbligatorio": false

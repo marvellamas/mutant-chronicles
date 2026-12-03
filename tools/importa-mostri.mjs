@@ -163,6 +163,26 @@ export const CONFIGURAZIONI_A273 = {
 };
 
 /**
+ * A.299–A.300 (mail di Davide del 29/11/2026: «Armatura naturale e attacchi seguono la forma scelta») — l'AR naturale di ogni forma,
+ * come la scrive la scheda del Mostri 0.69: «AR N biologica in forma animale o ibrida; 0 umanoide; magica 0»
+ * (tests/ar-forme-275.test.js la rilegge dal manuale). Magica 0 in tutte le forme.
+ */
+const AR = (totale) => ({ totale, magica: 0 });
+export const AR_FORME_A299 = {
+  'lupo-mannaro': { umanoide: AR(0), ibrida: AR(2), lupo: AR(2) },
+  'orso-mannaro': { umanoide: AR(0), ibrida: AR(2), orso: AR(2) },
+  'cinghiale-mannaro': { umanoide: AR(0), ibrida: AR(2), cinghiale: AR(2) },
+  'ratto-mannaro': { umanoide: AR(0), ibrida: AR(1), ratto: AR(1) },
+  'tigre-mannara': { umanoide: AR(0), ibrida: AR(1), tigre: AR(1) },
+};
+
+/** Le configurazioni di una creatura, come si scrivono nella scheda: un posto solo, usato dall'importatore e dal generatore. */
+export function configurazioniDi(id) {
+  return CONFIGURAZIONI_A273[id].map(([cid, nome, spazio, movimento, nota, attacchi]) => ({ id: cid, nome, spazio, ...(movimento ? { movimento } : {}), ...(nota ? { nota } : {}),
+    ...(attacchi ? { attacchi } : {}), ...(AR_FORME_A299[id]?.[cid] ? { ar: { ...AR_FORME_A299[id][cid] } } : {}) }));
+}
+
+/**
  * A.288 — i limiti per Round, scritti dal manuale e non dedotti: «Massimo un Morso per Round comprese le Opportunità» (lupo mannaro:
  * lo conferma la risposta di Davide del 19/11; orso, tigre e ratto: la loro scheda dice la stessa frase), «un solo attacco di Zanne
  * nel Round, comprese le Opportunità» (cinghiale). L'app avvisa, non blocca.
@@ -849,7 +869,7 @@ export function leggiScheda(sch, comuni = [], colonna = null, blocco = null) {
   if (sp.spazio) o.spazio = sp.spazio;
   // A.273: le forme dei licantropi e dell'Ammantato (la forma di base è la prima: umanoide, o aperto)
   if (CONFIGURAZIONI_A273[o.id]) {
-    o.configurazioni = CONFIGURAZIONI_A273[o.id].map(([id, nome, spazio, movimento, nota, attacchi]) => ({ id, nome, spazio, ...(movimento ? { movimento } : {}), ...(nota ? { nota } : {}), ...(attacchi ? { attacchi } : {}) }));
+    o.configurazioni = configurazioniDi(o.id);
     if (LIMITI_A288[o.id]) o.limiti_attacco = LIMITI_A288[o.id];
     o.spazio = o.spazio ?? CONFIGURAZIONI_A273[o.id][0][2];
     nonCapito.push('Forme (A.273, A.288): configurazioni per ingombro, movimento e attacchi di ogni forma (dalla colonna «Portata e costo»)');

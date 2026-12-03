@@ -165,7 +165,11 @@
       },
       "attacchi": [
         "Pugno"
-      ]
+      ],
+      "ar": {
+        "totale": 0,
+        "magica": 0
+      }
     },
     {
       "id": "ibrida",
@@ -179,7 +183,11 @@
       "attacchi": [
         "Zanne",
         "Pugno"
-      ]
+      ],
+      "ar": {
+        "totale": 2,
+        "magica": 0
+      }
     },
     {
       "id": "cinghiale",
@@ -192,7 +200,11 @@
       },
       "attacchi": [
         "Zanne"
-      ]
+      ],
+      "ar": {
+        "totale": 2,
+        "magica": 0
+      }
     }
   ],
   "limiti_attacco": [

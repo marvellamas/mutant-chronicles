@@ -19,6 +19,7 @@ import { caricaDati } from '../src/rules.js';
 import { testoMovimento } from '../src/nemici.js';
 import { profiloNemico, scelteCreatura, SUFFISSO_UMANO } from '../src/crea-nemico.js';
 import { segnoProvvisoria } from '../src/provvisorie.js';
+import { arPerForma } from '../src/forme-nemico.js';
 import { blocchiHtml } from './bestiario_html.mjs';
 
 const RADICE = new URL('../', import.meta.url);
@@ -413,8 +414,12 @@ function scheda(v, d) {
     return `<b>${esc(c.nome)}</b> — ${esc(c.effetto ?? '')}${coda.length ? ` <i>(${esc(coda.join('; '))})</i>` : ''}`;
   })));
 
+  // A.299–A.300: dove l'AR cambia con la forma, la pagina la scrive forma per forma
+  const arTesto = (a) => `${a.totale}${a.magica ? ` (di cui magica ${a.magica})` : ''}`;
+  const forme = arPerForma(n);
+  const testoAr = () => (forme ? forme.map((g) => `${arTesto(g.ar)} in forma ${g.forme.join(' o ').toLowerCase()}`).join(' · ') : arTesto(n.ar));
   const valori = [['PV', n.pv], n.pm != null ? ['PM', n.pm] : null,
-    ['AR', `${n.ar.totale}${n.ar.magica ? ` (di cui magica ${n.ar.magica})` : ''}`],
+    ['AR', testoAr()],
     ['Difese', n.difese], ['Iniziativa', numero(n.iniziativa)]].filter(Boolean);
 
   // A.258 (Davide, 06/11/2026): una creatura che non viene da un manuale è provvisoria e verrà sostituita da quelle

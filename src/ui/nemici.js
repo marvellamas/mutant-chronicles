@@ -40,6 +40,7 @@ export async function salvaNemico(n) {
 
 import { capacitaDi, avvisoUsi, testoUsi } from '../capacita-nemico.js';
 import { apriTiro } from './tira-valore.js';
+import { arAttuale } from '../forme-nemico.js';
 import { configurazioneAttuale, cambiaConfigurazione, formaAttuale, cambiaForma, attacchiAttuali, attacchiNonInForma } from '../scontro.js';
 import { leggiDannoMoltiplicato } from '../danno.js';
 import { spazioEffettivo } from '../mappa/token.js';
@@ -84,7 +85,7 @@ export function pannelloBestiario(ctx, voci, { aperto, onToggle, salvato, proced
       h('button', { type: 'button', class: 'btn', title: 'Un tipo di nemico con i numeri di un personaggio (da personaggi/ o dal computer): il personaggio non cambia', onclick: () => apriDaPg(ctx, voci, salvato) }, 'Crea da un PG')),
     validi.length ? h('ul', { class: 'bestiario-elenco' }, validi.map((v) => h('li', {},
       h('strong', {}, v.nemico.nome), h('small', { class: 'nota' }, ` ${v.file}`), ' · ',
-      `PV ${v.nemico.pv} · AR ${v.nemico.ar.totale} · Difese ${v.nemico.difese} · Iniziativa ${numero(v.nemico.iniziativa)} · ${v.nemico.attacchi.length} attacc${v.nemico.attacchi.length === 1 ? 'o' : 'hi'} `,
+      `PV ${v.nemico.pv} · AR ${arAttuale({ scheda: v.nemico })?.totale ?? 0} · Difese ${v.nemico.difese} · Iniziativa ${numero(v.nemico.iniziativa)} · ${v.nemico.attacchi.length} attacc${v.nemico.attacchi.length === 1 ? 'o' : 'hi'} `,
       h('button', { type: 'button', class: 'btn btn-piccolo', onclick: () => apriEditorNemico(ctx, v.nemico, voci, salvato) }, 'Modifica'),
       // creato con «Crea nemico»: si riapre nella procedura guidata, con le scelte e i ritocchi
       procedura && v.nemico._bestiario?.scelte ? [' ', h('button', { type: 'button', class: 'btn btn-piccolo', title: 'Riapre il riepilogo di «Crea nemico» con le scelte di questo nemico', onclick: () => procedura(v.nemico) }, 'Procedura')] : null)))
@@ -344,8 +345,14 @@ export function cartaNemico(ctx, p, { modifica, durate = [], diTurnoOra = false,
       ferite ? h('span', { class: 'etichetta condizione-plancia' }, `Ferita ${nomeFerita(ferite, dati)}${ferita ? ` (${numero(ferita.penalita)})` : ''}`) : null,
       (p.menomazioni ?? []).map((m) => [' ', h('span', { class: 'etichetta condizione-plancia menomazione-plancia', title: 'PS di Tempra per la Menomazione (§5.14.1)' }, `Menomazione (${m.stato}, PS di Tempra): ${m.testo}`)])) : null,
     h('p', { class: 'plancia-valori' },
-      h('span', {}, 'AR ', h('strong', { class: 'pillola-plancia pillola-ar' }, String(n.ar.totale)),
-        n.ar.magica !== n.ar.totale ? h('small', { class: 'nota' }, ' · contro Etereo ', h('strong', { class: 'pillola-plancia' }, String(n.ar.magica))) : null),
+      // A.299–A.300: l'AR segue la forma scelta (src/forme-nemico.js); accanto si dice di quale forma è
+      (() => {
+        const ar = arAttuale(p);
+        const conf = configurazioneAttuale(p);
+        return h('span', {}, 'AR ', h('strong', { class: 'pillola-plancia pillola-ar' }, String(ar.totale)),
+          conf?.ar ? h('small', { class: 'nota' }, ` (forma ${conf.nome})`) : null,
+          ar.magica !== ar.totale ? h('small', { class: 'nota' }, ' · contro Etereo ', h('strong', { class: 'pillola-plancia' }, String(ar.magica))) : null);
+      })(),
       // Difese con le penalità degli Stati del nemico (sintesi del 05/10/2026, A.119)
       (() => { const d = difeseNemico(p, dati); return h('span', { title: d.voci.length ? `Difese ${numero(d.base)} ${d.voci.map((v) => `${numero(v.valore)} ${v.etichetta}`).join(', ')}` : null }, ' · Difese ', h('strong', { class: `pillola-plancia${d.voci.length ? ' con-penalita' : ''}` }, numero(d.valore))); })(),
       h('span', {}, ' · Iniziativa ', h('strong', { class: 'pillola-plancia' }, numero(n.iniziativa)))),

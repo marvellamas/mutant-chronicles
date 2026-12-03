@@ -11,6 +11,7 @@
 //   scontro (`alRound`): la scheda riprende il suo contatore da lì e le durate attive restano con i loro Round.
 // - Le regole delle durate (dal Round R alla fine del Round R + N, il Round di attivazione non conta) stanno in
 //   data/regole.json → durate_round (Giocatore §8.9.1, §5.18; Magia, «Scadenze e interruzione degli effetti»).
+import { arAttuale } from './forme-nemico.js';
 import { tecnicaDi, fineDurata } from './tecniche.js';
 import { diTurno as chiDiTurno } from './scontro.js';
 
@@ -113,7 +114,7 @@ export function collegamentoScontro(scontro, chiave, difese = null) {
   const filtrato = !!scontro.filtrato;
   const partecipanti = lista(scontro.partecipanti).filter((p) => p.id !== id).map((p) => ({ id: p.id, nome: p.nome, tipo: p.tipo,
     // Difese del nemico con i suoi Stati (sintesi del 05/10/2026, A.119): quelle che il PG deve superare
-    ...(p.tipo === 'nemico' && !filtrato ? { lato: p.lato, pv: { attuali: p.pv?.attuali, massimo: p.pv?.massimo }, difese: difese ? difese(p) : p.scheda?.difese ?? null, ar: p.scheda?.ar?.totale ?? null } : {}),
+    ...(p.tipo === 'nemico' && !filtrato ? { lato: p.lato, pv: { attuali: p.pv?.attuali, massimo: p.pv?.massimo }, difese: difese ? difese(p) : p.scheda?.difese ?? null, ar: arAttuale(p)?.totale ?? null } : {}),
     ...(p.tipo === 'nemico' && filtrato ? { lato: p.lato ?? null } : {}) }));
   // con lo scontro filtrato il turno lo calcola il server (i valori d'Iniziativa dei nemici non escono dal suo PC)
   const t = filtrato ? scontro.turnoDi ?? null : chiDiTurno(scontro);

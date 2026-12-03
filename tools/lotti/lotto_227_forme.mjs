@@ -7,7 +7,7 @@
 //   node tools/lotti/lotto_227_forme.mjs [--scrivi]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { CONFIGURAZIONI_A273, LIMITI_A288, NOTE_ATTACCHI_A288 } from '../importa-mostri.mjs';
+import { CONFIGURAZIONI_A273, configurazioniDi, LIMITI_A288, NOTE_ATTACCHI_A288 } from '../importa-mostri.mjs';
 
 const DIR = fileURLToPath(new URL('../../esempi/nemici/mostri/', import.meta.url));
 const scrivi = process.argv.includes('--scrivi');
@@ -17,7 +17,7 @@ for (const id of Object.keys(CONFIGURAZIONI_A273)) {
   const file = `${DIR}${id}.json`;
   const testo = readFileSync(file, 'utf8');
   const s = JSON.parse(testo);
-  const conf = CONFIGURAZIONI_A273[id].map(([cid, nome, spazio, movimento, nota, attacchi]) => ({ id: cid, nome, spazio, ...(movimento ? { movimento } : {}), ...(nota ? { nota } : {}), ...(attacchi ? { attacchi } : {}) }));
+  const conf = configurazioniDi(id); // dal lotto 275 porta anche l'AR di ogni forma (A.299–A.300)
   // ogni nome di attacco dichiarato per una forma deve esistere nella scheda: altrimenti ci si ferma, non si scrive niente
   for (const c of conf) for (const a of c.attacchi ?? []) if (!s.attacchi.some((x) => x.nome === a)) throw new Error(`${id}: la forma «${c.id}» nomina l'attacco «${a}», che la scheda non ha`);
   s.configurazioni = conf;
