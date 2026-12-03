@@ -17,7 +17,7 @@ import { elencoCartella, leggiCartella } from './cartella.js';
 import { ultimiPerPersonaggio } from '../cartella.js';
 import { vistaPlancia } from '../tavolo.js';
 import { elencoScene, leggiScena, salvaScena } from './mappa/api.js';
-import { nuovaScena, idScena, scenaDellaBozza, collegaABozza, sceneDellaBozza, collegaAScontro } from '../mappa/scena.js';
+import { nuovaScena, idScena, scenaDellaBozza, collegaABozza, sceneDellaBozza, collegaAScontro, nomeLibero, nomeGiaUsato, avvisoNomeDoppio } from '../mappa/scena.js';
 import { chiediTesto, chiedi } from './finestrella.js';
 import { scegliMusica } from './musica.js';
 import { elencoVeicoli } from './veicoli-registro.js';
@@ -346,8 +346,10 @@ export function apriPreparazione(ctx, { bestiario, alTavolo, scontroAperto, iniz
     try {
       let id = st.scenaScelta;
       if (!id) {
-        const nome = await chiediTesto({ titolo: 'Nuova scena per questa bozza', etichetta: 'Nome della scena', valore: b.nome, conferma: 'Crea e apri' });
+        const nomi = (await elencoScene().catch(() => st.scene ?? [])).map((v) => v.nome);
+        const nome = await chiediTesto({ titolo: 'Nuova scena per questa bozza', etichetta: 'Nome della scena', valore: nomeLibero(b.nome, nomi), conferma: 'Crea e apri' });
         if (!nome) return;
+        if (nomeGiaUsato(nome, nomi)) avviso(avvisoNomeDoppio(nome), { durata: 8000 });
         const r = await salvaScena(collegaABozza(nuovaScena({ id: idScena(nome), nome: nome.slice(0, 120), dati, semplice: semplicePredefinita(dati), nebbiaConPg: dati.mappa.visuale.automatica_predefinita }), b.id));
         if (r.conflitto) throw new Error('una scena con questo nome esiste già: riprova');
         id = r.scena.id;

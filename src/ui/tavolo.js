@@ -53,7 +53,7 @@ import { statoScene, pannelloScene, apriElencoScene } from './mappa/scene.js';
 import { riapriScontro, leggiScontriChiusi } from './riapri-scontro.js';
 import { scontriInCorso } from '../mappa/stato-scene.js';
 import { elencoScene, leggiScena, salvaScena } from './mappa/api.js';
-import { nuovaScena, idScena, collegaAScontro } from '../mappa/scena.js';
+import { nuovaScena, idScena, collegaAScontro, nomeLibero } from '../mappa/scena.js';
 import { semplicePredefinita } from '../mappa/semplice.js';
 import { apri as apriFinestrella } from './finestrella.js';
 import { mostraCarta } from './mappa/canale.js';
@@ -1134,9 +1134,11 @@ export function renderTavolo(radice, ctx) {
   async function collegaScenaUi(sc) {
     let scene = [];
     try { scene = await elencoScene(); } catch (e) { avvisoErrore(`Scene non lette: ${e.message}`); return; }
+    // lotto 273: il nome della scena nuova è quello dello scontro, ma se è già di un'altra scena diventa «… 2»
+    const nomeNuova = nomeLibero(sc.nome, scene.map((v) => v.nome));
     const scelta = await apriFinestrella('collega-scena', `Collega una scena a «${sc.nome}»`, (fine) => {
       const sel = h('select', { 'aria-label': 'Scena' },
-        h('option', { value: '' }, `Nuova scena «${sc.nome}»`),
+        h('option', { value: '' }, `Nuova scena «${nomeNuova}»`),
         scene.map((v) => h('option', { value: v.id }, `${v.nome}${v.collegamento?.scontro || v.collegamento?.bozza ? ' (già collegata: cambierà collegamento)' : ''}`)));
       return [
         h('p', {}, 'Lo scontro non ha una mappa. Scegli la scena da collegare: si apre con lo scontro già attivo (Round e turno come sono).'),
@@ -1148,7 +1150,7 @@ export function renderTavolo(radice, ctx) {
     });
     if (!scelta) return;
     try {
-      const base = scelta.id ? await leggiScena(scelta.id) : nuovaScena({ id: idScena(sc.nome), nome: String(sc.nome).slice(0, 120), dati: ctx.dati, semplice: semplicePredefinita(ctx.dati), nebbiaConPg: ctx.dati.mappa.visuale.automatica_predefinita });
+      const base = scelta.id ? await leggiScena(scelta.id) : nuovaScena({ id: idScena(nomeNuova), nome: nomeNuova, dati: ctx.dati, semplice: semplicePredefinita(ctx.dati), nebbiaConPg: ctx.dati.mappa.visuale.automatica_predefinita });
       const esito = await salvaScena(collegaAScontro(base, sc.id));
       if (esito.conflitto) { avvisoErrore('La scena è stata cambiata in un’altra finestra: riprova.'); return; }
       ctx.azioni.mappa(esito.scena.id);

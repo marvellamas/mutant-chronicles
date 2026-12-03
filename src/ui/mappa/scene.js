@@ -4,7 +4,7 @@
 import { semplicePredefinita } from '../../mappa/semplice.js';
 import { h } from '../dom.js';
 import { avviso, avvisoErrore } from '../avvisi.js';
-import { nuovaScena, idScena, duplicaScena } from '../../mappa/scena.js';
+import { nuovaScena, idScena, duplicaScena, nomeLibero, nomeGiaUsato, avvisoNomeDoppio } from '../../mappa/scena.js';
 import { elencoScene, leggiScena, salvaScena } from './api.js';
 import { chiediTesto, chiedi } from '../finestrella.js';
 import { sceneConStato, ETICHETTE_SCENA } from '../../mappa/stato-scene.js';
@@ -68,14 +68,20 @@ async function salvaOAvvisa(s, cosa) {
 /** Nome con una finestrella dentro la pagina (non prompt del browser: tablet e prove). */
 const chiediNome = async (titolo, attuale, conferma = 'OK') => (await chiediTesto({ titolo, etichetta: 'Nome', valore: attuale, conferma }))?.slice(0, 120) ?? null;
 
+/** I nomi delle scene che ci sono adesso (riletti dal server; se non risponde, quelli già in elenco). */
+const nomiScene = async (st, tranne = null) => (await elencoScene().catch(() => st.elenco ?? [])).filter((v) => v.id !== tranne).map((v) => v.nome);
+const avvisaDoppione = (nome, nomi) => { if (nomeGiaUsato(nome, nomi)) avviso(avvisoNomeDoppio(nome), { durata: 8000 }); };
+
 /**
  * @param scontroAperto id dello scontro aperto (dalla plancia, sempre aggiornato) per l'etichetta «In corso»
  */
 export function pannelloScene(ctx, st, { ridisegna, apri, scontroAperto = undefined, riapri = null, riapribili = null }) {
   const azioni = {
     nuova: async () => {
-      const nome = await chiediNome('Nuova scena (per esempio «Cripta di Mishima»)', '', 'Crea');
+      const nomi = await nomiScene(st);
+      const nome = await chiediNome('Nuova scena (per esempio «Cripta di Mishima»)', nomeLibero('Nuova scena', nomi), 'Crea');
       if (!nome) return;
+      avvisaDoppione(nome, nomi);
       operazione(st, ridisegna, async () => {
         const s = await salvaOAvvisa(nuovaScena({ id: idScena(nome), nome, dati: ctx.dati, semplice: semplicePredefinita(ctx.dati), nebbiaConPg: ctx.dati.mappa.visuale.automatica_predefinita }), 'Nuova scena');
         if (s) { avviso(`Scena creata: ${s.nome}.`); apri(s.id); }
@@ -84,14 +90,17 @@ export function pannelloScene(ctx, st, { ridisegna, apri, scontroAperto = undefi
     rinomina: async (v) => {
       const nome = await chiediNome('Rinomina la scena', v.nome, 'Rinomina');
       if (!nome || nome === v.nome) return;
+      avvisaDoppione(nome, await nomiScene(st, v.id));
       operazione(st, ridisegna, async () => {
         const s = await salvaOAvvisa({ ...(await leggiScena(v.id)), nome }, 'Rinomina');
         if (s) avviso(`Scena rinominata: ${s.nome}.`);
       });
     },
     duplica: async (v) => {
-      const nome = await chiediNome('Nome della copia', `${v.nome} (copia)`, 'Duplica');
+      const nomi = await nomiScene(st);
+      const nome = await chiediNome('Nome della copia', nomeLibero(`${v.nome} (copia)`, nomi), 'Duplica');
       if (!nome) return;
+      avvisaDoppione(nome, nomi);
       operazione(st, ridisegna, async () => {
         const s = await salvaOAvvisa(duplicaScena(await leggiScena(v.id), { id: idScena(nome), nome }), 'Duplica');
         if (s) avviso(`Scena duplicata: ${s.nome}.`);

@@ -345,6 +345,26 @@ const ridotto = (t) => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]
   .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'scena';
 const due = (n) => String(n).padStart(2, '0');
 
+// Lotto 273: due scene con lo stesso nome nell'elenco non si distinguono. Il nome che l'app propone è sempre libero; uno
+// scritto a mano uguale a un altro si accetta, con un avviso. Le scene già salvate non cambiano nome.
+const confronto = (t) => String(t ?? '').trim().toLocaleLowerCase('it');
+
+/** C'è già una scena che si chiama così? (maiuscole e spazi ai bordi non contano) */
+export function nomeGiaUsato(nome, esistenti = []) {
+  return esistenti.some((e) => confronto(e) === confronto(nome));
+}
+
+/** Il nome proposto se è libero, altrimenti «proposto 2», «proposto 3»… (al massimo 120 caratteri). */
+export function nomeLibero(proposto, esistenti = []) {
+  const base = String(proposto ?? '').trim().slice(0, 120) || 'Nuova scena';
+  let nome = base;
+  for (let n = 2; nomeGiaUsato(nome, esistenti); n += 1) nome = `${base.slice(0, 119 - String(n).length)} ${n}`;
+  return nome;
+}
+
+/** La frase dell'avviso quando il nome scelto è già di un'altra scena. */
+export const avvisoNomeDoppio = (nome) => `C’è già una scena che si chiama «${nome}»: nell’elenco avranno lo stesso nome (si cambia con «Rinomina»).`;
+
 /** Id di una scena nuova dal nome e dall'ora: «cripta-20261006-201500» (id e nome del file in scene/). */
 export function idScena(nome, d = new Date()) {
   return `${ridotto(nome)}-${d.getFullYear()}${due(d.getMonth() + 1)}${due(d.getDate())}-${due(d.getHours())}${due(d.getMinutes())}${due(d.getSeconds())}`;

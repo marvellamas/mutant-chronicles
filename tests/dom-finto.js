@@ -28,6 +28,7 @@ class Elemento extends Nodo {
   showModal() { this.open = true; }
   close() { this.open = false; }
   focus() {}
+  select() {}
   replaceChildren(...figli) { for (const c of [...this.children]) c.remove(); this.testo = ''; this.append(...figli); }
   prepend(...figli) { for (const f of figli.reverse()) this.aggiungi(f, true); }
   aggiungi(f, inTesta) {
