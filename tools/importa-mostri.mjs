@@ -158,6 +158,9 @@ export const CONFIGURAZIONI_A273 = {
   'cinghiale-mannaro': [['umanoide', 'Umanoide', '1 Q', P(6), null, ['Pugno']], ['ibrida', 'Ibrida', '1 Q', P(6), null, ['Zanne', 'Pugno']], ['cinghiale', 'Cinghiale', '1 × 2 Q', P(8), null, ['Zanne']]],
   'ratto-mannaro': [['umanoide', 'Umanoide', '1 Q', P(6), null, ['Colpo disarmato']], ['ibrida', 'Ibrida', '1 Q', P(6), null, ['Morso', 'Colpo disarmato']], ['ratto', 'Ratto gigante', '1 Q', P(8), '1 Q condivisibile senza bloccare il passaggio', ['Morso']]],
   'tigre-mannara': [['umanoide', 'Umanoide', '1 Q', P(6), null, ['Colpo disarmato']], ['ibrida', 'Ibrida', '2 × 2 Q', P(6), null, ['Artiglio', 'Morso', 'Colpo disarmato']], ['tigre', 'Tigre', '1 × 2 Q', P(8), null, ['Artiglio', 'Morso']]],
+  // Lotto 275: le tre forme dello Sciacallo mannaro (mail di Davide del 29/11: morso da animale, pugnale da umanoide, entrambi da ibrido;
+  // Mostri 0.69: Terra 8/16/24 in tutte, umanoide e ibrido 1 × 1 Q, sciacallo 1 Q condivisibile). Il cambio costa 1 AzP e 1 PM: l'app non li scala (A.321)
+  'sciacallo-mannaro': [['umanoide', 'Umanoide', '1 Q', P(8), null, ['Pugnale']], ['ibrida', 'Ibrida', '1 Q', P(8), null, ['Morso', 'Pugnale']], ['sciacallo', 'Sciacallo', '1 Q', P(8), '1 Q condivisibile senza bloccare il passaggio', ['Morso']]],
   // la postura dell'Ammantato cambia l'ingombro, non l'elenco degli attacchi (A.288): nessun elenco per forma
   'ammantato': [['aperto', 'Aperto', '2 × 2 Q'], ['raccolto', 'Raccolto a terra', '1 Q']],
 };
@@ -174,6 +177,8 @@ export const AR_FORME_A299 = {
   'cinghiale-mannaro': { umanoide: AR(0), ibrida: AR(2), cinghiale: AR(2) },
   'ratto-mannaro': { umanoide: AR(0), ibrida: AR(1), ratto: AR(1) },
   'tigre-mannara': { umanoide: AR(0), ibrida: AR(1), tigre: AR(1) },
+  // A.320 aperta: il manuale scrive «AR 1 biologica» senza distinguere le forme; nel frattempo 1 in tutte, detto provvisorio sulla riga
+  'sciacallo-mannaro': Object.fromEntries(['umanoide', 'ibrida', 'sciacallo'].map((f) => [f, { ...AR(1), provvisoria: 'A.320' }])),
 };
 
 /** Le configurazioni di una creatura, come si scrivono nella scheda: un posto solo, usato dall'importatore e dal generatore. */

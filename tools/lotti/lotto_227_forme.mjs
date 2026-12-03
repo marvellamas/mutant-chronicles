@@ -20,6 +20,7 @@ for (const id of Object.keys(CONFIGURAZIONI_A273)) {
   const conf = configurazioniDi(id); // dal lotto 275 porta anche l'AR di ogni forma (A.299–A.300)
   // ogni nome di attacco dichiarato per una forma deve esistere nella scheda: altrimenti ci si ferma, non si scrive niente
   for (const c of conf) for (const a of c.attacchi ?? []) if (!s.attacchi.some((x) => x.nome === a)) throw new Error(`${id}: la forma «${c.id}» nomina l'attacco «${a}», che la scheda non ha`);
+  s.spazio ??= conf[0].spazio; // lo Sciacallo mannaro non aveva lo spazio (lotto 275): è quello della forma di partenza, come fa l'importatore
   s.configurazioni = conf;
   if (LIMITI_A288[id]) s.limiti_attacco = LIMITI_A288[id];
   for (const [nomeAtt, nota] of Object.entries(NOTE_ATTACCHI_A288[id] ?? {})) {

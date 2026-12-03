@@ -350,7 +350,7 @@ export function cartaNemico(ctx, p, { modifica, durate = [], diTurnoOra = false,
         const ar = arAttuale(p);
         const conf = configurazioneAttuale(p);
         return h('span', {}, 'AR ', h('strong', { class: 'pillola-plancia pillola-ar' }, String(ar.totale)),
-          conf?.ar ? h('small', { class: 'nota' }, ` (forma ${conf.nome})`) : null,
+          conf?.ar ? h('small', { class: 'nota' }, ` (forma ${conf.nome}${ar.provvisoria ? ` · provvisoria, ${ar.provvisoria}` : ''})`) : null,
           ar.magica !== ar.totale ? h('small', { class: 'nota' }, ' · contro Etereo ', h('strong', { class: 'pillola-plancia' }, String(ar.magica))) : null);
       })(),
       // Difese con le penalità degli Stati del nemico (sintesi del 05/10/2026, A.119)

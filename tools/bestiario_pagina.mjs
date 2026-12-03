@@ -417,7 +417,7 @@ function scheda(v, d) {
   // A.299–A.300: dove l'AR cambia con la forma, la pagina la scrive forma per forma
   const arTesto = (a) => `${a.totale}${a.magica ? ` (di cui magica ${a.magica})` : ''}`;
   const forme = arPerForma(n);
-  const testoAr = () => (forme ? forme.map((g) => `${arTesto(g.ar)} in forma ${g.forme.join(' o ').toLowerCase()}`).join(' · ') : arTesto(n.ar));
+  const testoAr = () => (forme ? forme.map((g) => `${arTesto(g.ar)} in forma ${g.forme.join(' o ').toLowerCase()}${g.ar.provvisoria ? ` (provvisoria, ${g.ar.provvisoria})` : ''}`).join(' · ') : arTesto(n.ar));
   const valori = [['PV', n.pv], n.pm != null ? ['PM', n.pm] : null,
     ['AR', testoAr()],
     ['Difese', n.difese], ['Iniziativa', numero(n.iniziativa)]].filter(Boolean);

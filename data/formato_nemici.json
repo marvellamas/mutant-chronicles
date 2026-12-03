@@ -299,6 +299,11 @@
                 "min": 0,
                 "non_oltre": "totale",
                 "obbligatorio": true
+              },
+              "provvisoria": {
+                "tipo": "testo",
+                "obbligatorio": false,
+                "descrizione": "La domanda a Davide ancora aperta su questo valore (A.320): la riga dell'AR lo dice provvisorio."
               }
             }
           },

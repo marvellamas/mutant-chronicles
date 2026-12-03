@@ -152,5 +152,64 @@
     },
     "edizione": "Mostri 0.69",
     "sistema_salute": "solo_PV"
-  }
+  },
+  "spazio": "1 Q",
+  "configurazioni": [
+    {
+      "id": "umanoide",
+      "nome": "Umanoide",
+      "spazio": "1 Q",
+      "movimento": {
+        "passo": 8,
+        "corsa": 16,
+        "scatto": 24
+      },
+      "attacchi": [
+        "Pugnale"
+      ],
+      "ar": {
+        "totale": 1,
+        "magica": 0,
+        "provvisoria": "A.320"
+      }
+    },
+    {
+      "id": "ibrida",
+      "nome": "Ibrida",
+      "spazio": "1 Q",
+      "movimento": {
+        "passo": 8,
+        "corsa": 16,
+        "scatto": 24
+      },
+      "attacchi": [
+        "Morso",
+        "Pugnale"
+      ],
+      "ar": {
+        "totale": 1,
+        "magica": 0,
+        "provvisoria": "A.320"
+      }
+    },
+    {
+      "id": "sciacallo",
+      "nome": "Sciacallo",
+      "spazio": "1 Q",
+      "movimento": {
+        "passo": 8,
+        "corsa": 16,
+        "scatto": 24
+      },
+      "nota": "1 Q condivisibile senza bloccare il passaggio",
+      "attacchi": [
+        "Morso"
+      ],
+      "ar": {
+        "totale": 1,
+        "magica": 0,
+        "provvisoria": "A.320"
+      }
+    }
+  ]
 }

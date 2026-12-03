@@ -122,7 +122,7 @@ test('A.275: la descrizione del campo Taglia dice che cosa succede se manca', ()
 // ——— A.273 ——————————————————————————————————————————————————————————————————————————————
 
 test('A.273: licantropi e Ammantato sono una creatura sola con più configurazioni', () => {
-  assert.deepEqual(Object.keys(CONFIGURAZIONI_A273).sort(), ['ammantato', 'cinghiale-mannaro', 'lupo-mannaro', 'orso-mannaro', 'ratto-mannaro', 'tigre-mannara']);
+  assert.deepEqual(Object.keys(CONFIGURAZIONI_A273).sort(), ['ammantato', 'cinghiale-mannaro', 'lupo-mannaro', 'orso-mannaro', 'ratto-mannaro', 'sciacallo-mannaro', 'tigre-mannara']); // lotto 275: lo Sciacallo (mail del 29/11)
   for (const id of Object.keys(CONFIGURAZIONI_A273)) {
     assert.equal(schede[id].configurazioni.length, CONFIGURAZIONI_A273[id].length, id);
     assert.ok(schede[id].spazio, `${id}: lo Spazio di base c'è, altrimenti la forma attuale non si riconosce`);

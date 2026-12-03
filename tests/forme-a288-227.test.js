@@ -133,11 +133,7 @@ test('MUTANTE — una forma dedotta o con numeri verosimili ma non scritti dal m
   assert.ok(controllaForme(m4, blocco).some((p) => /umanoide: attacchi/.test(p)));
 });
 
-test('lo Sciacallo mannaro ha tre forme nel manuale ma non è fra i cinque licantropi della A.288: nei dati non ne ha, e nessuna è stata scritta per analogia', () => {
-  const s = scheda('sciacallo-mannaro');
-  assert.equal(s.configurazioni, undefined, 'niente forme inventate: si apre una domanda (A.299), non si deduce');
-  assert.equal(attacchiAttuali({ scheda: s }).length, s.attacchi.length, 'senza forme dichiarate offre tutti i suoi attacchi, com’era');
-});
+// Dal lotto 275 lo Sciacallo mannaro ha le sue tre forme (mail di Davide del 29/11): le prova tests/sciacallo-forme-275.test.js.
 
 // ——— 2. gli attacchi offerti dall'app ————————————————————————————————————————————————————————————————————————————————————————
 
