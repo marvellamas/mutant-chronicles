@@ -15,7 +15,7 @@ export function barraStrumenti({ attivo = 'seleziona', aggancia = true, onStrume
   for (const s of STRUMENTI) {
     bottoni.set(s.id, h('button', {
       type: 'button', class: 'btn mappa-strumento', 'aria-pressed': String(s.id === attivo),
-      title: `${s.nome} (${s.tasto}) — ${s.titolo}`, 'aria-label': s.nome,
+      title: `${s.nome} — ${s.titolo}`, 'aria-label': s.nome,
       onclick: () => onStrumento?.(s.id),
     }, h('span', { class: 'mappa-strumento-icona', 'aria-hidden': 'true' }, s.icona), h('span', { class: 'mappa-strumento-nome' }, s.nome)));
   }

@@ -16,14 +16,15 @@ import { celleToken, dimensioni } from './token.js';
 import { portaA } from './porte.js';
 import { celleTemplate, testoMisure } from './template.js';
 
+// Lotto 273: gli strumenti non hanno un tasto (M mostra l’area, P i PV, T un template, L la linea di tiro).
 /** Gli strumenti della barra, nell'ordine. `seleziona` è il predefinito e quello a cui torna Esc. */
 export const STRUMENTI = [
-  { id: 'seleziona', nome: 'Seleziona', icona: '➤', tasto: 'V', titolo: 'Clic per scegliere, trascina per spostare; Maiusc o riquadro per più oggetti' },
-  { id: 'muro', nome: 'Muro', icona: '▬', tasto: 'M', titolo: 'Trascina per disegnare un muro' },
-  { id: 'porta', nome: 'Porta', icona: '🚪', tasto: 'P', titolo: 'Clic su un muro: mette una porta' },
-  { id: 'terreno', nome: 'Terreno difficile', icona: '▨', tasto: 'T', titolo: 'Dipingi i quadretti che costano di più' },
-  { id: 'token-libero', nome: 'Token libero', icona: '⬤', tasto: 'L', titolo: 'Una pedina senza regole: un carro, una statua, un PNG di passaggio' },
-  { id: 'gomma', nome: 'Gomma', icona: '🧹', tasto: 'G', titolo: 'Cancella quello che tocchi; taglia i muri disegnati dove passa' },
+  { id: 'seleziona', nome: 'Seleziona', icona: '➤', titolo: 'Clic per scegliere, trascina per spostare; Maiusc o riquadro per più oggetti' },
+  { id: 'muro', nome: 'Muro', icona: '▬', titolo: 'Trascina per disegnare un muro' },
+  { id: 'porta', nome: 'Porta', icona: '🚪', titolo: 'Clic su un muro: mette una porta' },
+  { id: 'terreno', nome: 'Terreno difficile', icona: '▨', titolo: 'Dipingi i quadretti che costano di più' },
+  { id: 'token-libero', nome: 'Token libero', icona: '⬤', titolo: 'Una pedina senza regole: un carro, una statua, un PNG di passaggio' },
+  { id: 'gomma', nome: 'Gomma', icona: '🧹', titolo: 'Cancella muri, porte e terreno difficile dove passa; taglia i muri disegnati' },
 ];
 export const ID_STRUMENTI = STRUMENTI.map((s) => s.id);
 export const STRUMENTO_PREDEFINITO = 'seleziona';

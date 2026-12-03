@@ -49,8 +49,8 @@ function scenaDiProva() {
 test('la barra ha sei strumenti, uno solo attivo, e Seleziona è il predefinito', () => {
   assert.deepEqual(ID_STRUMENTI, ['seleziona', 'muro', 'porta', 'terreno', 'token-libero', 'gomma']);
   assert.equal(STRUMENTO_PREDEFINITO, 'seleziona');
-  for (const s of STRUMENTI) { assert.ok(s.nome && s.titolo && s.tasto, s.id); }
-  assert.equal(new Set(STRUMENTI.map((s) => s.tasto)).size, STRUMENTI.length, 'ogni strumento ha un tasto diverso');
+  // lotto 273: nessun tasto sceglie uno strumento, quindi nessuno strumento ne dichiara uno (tests/suggerimenti-mappa-273)
+  for (const s of STRUMENTI) { assert.ok(s.nome && s.titolo, s.id); assert.equal(s.tasto, undefined, s.id); }
   const st = statoEditor();
   assert.equal(st.strumento, 'seleziona');
   assert.deepEqual(st.selezione, []);
