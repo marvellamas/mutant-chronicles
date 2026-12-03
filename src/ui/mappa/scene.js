@@ -1,5 +1,5 @@
 // Mappa di battaglia, lotto 2 (docs/battlemap/piano.md): elenco delle scene nella plancia del Tavolo del Master, con
-// «Nuova scena», «Apri», «Rinomina», «Duplica» e «Archivia». Non si cancella mai: «Archivia» sposta il file in
+// «Nuova scena di battaglia», «Apri», «Rinomina», «Duplica» e «Archivia». Non si cancella mai: «Archivia» sposta il file in
 // scene/archivio/ sul server. Ogni scrittura porta la revisione: se la scena è cambiata altrove, si avvisa e si rilegge.
 import { semplicePredefinita } from '../../mappa/semplice.js';
 import { h } from '../dom.js';
@@ -10,6 +10,9 @@ import { chiediTesto, chiedi } from '../finestrella.js';
 import { sceneConStato, ETICHETTE_SCENA } from '../../mappa/stato-scene.js';
 
 const ID_PANNELLO = 'plancia-scene-mappa';
+
+/** Il nome del pulsante, in un posto solo (lotto 274): «Nuova scena…» di Campagna è un'altra cosa (gli usi per scena). */
+export const NOME_NUOVA_SCENA = 'Nuova scena di battaglia';
 
 /**
  * Stato del pannello dentro lo stato della plancia: { aperto, elenco: [...] | null, errore, occupato }.
@@ -79,11 +82,11 @@ export function pannelloScene(ctx, st, { ridisegna, apri, scontroAperto = undefi
   const azioni = {
     nuova: async () => {
       const nomi = await nomiScene(st);
-      const nome = await chiediNome('Nuova scena (per esempio «Cripta di Mishima»)', nomeLibero('Nuova scena', nomi), 'Crea');
+      const nome = await chiediNome(`${NOME_NUOVA_SCENA} (per esempio «Cripta di Mishima»)`, nomeLibero('Nuova scena', nomi), 'Crea');
       if (!nome) return;
       avvisaDoppione(nome, nomi);
       operazione(st, ridisegna, async () => {
-        const s = await salvaOAvvisa(nuovaScena({ id: idScena(nome), nome, dati: ctx.dati, semplice: semplicePredefinita(ctx.dati), nebbiaConPg: ctx.dati.mappa.visuale.automatica_predefinita }), 'Nuova scena');
+        const s = await salvaOAvvisa(nuovaScena({ id: idScena(nome), nome, dati: ctx.dati, semplice: semplicePredefinita(ctx.dati), nebbiaConPg: ctx.dati.mappa.visuale.automatica_predefinita }), NOME_NUOVA_SCENA);
         if (s) { avviso(`Scena creata: ${s.nome}.`); apri(s.id); }
       });
     },
@@ -128,7 +131,7 @@ export function pannelloScene(ctx, st, { ridisegna, apri, scontroAperto = undefi
   h('summary', {}, h('strong', {}, 'Mappe di battaglia'), st.elenco ? ` (${elenco.length} scen${elenco.length === 1 ? 'a' : 'e'})` : ''),
   h('p', { class: 'nota' }, 'Scene della mappa, in scene/ sul server: immagine, griglia e, nei prossimi lotti, nebbia, muri e token. Le immagini stanno in mappe/.'),
   h('div', { class: 'riga-azioni' },
-    h('button', { type: 'button', class: 'btn', spento: st.occupato && 'Un attimo: sto aspettando il server.', onclick: azioni.nuova }, 'Nuova scena')),
+    h('button', { type: 'button', class: 'btn', spento: st.occupato && 'Un attimo: sto aspettando il server.', onclick: azioni.nuova }, NOME_NUOVA_SCENA)),
   st.errore ? h('p', { class: 'riquadro attenzione', role: 'status' }, st.errore) : null,
   st.elenco === null ? h('p', { class: 'vuoto' }, 'Lettura delle scene…')
     : elenco.length ? h('ul', { class: 'scene-elenco' }, elenco.map((v) => h('li', {},
@@ -141,5 +144,5 @@ export function pannelloScene(ctx, st, { ridisegna, apri, scontroAperto = undefi
         h('button', { type: 'button', class: 'btn btn-piccolo', spento: st.occupato && 'Un attimo: sto aspettando il server.', onclick: () => azioni.rinomina(v) }, 'Rinomina'),
         h('button', { type: 'button', class: 'btn btn-piccolo', spento: st.occupato && 'Un attimo: sto aspettando il server.', onclick: () => azioni.duplica(v) }, 'Duplica'),
         h('button', { type: 'button', class: 'btn btn-piccolo', spento: st.occupato && 'Un attimo: sto aspettando il server.', title: 'Toglie la scena dall’elenco senza cancellarla (scene/archivio/)', onclick: () => azioni.archivia(v) }, 'Archivia')))))
-      : h('p', { class: 'vuoto' }, 'Nessuna scena: «Nuova scena» ne crea una.'));
+      : h('p', { class: 'vuoto' }, `Nessuna scena: «${NOME_NUOVA_SCENA}» ne crea una.`));
 }
