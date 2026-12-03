@@ -386,3 +386,4 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | La griglia delle dodici categorie dell’Inventario (E&L del 30/11), pulsanti alti 44 px, carattere più grande; oggetti non assegnati in «Altro» (A.317–A.319) | 02/12 | 268, 269, 270 |
 | Il Doc «Per Davide» in pari con i lotti 258–270 e la sezione 7 col titolo vero (modifica di Marcello su Drive mantenuta) | 02/12 | 271 |
 | Cinque ritocchi: contrasto delle categorie vuote, suggerimenti e barra della mappa, nome proposto alle scene nuove, anteprima di «Colpito» mentre si scrive | 03/12 | 273 |
+| «Nuova scena di battaglia»; ricognizione e piano per licantropi (A.299–A.300) e calendario unico (A.301), domande A.320–A.327 nel pacchetto | 03/12 | 274 |
