@@ -3546,3 +3546,10 @@ prove da sbloccare, quattro voci di catalogo e interfaccia, e i controlli chiusi
 
 - **Decisione (E&L del 30/11/2026, «Inventario dell’app: categorie per utilizzo»):** dodici etichette nell'ordine Armi, Protezioni, Rinforzi, Munizioni, Sanitari, Sopravvivenza, Viveri e Vestiario, Lavoro, Comunicazioni e Sensori, Artefatti, Contenitori, Valori e Documenti; griglia 4 × 3 col numero di voci, le vuote attenuate; ricerca, crediti, peso e limite di carico sopra; Artefatti anche come vista aggiuntiva degli stessi oggetti (un esemplare solo). **Applicata nel lotto 268** (griglia e assegnazione, `regole.json` → `inventario`); i filtri interni nel lotto dopo.
 - **Domande aperte:** **A.317** (accessori d'arma: Bipiede, Mirino Ottico, Torcia tattica), **A.318** (Accendino, Cintura attrezzata, Corredo personale per igiene, Sacco a pelo, Corredo da cucina da campo, Corredo di orientamento), **A.319** (impianti cibernetici, il Corno di drago di sabbia personalizzato, le divise ASA fra Protezioni e Vestiario). Primo numero libero: **A.320**.
+
+## Domande aperte sui mezzi dei capitoli 16–18 (lotto 276, 04/12/2026)
+
+- **A.328** — MAN −3 e −4 di sei mezzi, fuori dalla tabella del §1.4 dei Veicoli.
+- **A.329** — costo dei ricambi per PI e tariffa d'officina dei mezzi nuovi.
+- **A.330** — prezzo, peso, tempo e costo di ricarica delle bombole «dimensionate per l'impianto».
+- **A.331** — con due o più accumulatori, che cos'è un ricambio e da quale si consuma.

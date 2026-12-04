@@ -1,6 +1,7 @@
 // Validatore dei dati delle regole (data/*.json).
 // Controlla gli invarianti dei manuali e restituisce errori leggibili: file, chiave, problema.
 // Non lancia eccezioni: un file malformato produce errori, non un crash.
+import { voceCatalogo } from './veicoli-risolvi.js';
 import { validaTabelleConsultazione } from './validate-tabelle.js';
 import { TIPI as TIPI_EQUIP, STATI } from './equipaggiamento.js';
 import { FILE_MAPPA } from './mappa/scena.js';
@@ -3588,6 +3589,14 @@ function validaVeicoli(dati, err) {
     if (!isTesto(p?.id) || !isTesto(p?.nome)) err(F, k, 'id e nome mancanti');
     else if (ids.has(p.id)) err(F, `${k}.id`, `id «${p.id}» ripetuto`);
     else ids.add(p.id);
+    // lotto 276: ciò che viene dal catalogo o dai formati non si riscrive nel profilo (src/veicoli-risolvi.js)
+    for (const x of p?._doppioni ?? []) err(F, `${k}.${x}`, 'scritto in due posti: viene già dal catalogo delle armi, dai formati degli accumulatori o dal calcolo');
+    for (const [dove, a] of [['alimentazione', p?.alimentazione], ['supporto_vitale.verde', p?.supporto_vitale?.verde]]) {
+      if (a?.formato && !v.formati_energia?.[a.formato]) err(F, `${k}.${dove}.formato`, `«${a.formato}» non è in formati_energia`);
+    }
+    for (const [j, a] of (p?.armi ?? []).entries()) {
+      if (a?.dal_catalogo && !voceCatalogo(a.rif, dati)) err(F, `${k}.armi[${j}].rif`, `«${a.rif}» non è nel catalogo delle armi`);
+    }
     // Veicoli 0.10 (§9.1, §10): energia in cariche, mai in Lx; km a carica; aria a parte; capacità di prima per la conversione (A.193)
     if (p?.alimentazione !== undefined) {
       const a = p.alimentazione;

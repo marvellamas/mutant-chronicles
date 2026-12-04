@@ -230,8 +230,9 @@ test('i quattro dati da mostrare si LEGGONO e non calcolano niente', () => {
   const el = regoleTrasporto(dati).da_mostrare;
   assert.equal(el.length, 4);
   assert.deepEqual(el.map((d) => d.campo), ['bagagliaio_litri', 'vano_sicurezza_litri', 'bagagliaio_libero_litri', 'passaggio_libero']);
-  // oggi nessun profilo del catalogo li ha: sono dei mezzi che aspettano la A.304
-  for (const p of dati.veicoli.profili) assert.deepEqual(datiDaMostrare(p, dati), [], `${p.id}: nessun dato da mostrare, e va bene`);
+  // lotto 276: i mezzi del cap. 16 entrati nel catalogo hanno il passaggio libero, e lo mostrano; gli altri profili non hanno nessuno dei quattro
+  const conPassaggio = { 'vigilant-t4': '4 × 3,5', 'carrier-t6': '4 × 4', 'carrier-t8': '4 × 4' };
+  for (const p of dati.veicoli.profili) assert.deepEqual(datiDaMostrare(p, dati).map((d) => [d.campo, d.valore]), conPassaggio[p.id] ? [['passaggio_libero', conPassaggio[p.id]]] : [], p.id);
   // e quando ci saranno, si leggono senza entrare in nessun confronto
   const pursuit = { ingombro_trasporto: { lunghezza_m: 5.4, larghezza_m: 2.1, altezza_m: 2.1 }, altezza: { m: 2.1 }, massa_kg: 3000, carico_kg: 1000, bagagliaio_litri: 600, vano_sicurezza_litri: 300 };
   assert.deepEqual(datiDaMostrare(pursuit, dati).map((d) => `${d.nome}: ${d.valore} ${d.unita}`), ['Bagagliaio complessivo: 600 litri', 'Vano di sicurezza: 300 litri']);

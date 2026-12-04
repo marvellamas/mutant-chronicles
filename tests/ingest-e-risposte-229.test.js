@@ -104,12 +104,12 @@ const armi = (id) => {
 };
 
 const RISPOSTE = [
-  ['A.280', 'FIAT LUX: il Capitol M606 spara in un semicerchio frontale di 180° (il manuale scrive ancora 120°: errata A.302 aperta)', () => {
+  ['A.280', 'FIAT LUX: il Capitol M606 spara in un semicerchio frontale di 180° (dal Veicoli 0.25 anche il manuale dice 180°: errata A.302 chiusa)', () => {
     const arma = (profilo('asa-scout-mk4').armi ?? []).find((a) => a.arco);
     assert.ok(arma, 'lo Scout ha un’arma con l’arco di tiro');
     assert.equal(arma.arco.gradi, 180);
     assert.equal(arma.arco.orientamento, 'frontale');
-    assert.equal(arma.arco.precedente?.gradi, 120, 'il 120° del manuale resta dichiarato come precedente, non sparisce');
+    assert.equal(arma.arco.precedente?.gradi, 120, 'il 120° di prima resta dichiarato come precedente, non sparisce');
   }],
   ['A.296', 'Turk: tre posti, conducente compreso; 1–2 occupanti Passo 6/Corsa 12/Scatto 18, tre Passo 4/Corsa 8 e niente Scatto', () => {
     const t = nemico('turk');

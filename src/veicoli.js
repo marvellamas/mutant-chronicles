@@ -413,6 +413,13 @@ export function profiloDi(mezzo, dati) {
   return isOggetto(mezzo?.scheda) ? schedaManuale(mezzo.scheda, dati) : null;
 }
 
+/** «8 (conducente + 7)»: i posti di un profilo, come li scrivono la scheda e la stampa. «—» se il profilo non li dice. */
+export function testoPosti(profilo) {
+  const e = profilo?.equipaggio;
+  if (!e?.posti) return '—';
+  return `${e.posti}${e.passeggeri !== undefined ? ` (conducente + ${e.passeggeri})` : ''}`;
+}
+
 /** Rinforzi del profilo con tutti i pezzi montati e di ricambio integri (scheda dello Scout: Copriruote). */
 function rinforziIniziali(profilo) {
   return Object.fromEntries(lista(profilo.rinforzi).map((r) => [r.id, {
@@ -1015,9 +1022,13 @@ export function ricaricaBombole(mezzo, dati) {
   const profilo = profiloDi(mezzo, dati);
   const e = normalizzaRisorse(mezzo, profilo).energia;
   const sv = profilo?.supporto_vitale;
-  if (e?.aria === undefined || !sv?.bombola) return null;
+  if (e?.aria === undefined) return null;
   const manca = arrotonda(sv.aria.ore_massime - e.aria);
   if (manca <= 0) return null;
+  if (!sv.bombola) {
+    return { mezzo: comeMezzo(mezzo, { ...e, aria: sv.aria.ore_massime }), costo: null, minuti: null,
+      righe: [`Bombole di nuovo piene (+${manca} h d’aria): costo e tempo di ricarica da definire, il manuale non li dà (A.330)`] };
+  }
   const n = Math.ceil(manca / sv.bombola.ore);
   const costo = n * sv.bombola.ricarica_cr;
   const minuti = n * sv.bombola.ricarica_minuti;
@@ -1193,7 +1204,7 @@ export function vistaVeicoloPersonaggio(mezzo, dati, { pilotare = null } = {}) {
     fascia: dati.veicoli.manovrabilita.fasce.find((f) => f.man === profilo.man) ?? null,
     vista,
     strutture: vista.strutture.map((s) => ({ ...s, soglie: soglieStruttura(s.struttura, s.massimi, dati) })),
-    andature: dati.veicoli.andature.elenco.map((a) => ({ ...a, q: intero(profilo.mov_q) * a.moltiplicatore, attuale: a.id === vista.andatura.id })),
+    andature: dati.veicoli.andature.elenco.map((a) => ({ ...a, q: movimentoMassimo(profilo, a.id, dati).q, attuale: a.id === vista.andatura.id })),
     rinforzi: lista(profilo.rinforzi).map((r) => ({ id: r.id, nome: r.nome, struttura: r.struttura, piPerPezzo: intero(r.pi_per_pezzo), ps: r.ps_integrita ?? null,
       montati: mezzo.rinforzi?.[r.id]?.montati ?? [], ricambi: mezzo.rinforzi?.[r.id]?.ricambi ?? [], frasi: r.frasi ?? [], sollecitazioni: r.sollecitazioni ?? null, costo: r.costo_cr ?? null })),
     nec: profilo.alimentazione ? { ...profilo.alimentazione } : null,

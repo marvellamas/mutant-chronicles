@@ -148,9 +148,9 @@ test('…e i controlli SANNO fallire: i tre mutanti', () => {
 
 test('i ventuno mezzi dei capitoli 16 e 17 NON sono nel catalogo: aspettano la A.304', () => {
   const nomi = new Set(dati.veicoli.profili.map((p) => p.nome));
-  for (const m of ['Recon T6', 'Vigilant T4', 'Carrier T6', 'Bastion TC', 'Thunder TC', 'Warden TC', 'Pursuit T4']) {
-    assert.equal(nomi.has(m), false, `${m} non entra finché la A.304 non dice quali mezzi servono al tavolo`);
-  }
+  // lotto 276: la A.304 è approvata e i mezzi entrano a gruppi; chi non è ancora entrato è dichiarato in da_recepire
+  for (const { nome } of dati.veicoli.da_recepire.mezzi) assert.equal(nomi.has(nome), false, `${nome} è insieme nel catalogo e fra quelli da recepire`);
+  assert.ok(dati.veicoli.da_recepire.mezzi.some((x) => x.nome === 'Bastion TC'));
   // ma il manuale li ha, e il lettore li legge: il conto dei profili è dichiarato
   assert.equal(dati.veicoli.corpus.profili, dati.veicoli.profili.length);
   assert.equal(dati.veicoli.corpus.mezzi_nel_manuale, dati.veicoli.profili.length + dati.veicoli.fuori_catalogo.mezzi.length);

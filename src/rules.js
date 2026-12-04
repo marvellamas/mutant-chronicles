@@ -1,4 +1,5 @@
 // Caricamento dei dati delle regole (data/*.json) e validazione all'avvio.
+import { risolviVeicoli } from './veicoli-risolvi.js';
 import { validaDati, avvisiDati } from './validate.js';
 
 export const FILE_DATI = ['caratteristiche', 'abilita', 'corporazioni', 'addestramenti', 'classi', 'incantesimi', 'regole',
@@ -37,6 +38,8 @@ export async function caricaDati(leggi = lettoreFetch()) {
     }
   }));
   await caricaEquipaggiamento(leggi, dati, erroriLettura);
+  // lotto 276: i mezzi che rimandano al catalogo delle armi e ai formati degli accumulatori si completano qui, una volta sola
+  risolviVeicoli(dati);
   // Se un file non si legge, validaDati lo segnala come mancante: evitiamo il doppione.
   const errori = [...erroriLettura, ...validaDati(dati).filter((e) => !erroriLettura.some((l) => l.file === e.file && e.chiave === ''))];
   return { dati, errori, avvisi: errori.length ? [] : avvisiDati(dati) };

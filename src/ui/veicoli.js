@@ -15,7 +15,7 @@ import { infoValore } from './tooltip.js';
 import { rigaScelte } from './pannello-passi.js';
 import {
   nuovoVeicolo, vistaVeicoloPersonaggio, pilotareDelPersonaggio, colpisciVeicolo, applicaRiparazione, conPi,
-  montaRicambio, profiliCreabili, registraMunizioniVeicolo, struttureVeicolo, profiloDi, registraViaggio, registraSupportoVitale, chiudiGiornata, ricaricaEnergia, ricaricaBombole, installaRicambioEnergia, aggiungiRicambioEnergia, testoCariche, munizioniArmaVeicolo,
+  montaRicambio, profiliCreabili, registraMunizioniVeicolo, struttureVeicolo, profiloDi, registraViaggio, registraSupportoVitale, chiudiGiornata, ricaricaEnergia, ricaricaBombole, testoPosti, installaRicambioEnergia, aggiungiRicambioEnergia, testoCariche, munizioniArmaVeicolo,
   sollecitazioneFallita, eseguiCambioAndatura, movimentoMassimo, profiloVeicolo as profiloDelCatalogo, testoArco, conNomiDelleFasce, nomeAndatura } from '../veicoli.js';
 import { migraVeicoli, nuovoRecord, riferimento, vede, eRiferimento, statoMovimento, muoviVeicolo, cambiaConducente, movimentoResiduo, stessaChiave, scegliAndatura, conCopie, mezzoDallaCopia } from '../veicoli-registro.js';
 import { elencoVeicoli, scriviVeicolo, aggiornaVeicolo, citazioniDelVeicolo, cancellaVeicolo, copieCancellate, ripristinaCopia } from './veicoli-registro.js';
@@ -464,7 +464,8 @@ function profiloVeicolo(v, d, { ctx = null, mezzo = null, aggiorna = null } = {}
     voce('Corazzato', String(p.corazzato ?? 0)),
     voce('AR', `${p.ar?.totale ?? 0}${p.ar?.magica ? ` (${p.ar.magica} magica)` : ''}`),
     voce('PS Integrità', p.ps_integrita !== null && p.ps_integrita !== undefined ? `${p.ps_integrita} (${p.qualita ?? '—'})` : daDefinire()),
-    voce('Posti', p.equipaggio?.posti ? `${p.equipaggio.posti}${p.equipaggio.passeggeri !== undefined ? ` (conducente + ${p.equipaggio.passeggeri})` : ''}` : '—'),
+    voce('Posti', testoPosti(p)),
+    p.equipaggio?.composizione ? voce('Equipaggio', p.equipaggio.composizione) : null,
     // A.240: un esemplare unico (la Neverlost) non è un modello di listino: niente prezzo di catalogo
     v.valore?.esemplareUnico ? voce('Prezzo', h('em', { class: 'da-definire', title: v.valore.nota ?? '' }, 'esemplare unico, non a listino: valore da definire (A.240)'))
       : voce('Prezzo di catalogo', v.daDefinire.prezzo ? [Number.isInteger(p.prezzo_cr) ? `${numero(p.prezzo_cr)} cr, parziale · ` : null, daDefinire()] : h('span', { title: v.valore?.nota ?? '' }, `${numero(p.prezzo_cr)} cr`)),
@@ -588,7 +589,7 @@ function necVeicolo(ctx, mezzo, v, aggiorna) {
     ] : n ? h('p', {}, `${n.nec}: `, daDefinire()) : null,
     r?.verde ? [
       h('p', {}, h('strong', {}, `${r.verde.nome}: `), r.verde.daConvertire ? daConv('riserva da convertire (A.193): in attesa della verifica del Direttore')
-        : [cariche('verde', r.verde.cariche, r.verde.massimo, 'Cariche Verdi'), ` · ${r.verde.perGiorno} carica per giorno di supporto vitale · oggi: ${r.verde.supportoOggi ? 'supporto usato' : 'non usato'}`]),
+        : [cariche('verde', r.verde.cariche, r.verde.massimo, 'Cariche Verdi'), ` · ${r.verde.perGiorno} ${r.verde.perGiorno === 1 ? 'carica' : 'cariche'} per giorno di supporto vitale · oggi: ${r.verde.supportoOggi ? 'supporto usato' : 'non usato'}`]),
       ricambi('verde', r.verde.ricambi, r.verde.ricambiDaConvertire),
     ] : null,
     r?.aria ? h('p', {}, h('strong', {}, 'Aria: '),

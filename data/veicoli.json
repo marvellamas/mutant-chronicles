@@ -2342,6 +2342,394 @@
      "ricambi_cr_per_pi": "0.21"
     }
    }
+  },
+  {
+   "id": "vigilant-t4",
+   "nome": "Vigilant T4",
+   "paragrafo": "§16.3",
+   "fonte_edizione": "Veicoli 0.25",
+   "tipo": "terrestre",
+   "descrizione": "Blindato da pattugliamento, scorta, controllo del territorio e trasporto di una squadra d’intervento.",
+   "equipaggio": {
+    "conducente": 1,
+    "posti": 8,
+    "minimo": 1,
+    "composizione": "2: pilota e capomezzo/artigliere; 4 operatori e 2 persone sotto custodia"
+   },
+   "dimensioni": {
+    "lunghezza_m": 6,
+    "larghezza_m": 3,
+    "ingombro_q": "4 × 2"
+   },
+   "altezza": {
+    "scafo_m": 2.7,
+    "massima_m": 3.2
+   },
+   "ingombro_trasporto": {
+    "lunghezza_m": 6,
+    "larghezza_m": 3,
+    "altezza_m": 3.2
+   },
+   "passaggio_libero": "4 × 3,5",
+   "piazzola": {
+    "lunghezza_m": 7.5,
+    "larghezza_m": 5,
+    "nota": "corridoi comuni esclusi"
+   },
+   "massa_kg": 8500,
+   "carico_kg": 2500,
+   "volume_utile_m3": 1.5,
+   "mov_q": 30,
+   "man": 0,
+   "qualita": "Rara",
+   "ps_integrita": 14,
+   "ar": {
+    "totale": 8,
+    "magica": 0
+   },
+   "corazzato": 2,
+   "pi": {
+    "corpo": 100,
+    "propulsione": 60,
+    "motore": 40
+   },
+   "prezzo_cr": 280000,
+   "reperibilita": "Rara",
+   "alimentazione": {
+    "formato": "mec-rosso",
+    "quantita": 2,
+    "km_per_carica": 40
+   },
+   "supporto_vitale": {
+    "verde": {
+     "formato": "cec-verde",
+     "quantita": 1,
+     "carica_per_giorno": 1
+    },
+    "aria": {
+     "bombole": 4,
+     "ore_massime": 32
+    },
+    "testo": "Ossigeno di riserva: 4 bombole dimensionate per l’impianto, 32 ore effettive complessive con tutti gli 8 posti occupati. Il manuale non dà prezzo e ricarica di queste bombole (A.330)."
+   },
+   "armi": [
+    {
+     "rif": "armi_distanza_corporative:mitragliatore-leggero-punisher",
+     "dal_catalogo": true,
+     "operatore": "capomezzo/artigliere",
+     "postazione": "Postazione comandata dall’interno",
+     "arco": {
+      "gradi": 360,
+      "orientamento": "libero"
+     },
+     "imbracciata_dal_supporto": true,
+     "munizioni_iniziali": {
+      "caricate": 400,
+      "riserva": 400
+     }
+    }
+   ],
+   "proprieta": [
+    {
+     "nome": "Assetto fuoristrada",
+     "testo": "La propulsione riduce di 2, fino a un minimo di 0, le penalità a Pilotare dovute al terreno sconnesso.",
+     "pilotare_terreno": 2
+    },
+    {
+     "nome": "Ignifugo 1",
+     "testo": "Ignifugo 1.",
+     "valore": 1
+    }
+   ],
+   "sistemi": [
+    {
+     "nome": "Visione per l’equipaggio chiuso",
+     "testo": "Visione esterna con telecamere anteriori, posteriori e laterali, modalità notturna e termica, per osservare e manovrare mantenendo chiuse le protezioni delle vetrature."
+    },
+    {
+     "nome": "Segnalazione e registrazione",
+     "testo": "Fari orientabili, altoparlanti, segnalatori luminosi e registrazione audiovisiva."
+    },
+    {
+     "nome": "Compartimento di custodia",
+     "testo": "Compartimento di custodia con due sedili separati dalla squadra mediante una paratia, comunicazione interna e apertura controllata dall’equipaggio."
+    },
+    {
+     "nome": "Telecamere esterne",
+     "testo": "Telecamere esterne con visione notturna e termica."
+    },
+    {
+     "nome": "Navigatore e rilevatori",
+     "testo": "Navigatore e rilevatori ambientali."
+    },
+    {
+     "nome": "Comunicatore ponte",
+     "testo": "Comunicatore ponte: 50 km in condizioni favorevoli.",
+     "km": 50
+    },
+    {
+     "nome": "Supporto vitale",
+     "testo": "Abitacolo sigillabile con supporto vitale temporaneo."
+    }
+   ],
+   "dotazione": "Attrezzi professionali, cric, due ruote di scorta e cavo da traino. Estintori, corredo medico, acqua e razioni.",
+   "senza_energia_precedente": true
+  },
+  {
+   "id": "carrier-t6",
+   "nome": "Carrier T6",
+   "paragrafo": "§16.5",
+   "fonte_edizione": "Veicoli 0.25",
+   "tipo": "terrestre",
+   "descrizione": "Trasporto truppe leggero per 8 militari equipaggiati.",
+   "equipaggio": {
+    "conducente": 1,
+    "posti": 10,
+    "minimo": 1,
+    "composizione": "2: pilota e capomezzo/artigliere; 8 militari equipaggiati"
+   },
+   "dimensioni": {
+    "lunghezza_m": 7.5,
+    "larghezza_m": 3,
+    "ingombro_q": "5 × 2"
+   },
+   "altezza": {
+    "scafo_m": 2.8,
+    "massima_m": 3.3
+   },
+   "ingombro_trasporto": {
+    "lunghezza_m": 7.5,
+    "larghezza_m": 3,
+    "altezza_m": 3.3
+   },
+   "passaggio_libero": "4 × 4",
+   "piazzola": {
+    "lunghezza_m": 9,
+    "larghezza_m": 5,
+    "nota": "corridoi comuni esclusi"
+   },
+   "massa_kg": 12000,
+   "carico_kg": 4000,
+   "volume_utile_m3": 2,
+   "mov_q": 30,
+   "man": -1,
+   "qualita": "Rara",
+   "ps_integrita": 14,
+   "ar": {
+    "totale": 6,
+    "magica": 0
+   },
+   "corazzato": 2,
+   "pi": {
+    "corpo": 120,
+    "propulsione": 72,
+    "motore": 48
+   },
+   "prezzo_cr": 300000,
+   "reperibilita": "Rara",
+   "alimentazione": {
+    "formato": "mec-rosso",
+    "quantita": 2,
+    "km_per_carica": 40
+   },
+   "supporto_vitale": {
+    "verde": {
+     "formato": "cec-verde",
+     "quantita": 1,
+     "carica_per_giorno": 1
+    },
+    "aria": {
+     "bombole": 3,
+     "ore_massime": 24
+    },
+    "testo": "Ossigeno di riserva: 3 bombole dimensionate per l’impianto, 24 ore effettive complessive con tutti i 10 posti occupati. Il manuale non dà prezzo e ricarica di queste bombole (A.330)."
+   },
+   "armi": [
+    {
+     "rif": "armi_distanza_corporative:mitragliatore-leggero-punisher",
+     "dal_catalogo": true,
+     "operatore": "capomezzo/artigliere",
+     "postazione": "Postazione comandata dall’interno",
+     "arco": {
+      "gradi": 360,
+      "orientamento": "libero"
+     },
+     "imbracciata_dal_supporto": true,
+     "munizioni_iniziali": {
+      "caricate": 400,
+      "riserva": 400
+     }
+    }
+   ],
+   "proprieta": [
+    {
+     "nome": "Assetto fuoristrada",
+     "testo": "La propulsione riduce di 2, fino a un minimo di 0, le penalità a Pilotare dovute al terreno sconnesso.",
+     "pilotare_terreno": 2
+    },
+    {
+     "nome": "Ignifugo 1",
+     "testo": "Ignifugo 1.",
+     "valore": 1
+    }
+   ],
+   "sistemi": [
+    {
+     "nome": "Compartimento truppe",
+     "testo": "Due file di 4 sedili lungo le fiancate, con corridoio centrale, fissaggi per l’equipaggiamento e interfono collegato alla cabina."
+    },
+    {
+     "nome": "Accessi",
+     "testo": "Rampa posteriore pedonale con passaggio libero 1,5 × 1,8 m e porta integrata utilizzabile con rampa sollevata. Due uscite laterali d’emergenza e collegamento interno con la cabina."
+    },
+    {
+     "nome": "Telecamere esterne",
+     "testo": "Telecamere esterne con visione notturna e termica."
+    },
+    {
+     "nome": "Navigatore e rilevatori",
+     "testo": "Navigatore e rilevatori ambientali."
+    },
+    {
+     "nome": "Comunicatore ponte",
+     "testo": "Comunicatore ponte: 50 km in condizioni favorevoli.",
+     "km": 50
+    },
+    {
+     "nome": "Supporto vitale",
+     "testo": "Abitacolo sigillabile con supporto vitale temporaneo."
+    }
+   ],
+   "dotazione": "Attrezzi professionali, cric, due ruote di scorta e cavo da traino. Estintori, corredo medico, acqua e razioni.",
+   "senza_energia_precedente": true
+  },
+  {
+   "id": "carrier-t8",
+   "nome": "Carrier T8",
+   "paragrafo": "§16.6",
+   "fonte_edizione": "Veicoli 0.25",
+   "tipo": "terrestre",
+   "descrizione": "Trasporto truppe medio per 16 militari equipaggiati.",
+   "equipaggio": {
+    "conducente": 1,
+    "posti": 18,
+    "minimo": 1,
+    "composizione": "2: pilota e capomezzo/artigliere; 16 militari equipaggiati"
+   },
+   "dimensioni": {
+    "lunghezza_m": 10.5,
+    "larghezza_m": 3,
+    "ingombro_q": "7 × 2"
+   },
+   "altezza": {
+    "scafo_m": 3.2,
+    "massima_m": 3.7
+   },
+   "ingombro_trasporto": {
+    "lunghezza_m": 10.5,
+    "larghezza_m": 3,
+    "altezza_m": 3.7
+   },
+   "passaggio_libero": "4 × 4",
+   "piazzola": {
+    "lunghezza_m": 12,
+    "larghezza_m": 5,
+    "nota": "corridoi comuni esclusi"
+   },
+   "massa_kg": 22000,
+   "carico_kg": 8000,
+   "volume_utile_m3": 4,
+   "mov_q": 30,
+   "man": -2,
+   "qualita": "Rara",
+   "ps_integrita": 14,
+   "ar": {
+    "totale": 8,
+    "magica": 0
+   },
+   "corazzato": 3,
+   "pi": {
+    "corpo": 180,
+    "propulsione": 108,
+    "motore": 72
+   },
+   "prezzo_cr": 550000,
+   "reperibilita": "Rara",
+   "alimentazione": {
+    "formato": "mec-rosso",
+    "quantita": 3,
+    "km_per_carica": 30
+   },
+   "supporto_vitale": {
+    "verde": {
+     "formato": "cec-verde",
+     "quantita": 2,
+     "carica_per_giorno": 2
+    },
+    "aria": {
+     "bombole": 4,
+     "ore_massime": 32
+    },
+    "testo": "Ossigeno di riserva: 4 bombole dimensionate per l’impianto, 32 ore effettive complessive con tutti i 18 posti occupati. Il manuale non dà prezzo e ricarica di queste bombole (A.330)."
+   },
+   "armi": [
+    {
+     "rif": "armi_distanza_corporative:mitragliatore-leggero-punisher",
+     "dal_catalogo": true,
+     "operatore": "capomezzo/artigliere",
+     "postazione": "Postazione comandata dall’interno",
+     "arco": {
+      "gradi": 360,
+      "orientamento": "libero"
+     },
+     "imbracciata_dal_supporto": true,
+     "munizioni_iniziali": {
+      "caricate": 400,
+      "riserva": 400
+     }
+    }
+   ],
+   "proprieta": [
+    {
+     "nome": "Assetto fuoristrada",
+     "testo": "La propulsione riduce di 2, fino a un minimo di 0, le penalità a Pilotare dovute al terreno sconnesso.",
+     "pilotare_terreno": 2
+    },
+    {
+     "nome": "Ignifugo 1",
+     "testo": "Ignifugo 1.",
+     "valore": 1
+    }
+   ],
+   "sistemi": [
+    {
+     "nome": "Compartimento truppe",
+     "testo": "Due file di 8 sedili lungo le fiancate, con corridoio centrale, fissaggi per l’equipaggiamento e interfono collegato alla cabina."
+    },
+    {
+     "nome": "Accessi",
+     "testo": "Rampa posteriore pedonale con passaggio libero 2 × 2 m e porta integrata utilizzabile con rampa sollevata. Due uscite laterali d’emergenza e collegamento interno con la cabina. Portelli superiori."
+    },
+    {
+     "nome": "Telecamere esterne",
+     "testo": "Telecamere esterne con visione notturna e termica."
+    },
+    {
+     "nome": "Navigatore e rilevatori",
+     "testo": "Navigatore e rilevatori ambientali."
+    },
+    {
+     "nome": "Comunicatore ponte",
+     "testo": "Comunicatore ponte: 50 km in condizioni favorevoli.",
+     "km": 50
+    },
+    {
+     "nome": "Supporto vitale",
+     "testo": "Abitacolo sigillabile con supporto vitale temporaneo."
+    }
+   ],
+   "dotazione": "Attrezzi professionali, cric, due ruote di scorta e cavo da traino. Estintori, corredo medico, acqua e razioni.",
+   "senza_energia_precedente": true
   }
  ],
  "opportunita": {
@@ -2550,8 +2938,8 @@
  },
  "corpus": {
   "edizione": "0.21",
-  "mezzi_nel_manuale": 10,
-  "profili": 6,
+  "mezzi_nel_manuale": 13,
+  "profili": 9,
   "fuori_catalogo": 4,
   "campi_letti": {
    "autovettura-civile": 10,
@@ -2702,5 +3090,128 @@
    }
   ],
   "_nota_altezze": "Dove il manuale dà due altezze — il Bastion TC ha «3,3 m allo scafo; 4,5 m alla postazione più alta» — si tengono entrambe e quale conta per il trasporto lo dichiara il manuale, non noi: l’ingombro di trasporto dello stesso mezzo è «12 × 6 × 4,5 m», cioè la più alta. Se un profilo avesse due altezze e nessun ingombro di trasporto, l’app lo direbbe invece di scegliere la più comoda (src/trasporto-veicolo.js → altezzaDiTrasporto)."
+ },
+ "formati_energia": {
+  "_nota": "Lotto 276: i formati degli accumulatori veicolari, in un posto solo. Cariche e tempi: Veicoli §§9.1 e 10; peso e prezzo vengono da equipaggiamento/nec.json (oggetto), la tariffa di ricarica da regole.json → nec.tariffe_cr_per_carica (tipo).",
+  "mec-rosso": {
+   "nome": "MEC Rosso",
+   "plurale": "MEC Rossi",
+   "tipo": "mec",
+   "colore": "rosso",
+   "oggetto": "mec-rosso",
+   "cariche": 10,
+   "ricarica_minuti_per_carica": 12,
+   "sostituzione_minuti": 10
+  },
+  "cec-verde": {
+   "nome": "CEC Verde",
+   "plurale": "CEC Verdi",
+   "tipo": "cec",
+   "colore": "verde",
+   "oggetto": "cec-verde",
+   "cariche": 10,
+   "ricarica_minuti_per_carica": 6,
+   "sostituzione_minuti": 1
+  }
+ },
+ "da_recepire": {
+  "_nota": "A.304 (approvata il 29/11/2026): i mezzi dei capitoli 16–18 non ancora nel catalogo. docs/piano-veicoli-16-18.md",
+  "mezzi": [
+   {
+    "nome": "Recon T6",
+    "paragrafo": "§16.2",
+    "gruppo": 3
+   },
+   {
+    "nome": "Inspector T6",
+    "paragrafo": "§16.4",
+    "gruppo": 3
+   },
+   {
+    "nome": "Carrier TC",
+    "paragrafo": "§16.7",
+    "gruppo": 4
+   },
+   {
+    "nome": "Vanguard TC",
+    "paragrafo": "§16.8",
+    "gruppo": 7
+   },
+   {
+    "nome": "Lancer TC",
+    "paragrafo": "§16.9",
+    "gruppo": 7
+   },
+   {
+    "nome": "Guardian TC",
+    "paragrafo": "§16.10",
+    "gruppo": 7
+   },
+   {
+    "nome": "Bastion TC",
+    "paragrafo": "§16.11",
+    "gruppo": 7
+   },
+   {
+    "nome": "Thunder TC",
+    "paragrafo": "§17.1",
+    "gruppo": 8
+   },
+   {
+    "nome": "Storm T8",
+    "paragrafo": "§17.2",
+    "gruppo": 8
+   },
+   {
+    "nome": "Sentinel TC",
+    "paragrafo": "§17.3",
+    "gruppo": 8
+   },
+   {
+    "nome": "Overwatch T8",
+    "paragrafo": "§17.4",
+    "gruppo": 5
+   },
+   {
+    "nome": "Pioneer TC",
+    "paragrafo": "§17.5",
+    "gruppo": 6
+   },
+   {
+    "nome": "Atlas T8",
+    "paragrafo": "§17.6",
+    "gruppo": 5
+   },
+   {
+    "nome": "Forge T8",
+    "paragrafo": "§17.7",
+    "gruppo": 5
+   },
+   {
+    "nome": "Titan TC",
+    "paragrafo": "§17.8",
+    "gruppo": 6
+   },
+   {
+    "nome": "Lifeline T6",
+    "paragrafo": "§17.9",
+    "gruppo": 5
+   },
+   {
+    "nome": "Warden TC",
+    "paragrafo": "§17.10",
+    "gruppo": 6
+   },
+   {
+    "nome": "Pursuit T4",
+    "paragrafo": "§18.1",
+    "gruppo": 2
+   },
+   {
+    "nome": "Pursuit T4 SIA",
+    "paragrafo": "§18.3",
+    "gruppo": 3
+   }
+  ]
  }
 }

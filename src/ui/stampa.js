@@ -5,6 +5,7 @@
 // resta. Il foglio Combattimento e il foglio Poteri continuano in una pagina successiva
 // quando non entrano; se un foglio non entra comunque lo si segnala nella barra, senza rimpicciolire
 // il testo (e tools/collaudo_pdf.mjs fallisce).
+import { testoPosti } from '../veicoli.js';
 import { h, segno } from './dom.js';
 import { stemma, iconaPagina } from './immagini.js';
 import { pallini } from './tooltip.js';
@@ -831,7 +832,8 @@ function foglioVeicolo(v) {
       [['MOV', `${numeroIt(p.mov_q)} Q`], ['MAN', `${segno(p.man ?? 0)}${v.fascia ? ` ${v.fascia.nome}` : ''}`], ['Corazzato', String(p.corazzato ?? 0)],
         ['AR', `${p.ar?.totale ?? 0}${p.ar?.magica ? ` (${p.ar.magica} mag.)` : ''}`], ['PS Integrità', p.ps_integrita ?? '—']]
         .map(([e, x]) => h('div', { class: 'massimo' }, h('span', {}, e), h('span', { class: 'valore' }, String(x))))),
-    voce('Posti:', p.equipaggio?.posti ? `${p.equipaggio.posti}${p.equipaggio.passeggeri !== undefined ? ` (conducente + ${p.equipaggio.passeggeri})` : ''}` : '—',
+    voce('Posti:', testoPosti(p),
+      p.equipaggio?.composizione ? ` · Equipaggio: ${p.equipaggio.composizione}` : null,
       p.carico_kg ? ` · Carico ${numeroIt(p.carico_kg)} kg` : null, p.qualita ? ` · Qualità ${p.qualita}` : null),
     voce(v.valore?.esemplareUnico ? 'Prezzo:' : 'Prezzo di catalogo:', v.valore?.esemplareUnico ? 'esemplare unico, non a listino (A.240)' : v.daDefinire.prezzo ? [Number.isInteger(p.prezzo_cr) ? `${numeroIt(p.prezzo_cr)} cr, parziale · ` : null, daDefinireSS()] : `${numeroIt(p.prezzo_cr)} cr${Number.isInteger(v.valore?.stimato) ? ` · valore stimato ${numeroIt(v.valore.stimato)} cr` : ''}`,
       ' · ', h('strong', {}, 'REP '), v.daDefinire.reperibilita ? daDefinireSS() : p.reperibilita),
@@ -873,7 +875,7 @@ function foglioVeicolo(v) {
   const alimentazione = n || ri.verde || ri.aria ? box({ titolo: 'Energia e supporto vitale', classe: 'vei-nec' },
     ri.rosso ? h('p', {}, `${ri.rosso.nome}: ${ri.rosso.daConvertire ? 'da convertire (A.193)' : `${Math.floor(ri.rosso.cariche)} / ${ri.rosso.massimo} cariche alla stampa`} · residue ________ / ${ri.rosso.massimo}`) : n ? h('p', {}, `${n.nec}: `, daDefinireSS()) : null,
     ri.rosso ? h('p', { class: 'piccolo' }, `${ri.rosso.kmPerCarica} km a carica · ${numeroIt(ri.rosso.autonomiaNominaleKm)} km nominali · km della giornata ________ (si sommano le tratte; alla chiusura della giornata si arrotonda per eccesso una volta sola)`) : null,
-    ri.verde ? h('p', { class: 'piccolo' }, `${ri.verde.nome}: ${ri.verde.daConvertire ? 'da convertire (A.193)' : `${Math.floor(ri.verde.cariche)} / ${ri.verde.massimo} cariche alla stampa`} · ${ri.verde.perGiorno} carica per giorno di supporto vitale · residue ________ / ${ri.verde.massimo} · giorni con supporto ________`) : null,
+    ri.verde ? h('p', { class: 'piccolo' }, `${ri.verde.nome}: ${ri.verde.daConvertire ? 'da convertire (A.193)' : `${Math.floor(ri.verde.cariche)} / ${ri.verde.massimo} cariche alla stampa`} · ${ri.verde.perGiorno} ${ri.verde.perGiorno === 1 ? 'carica' : 'cariche'} per giorno di supporto vitale · residue ________ / ${ri.verde.massimo} · giorni con supporto ________`) : null,
     ri.aria ? h('p', { class: 'piccolo' }, `Aria: ${ri.aria.ore} / ${ri.aria.massimo} ore effettive (${ri.aria.bombole} bombole da ${ri.aria.oreBombola} h, riserva distinta dall’energia) · residue ________`) : null,
     righeMunizioni) : null;
   // A.239: senza il riquadro dell'energia (la Neverlost ha le sue riserve) le munizioni stanno in un riquadro loro
