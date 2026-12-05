@@ -41,7 +41,7 @@ export const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
  * Il «non preceduto da un punto» serve: senza, `qualcosa.exec(` di un'espressione regolare e `coda.fork(` finivano
  * nel primo passaggio (ventotto file invece di sedici).
  */
-export const AVVIA_PROCESSI = /(?<![.\w$])(spawn|spawnSync|execFile|execFileSync|exec|execSync|fork)\s*\(/;
+export const AVVIA_PROCESSI = /(?<![.\w$])(spawn|spawnSync|execFile|execFileSync|exec|execSync|fork|avviaBrowser|apriApp)\s*\(/; // le ultime due: il browser delle prove (lotto 278)
 
 /** true se quel file di prova avvia processi (letto dal suo codice, non da un elenco). */
 export function avviaProcessi(file) {
