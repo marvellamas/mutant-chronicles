@@ -1,7 +1,7 @@
 import '../tools/guardia-subito.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 import { BROWSER } from './browser-vero.js';
 
 // Lotto 250, parte A — **la guardia guarda la pagina, non il motore.**
@@ -21,12 +21,16 @@ import { BROWSER } from './browser-vero.js';
 const CASI = 'pv-meno,attacco,sposta-punti-giocatore';
 
 test(BROWSER ? 'i comandi premuti nella pagina vera non fingono' : 'SALTATO (nessun browser sul PC): i comandi premuti nella pagina vera', { skip: !BROWSER }, () => {
-  const fuori = execFileSync(process.execPath, ['tools/ripassa-clic.mjs', `--solo=${CASI}`], {
+  const r = spawnSync(process.execPath, ['tools/ripassa-clic.mjs', `--solo=${CASI}`], {
     cwd: new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'),
     encoding: 'utf8',
     env: { ...process.env, MUTANT_PROVA: '1' },
-    timeout: 10 * 60 * 1000,
+    timeout: 6 * 60 * 1000,
   });
+  const fuori = `${r.stdout}${r.stderr}`;
+  // lotto 278: se si blocca, il ripasso dice a quale gradino (e qui si riporta per intero quello che aveva scritto)
+  assert.equal(r.error, undefined, `il ripasso non è finito (${r.error?.code}):\n${fuori}`);
+  assert.notEqual(r.status, 3, `il ripasso si è bloccato:\n${fuori}`);
   const riga = fuori.split('\n').find((r) => r.startsWith('errori inghiottiti:')) ?? '';
   assert.ok(riga, `il ripasso non ha stampato il suo conto:\n${fuori}`);
   const n = (etichetta) => { const m = riga.split(String.fromCharCode(183)).map((x) => x.trim()).find((x) => x.startsWith(etichetta)); return m ? Number(m.split(":").pop().trim()) : -1; };

@@ -390,3 +390,4 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | AR per forma dei cinque licantropi e tre forme dello Sciacallo mannaro (AR 1 provvisoria, A.320); un solo «oggi di gioco» nel codice | 03/12 | 275 |
 | Veicoli 0.25 recepita; piano dei ventidue mezzi e primo gruppo (Vigilant T4, Carrier T6, Carrier T8); domande A.328–A.331 nel pacchetto | 04/12 | 276 |
 | Secondo gruppo: Pursuit T4 con la dotazione di squadra; domanda A.332 nel pacchetto | 05/12 | 277 |
+| Le prove automatiche non lasciano più niente nella cartella temporanea del PC (nessuna domanda) | 05/12 | 278 |

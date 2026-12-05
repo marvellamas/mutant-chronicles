@@ -203,9 +203,9 @@ export async function apriScontro(p) {
  * Iniziative tirate, un nemico in campo). Torna il rapporto di ogni passo: un passo che non si è potuto fare lo dice,
  * invece di lasciar credere che il presupposto ci sia.
  */
-export async function preparaTutto(p, { pg = 'Rhea Valdis', arma = 'Pistola semiautomatica', munizioni = 'Proiettili da pistola', stato = 'Accecato', profiloVeicolo = 'Autovettura' } = {}) {
+export async function preparaTutto(p, { pg = 'Rhea Valdis', arma = 'Pistola semiautomatica', munizioni = 'Proiettili da pistola', stato = 'Accecato', profiloVeicolo = 'Autovettura', suPasso = () => {} } = {}) {
   const esito = {};
-  const passo = async (nome, fn) => { try { esito[nome] = (await fn()) ?? 'fatto'; } catch (e) { esito[nome] = `NON FATTO: ${e.message}`; } };
+  const passo = async (nome, fn) => { suPasso(nome); try { esito[nome] = (await fn()) ?? 'fatto'; } catch (e) { esito[nome] = `NON FATTO: ${e.message}`; } };
   await passo('scheda', () => apriScheda(p, pg));
   await passo('arma', () => aggiungiDalCatalogo(p, arma));
   await passo('munizioni', () => aggiungiDalCatalogo(p, munizioni));

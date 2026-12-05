@@ -10,7 +10,7 @@
 // Uso: node tools/ripassa-clic.mjs [--solo=id,id] [--verboso]
 // Senza un browser sul PC si ferma e lo dice: un ripasso che passa in silenzio senza aver premuto niente
 // sarebbe il difetto che questo strumento deve trovare.
-import { readdirSync, copyFileSync, readFileSync, writeFileSync, utimesSync } from 'node:fs';
+import { readdirSync, copyFileSync, readFileSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
 import { fermaSeSconosciuti } from './argomenti.mjs';
 import { BROWSER, apriApp, cartelleDiProva } from '../tests/browser-vero.js';
@@ -269,7 +269,20 @@ const CASI = [
 ];
 
 // ---------------------------------------------------------------------------------------------- il ripasso
-const { base, cartella, cartelle } = cartelleDiProva('mutant-ripassa-250-');
+// Lotto 278 — il limite: se per un minuto e mezzo non si passa al gradino dopo, ci si ferma dicendo dove. Il 05/12 il
+// ripasso si è bloccato una volta dopo la preparazione e non ha lasciato scritto niente. Niente secondo tentativo.
+const LIMITE_GRADINO = Number(process.env.MUTANT_LIMITE_GRADINO) || 90000;
+let orologio = null;
+const gradino = (dove) => {
+  clearTimeout(orologio);
+  orologio = setTimeout(() => {
+    console.error(`RIPASSO BLOCCATO: nessun avanzamento da ${LIMITE_GRADINO / 1000} s, fermo a «${dove}».`);
+    process.exit(3);
+  }, LIMITE_GRADINO);
+  orologio.unref(); // non tiene vivo il processo: conta solo se è già vivo per altro (un server, un browser)
+};
+gradino('apertura del browser');
+const { cartella, cartelle } = cartelleDiProva('ripasso');
 const esempi = new URL('../esempi/', import.meta.url);
 for (const f of readdirSync(esempi).filter((x) => x.endsWith('.json'))) {
   copyFileSync(new URL(f, esempi), join(cartella, f));
@@ -339,11 +352,12 @@ const nomeVisto = nomePg.replace(/-/g, ' ');
 const esiti = [];
 let preparazione = null;
 try {
+  gradino('la lista dei personaggi');
   await p.attendi(`return [...document.querySelectorAll('button')].some((x) => /^Apri$/.test(x.textContent.trim()))`, 'la lista dei personaggi');
   // **I presupposti, una volta sola e usando l'app** (parte A del lotto 251, tests/preparazione-tavolo.js): senza di
   // loro sette casi su quattordici non si possono premere, ed è il buco che il 250 ha dichiarato invece di coprire.
   if (!SENZA_PREP) {
-    preparazione = await preparaTutto(p, { pg: nomeVisto });
+    preparazione = await preparaTutto(p, { pg: nomeVisto, suPasso: (nome) => gradino(`preparazione: ${nome}`) });
     console.log('\nPREPARAZIONE (fatta con l’app):');
     for (const [k, v] of Object.entries(preparazione)) console.log(('  ' + k.padEnd(12) + ' ' + (typeof v === 'string' ? v : JSON.stringify(v))).slice(0, 160));
   }
@@ -353,6 +367,7 @@ try {
 
   for (const caso of CASI) {
     if (SOLO.length && !SOLO.includes(caso.id)) continue;
+    gradino(`caso ${caso.id}`);
     let fotoPrima = null;
     const avvisiPrima = (await p.api('/api/avvisi')).corpo?.totale ?? 0;
     p.azzeraErrori();
@@ -405,7 +420,9 @@ try {
     if (VERBOSO) console.log(`· ${caso.id}: fatto=${fatto} errori=${errori.length} cambiato=${cambiato} avvisi=+${avvisiDopo - avvisiPrima}`);
   }
 } finally {
+  gradino('chiusura del browser e del server');
   await p.chiudi();
+  clearTimeout(orologio);
 }
 
 // ---------------------------------------------------------------------------------------------- il rapporto
@@ -427,5 +444,4 @@ for (const e of esiti) {
   for (const x of e.errori) console.log(`${''.padEnd(22)} ✗ ${x.tipo}: ${x.testo.split('\n')[0].slice(0, 140)}`);
 }
 console.log(`\nerrori inghiottiti: ${rotti.length} · comandi senza effetto: ${senzaEffetto.length} · senza voce nel diario: ${senzaVoce.length} · non provati (manca il presupposto): ${nonProvati.length}`);
-writeFileSync(join(base, 'ripasso.json'), JSON.stringify(esiti, null, 1));
 process.exitCode = rotti.length || senzaEffetto.length ? 1 : 0;
