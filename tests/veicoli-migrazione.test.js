@@ -3,19 +3,19 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, readdirSync, readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { normalizza, serializza, nomeFileEsportazione } from '../src/character.js';
 import { datiReali, copia } from './helpers.js';
 import { MISHIMA_AGENTE } from './personaggi.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const radici = [];
 after(() => radici.forEach((r) => rmSync(r, { recursive: true, force: true })));
 const cartelle = () => {
-  const r = mkdtempSync(join(tmpdir(), 'mutant-migrazione-'));
+  const r = cartellaTemporanea('migrazione');
   radici.push(r);
   const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli'].map((k) => [k, join(r, k)]));
   Object.values(c).forEach((d) => mkdirSync(d, { recursive: true }));

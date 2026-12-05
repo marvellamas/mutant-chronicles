@@ -3,8 +3,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   nuovoScontro, aggiungiPartecipante, registraTiro, ordineIniziativa, spostaAlleato, diTurno, avanti, chiudi,
@@ -12,6 +11,7 @@ import {
 } from '../src/scontro.js';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const T0 = new Date(2026, 9, 1, 21, 0, 0);
@@ -119,9 +119,9 @@ test('turni e Round: «Avanti» passa al successivo; dopo l’ultimo nuovo Round
   assert.ok(s.registro.every((r) => r.ora && Number.isInteger(r.round) && r.testo));
 });
 
-const scontri = mkdtempSync(join(tmpdir(), 'mutant-scontri-'));
-const cartella = mkdtempSync(join(tmpdir(), 'mutant-personaggi-'));
-const tavolo = mkdtempSync(join(tmpdir(), 'mutant-tavolo-'));
+const scontri = cartellaTemporanea('scontri');
+const cartella = cartellaTemporanea('personaggi');
+const tavolo = cartellaTemporanea('tavolo');
 let server;
 let base;
 before(async () => {

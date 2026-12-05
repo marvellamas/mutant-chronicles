@@ -3,8 +3,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, readdirSync, existsSync, utimesSync, unlinkSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync, utimesSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { NOME_MARCATORE, TESTO_COPIA, statoInstallazione, fasciaDaMostrare, avvisoSovrascrittura } from '../src/copia-di-lavoro.js';
@@ -15,11 +14,12 @@ import { deserializzaPersonaggio, normalizza, serializza } from '../src/characte
 import { installaDomFinto, togliDomFinto } from './dom-finto.js';
 
 // 25/10: il ruolo del PC (tools/ruolo-pc.mjs) sta nel profilo dell'utente: i test non devono leggere quello vero
-process.env.MUTANT_CONFIG_DIR = mkdtempSync(join(tmpdir(), 'mutant-profilo-cdl-'));
+process.env.MUTANT_CONFIG_DIR = cartellaTemporanea('profilo-cdl');
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const radice = mkdtempSync(join(tmpdir(), 'mutant-copia-'));
+const radice = cartellaTemporanea('copia');
 const cartella = join(radice, 'personaggi');
 let server;
 let base;
@@ -197,7 +197,7 @@ test('caso dubbio: segni in disaccordo, o valori e data identici — non si sceg
 });
 
 test('il rapporto: una riga per file con i segni dentro, la proposta motivata e i casi dubbi dichiarati', async () => {
-  const prova = mkdtempSync(join(tmpdir(), 'mutant-rapporto-'));
+  const prova = cartellaTemporanea('rapporto');
   const PG = 'pg-dddd4444eeee5555ffff6666';
   const DUB = 'pg-7777aaaa8888bbbb9999cccc';
   // Lucas: due file, il secondo ha il calendario più avanti (ma la stessa data di modifica)
@@ -241,7 +241,7 @@ test('il rapporto: una riga per file con i segni dentro, la proposta motivata e 
 });
 
 test('senza --sposta non si muove niente, e lo strumento lo dice', async () => {
-  const prova = mkdtempSync(join(tmpdir(), 'mutant-fermo-'));
+  const prova = cartellaTemporanea('fermo');
   writeFileSync(join(prova, 'Fermo_liv4_2026-10-01.json'), personaggio({ nome: 'Fermo', pg: 'pg-eeee1111ffff2222aaaa3333' }));
   writeFileSync(join(prova, 'Fermo_liv4_2026-10-02.json'), personaggio({ nome: 'Fermo', pg: 'pg-eeee1111ffff2222aaaa3333' }));
   const prima = readdirSync(prova).sort();

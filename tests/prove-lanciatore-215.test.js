@@ -39,11 +39,11 @@ test('un limite basso divide in gruppi e l\'esito resta unico: rosso se un grupp
   assert.equal(g.flat().length, 20);
 });
 
-test('IL LANCIATORE CHE NON PARTE È UN ERRORE, non un verde e non un silenzio', () => {
+test('IL LANCIATORE CHE NON PARTE È UN ERRORE, non un verde e non un silenzio', async () => {
   const messaggi = []; const e = console.error; console.error = (m) => messaggi.push(String(m));
   const o = console.log; console.log = () => {};
   let esito;
-  try { esito = passaggio('prova', ['tests/qualunque.test.js'], { eseguibile: join(RADICE, 'non-esiste', 'node-che-non-c-e.exe') }); }
+  try { esito = await passaggio('prova', ['tests/qualunque.test.js'], { eseguibile: join(RADICE, 'non-esiste', 'node-che-non-c-e.exe') }); }
   finally { console.error = e; console.log = o; }
   assert.equal(esito.stato, 1, 'se il lanciatore non parte l\'esito è rosso');
   assert.match(messaggi.join('\n'), /non è partito/, 'e lo dice, con il motivo');
@@ -56,9 +56,9 @@ test('MUTANTE: una riga troppo lunga per Windows fa davvero morire spawnSync (il
   assert.equal(r.error?.code, 'ENAMETOOLONG');
 });
 
-test('un passaggio che parte davvero esegue le prove e riporta il loro esito', () => {
+test('un passaggio che parte davvero esegue le prove e riporta il loro esito', async () => {
   const o = console.log; console.log = () => {};
   let ok;
-  try { ok = passaggio('prova', ['tests/prove-due-passaggi.test.js'], { env: { ...process.env } }); } finally { console.log = o; }
+  try { ok = await passaggio('prova', ['tests/prove-due-passaggi.test.js'], { env: { ...process.env } }); } finally { console.log = o; }
   assert.equal(ok.stato, 0);
 });

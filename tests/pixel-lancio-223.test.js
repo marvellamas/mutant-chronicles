@@ -14,47 +14,18 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // Più lento di un test puro (qualche secondo), e va nel gruppo dei test che avviano processi.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as dormi } from 'node:timers/promises';
 import { creaServer } from '../server.mjs';
-import { attendiServer } from './attesa-server.js';
+import { BROWSER, avviaBrowser, cdp, chiudiBrowser } from './browser-vero.js';
+import { cartellaTemporanea, togliCartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const LARGHEZZA = 820, ALTEZZA = 1180;
 
-const CANDIDATI = [
-  process.env.MUTANT_BROWSER,
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-  '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-].filter(Boolean);
-const BROWSER = CANDIDATI.find((p) => existsSync(p)) ?? null;
-
-/** Un client minimo del protocollo di Chrome: un messaggio, una risposta con lo stesso id. */
-function cdp(url) {
-  const ws = new WebSocket(url);
-  let id = 0;
-  const attese = new Map();
-  ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && attese.has(m.id)) { const { ok, no } = attese.get(m.id); attese.delete(m.id); m.error ? no(new Error(m.error.message)) : ok(m.result); } };
-  const pronto = new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error('WebSocket del browser non aperto')); });
-  const manda = (method, params = {}) => new Promise((ok, no) => { const n = ++id; attese.set(n, { ok, no }); ws.send(JSON.stringify({ id: n, method, params })); });
-  /** Esegue codice nella pagina (con await) e torna il valore JSON. */
-  const valuta = async (espressione) => {
-    const r = await manda('Runtime.evaluate', { expression: `(async () => { ${espressione} })()`, awaitPromise: true, returnByValue: true });
-    if (r.exceptionDetails) throw new Error(`nella pagina: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`);
-    return r.result.value;
-  };
-  return { pronto, manda, valuta, chiudi: () => ws.close() };
-}
-
 test(BROWSER ? 'a 820 × 1180 il pulsante «Lancia» sta DENTRO la finestra: misurato in pixel in un browser vero' : 'SALTATO — nessun browser (Edge/Chrome) trovato: la soglia in pixel del pulsante del lancio NON è verificata, vale il proxy in righe (MUTANT_BROWSER=<percorso> per indicarlo)', { timeout: 120000 }, async (t) => {
   if (!BROWSER) { t.skip('nessun browser trovato'); return; }
-  const base = mkdtempSync(join(tmpdir(), 'mutant-pixel-223-'));
+  const base = cartellaTemporanea('pixel', { conProcessi: true });
   const cartella = join(base, 'personaggi');
   mkdirSync(cartella);
   const esempi = new URL('../esempi/', import.meta.url);
@@ -65,20 +36,12 @@ test(BROWSER ? 'a 820 × 1180 il pulsante «Lancia» sta DENTRO la finestra: mis
   const srv = creaServer({ cartella, ...c, eMaster: () => false });
   await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
   const url = `http://127.0.0.1:${srv.address().port}/`;
-  const porta = 9300 + Math.floor(Math.random() * 600);
-  const profilo = join(base, 'profilo');
-  const figlio = spawn(BROWSER, [`--headless=new`, `--remote-debugging-port=${porta}`, `--user-data-dir=${profilo}`, `--window-size=${LARGHEZZA},${ALTEZZA}`,
-    '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore', windowsHide: true });
   let sessione = null;
+  let figlio = null;
   try {
-    const pagine = await attendiServer(async () => { try { const r = await fetch(`http://127.0.0.1:${porta}/json`); const j = await r.json(); return j.find((x) => x.type === 'page') ?? null; } catch { return null; } },
-      // `figlio` non si passa più: da Edge 157 (21/11/2026, lotto 233) il processo che si avvia **esce con 0 dopo
-      // mezzo secondo** e lascia dietro di sé il browser vero, che risponde sulla porta di debug poco dopo. Con il
-      // processo sotto controllo l'attesa si arrendeva subito («il browser è uscito prima di rispondere, codice 0»)
-      // e il test diventava rosso su ogni PC con Edge aggiornato. La rete di sicurezza resta il tempo massimo qui
-      // sotto: se il browser non parte davvero, il test fallisce in 30 s invece che in uno.
-      { ms: 30000, cosa: 'il browser' });
-    sessione = cdp(pagine.webSocketDebuggerUrl);
+    const avviato = await avviaBrowser(base, { larghezza: LARGHEZZA, altezza: ALTEZZA });
+    figlio = avviato.figlio;
+    sessione = cdp(avviato.url);
     await sessione.pronto;
     await sessione.manda('Emulation.setDeviceMetricsOverride', { width: LARGHEZZA, height: ALTEZZA, deviceScaleFactor: 1, mobile: false });
     await sessione.manda('Page.navigate', { url });
@@ -99,10 +62,10 @@ test(BROWSER ? 'a 820 × 1180 il pulsante «Lancia» sta DENTRO la finestra: mis
     assert.ok(m.basso <= ALTEZZA, `il pulsante del lancio finisce a ${m.basso} px: sotto il bordo di una finestra da ${ALTEZZA}`);
     assert.ok(m.alto > 0, 'e non sopra: è un pulsante visibile');
   } finally {
-    try { sessione?.chiudi(); } catch { /* il browser sta già chiudendo */ }
-    figlio.kill();
+    if (sessione) await chiudiBrowser(sessione);
+    figlio?.kill();
+    srv.closeAllConnections?.();
     await new Promise((ok) => srv.close(ok));
-    await dormi(300);
-    try { rmSync(base, { recursive: true, force: true }); } catch { /* il profilo del browser può restare un attimo bloccato */ }
+    togliCartellaTemporanea(base);
   }
 });

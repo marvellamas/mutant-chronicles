@@ -8,8 +8,7 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // l'avviso** (non solo «non è più un rifiuto») e **lascia la traccia**. Provati in rosso con un mutante per ciascuna.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { contesto, resa, clic, dati } from './scheda-aiuti.js';
 import { creaServer } from '../server.mjs';
@@ -25,6 +24,7 @@ import { incantesimiDaOggetti } from '../src/incantesimi-artefatti.js';
 import { apriAttaccoNemico } from '../src/ui/attacco-nemico.js';
 import { deserializzaPersonaggio } from '../src/character.js';
 import { readFileSync as leggi } from 'node:fs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const aspetta = (ms = 40) => new Promise((r) => setTimeout(r, ms));
 const bottone = (radice, re) => radice.tutti().find((n) => n.tagName === 'BUTTON' && re.test(n.textContent));
@@ -152,7 +152,7 @@ test('4 · «Lancia!» da un oggetto con la riga del livello che manca: è acces
 });
 
 // ———————————————————————————————————————— 5. la linea dal tablet senza la pedina del PG
-const radice = mkdtempSync(join(tmpdir(), 'mutant-gruppo-e-'));
+const radice = cartellaTemporanea('gruppo-e');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe'].map((k) => [k, join(radice, k)]));
 let server, base;
 before(async () => {

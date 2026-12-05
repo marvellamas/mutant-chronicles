@@ -4,9 +4,8 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { tecnicaDi, fineDurata, statoAttivazione } from '../src/tecniche.js';
 import { attivaTecnica } from '../src/tecniche.js';
 import { alRound, riallinea, terminaDurate, collegamentoScontro, tecnicheScadute, statiScaduti, durateCarta, testoDurata } from '../src/round-scontro.js';
@@ -15,6 +14,7 @@ import { nuovoRoundSessione } from '../src/sessione.js';
 import { testoConSessioneDa, vistaPlancia } from '../src/tavolo.js';
 import { creaServer } from '../server.mjs';
 import { datiReali, copia } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const T0 = new Date(2026, 9, 3, 21, 0, 0);
@@ -138,7 +138,7 @@ test('nessun doppio conteggio: la vista al Round è idempotente, e due «Avanti�
 });
 
 // server con cartelle temporanee: la revisione decide chi arriva prima
-const cartelle = ['personaggi', 'tavolo', 'scontri'].map((n) => mkdtempSync(join(tmpdir(), `mutant-round-${n}-`)));
+const cartelle = ['personaggi', 'tavolo', 'scontri'].map((n) => cartellaTemporanea(`round-${n}`));
 let server;
 let base;
 before(async () => {

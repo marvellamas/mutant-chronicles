@@ -20,11 +20,18 @@
 //   node tools/prove.mjs tests/calc.test.js  solo quei file (sempre nel passaggio giusto)
 //   node tools/prove.mjs --concorrenza=2     la concorrenza del primo passaggio (di norma un ottavo dei core, min 2)
 //   node tools/prove.mjs --solo=processi     un passaggio solo: «processi» oppure «puri»
-import { spawnSync } from 'node:child_process';
-import { globSync, readFileSync, mkdirSync } from 'node:fs';
-import { join, dirname, relative, isAbsolute, sep } from 'node:path';
+//
+// Lotto 278 (05/12/2026): il giro non lascia niente in %TEMP%. Tutti i processi delle prove ricevono come cartella
+// temporanea una cartella del giro (`mutant-prova-<processo>-giro-…`), che alla fine si toglie. Prima di toglierla si
+// guarda che cosa c'è rimasto di nostro e se è rimasto acceso qualche processo che la nomina: se sì il giro è rosso,
+// e si dice che cosa e di quale test. Vale anche con un'interruzione (Ctrl+C); se il lanciatore viene ucciso di netto
+// la cartella la toglie il giro dopo.
+import { spawn } from 'node:child_process';
+import { globSync, readFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, dirname, relative, isAbsolute, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cpus } from 'node:os';
+import { cpus, tmpdir } from 'node:os';
+import { cartellaTemporanea, seguiProcesso, togliCartellaTemporanea, chiudiProcessiSu, rimastiIn, RE_GIRO } from './cartelle-temporanee.mjs';
 import { fermaSeSconosciuti, ARGOMENTI } from './argomenti.mjs';
 
 export const RADICE = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -87,7 +94,18 @@ export function gruppiDiRiga(files, { radice = RADICE, eseguibile = process.exec
   return gruppi;
 }
 
-export function passaggio(nome, files, { concorrenza = null, env, radice = RADICE, eseguibile = process.execPath, limite = LIMITE_RIGA } = {}) {
+/** Un processo delle prove: torna { status, signal, error } come `spawnSync`, senza fermare il lanciatore. */
+function lancia(eseguibile, argomenti, { cwd, env }) {
+  return new Promise((ok) => {
+    let figlio;
+    try { figlio = spawn(eseguibile, argomenti, { cwd, env, stdio: 'inherit' }); } catch (error) { ok({ status: null, signal: null, error }); return; }
+    seguiProcesso(figlio);
+    figlio.on('error', (error) => ok({ status: null, signal: null, error }));
+    figlio.on('exit', (status, signal) => ok({ status, signal }));
+  });
+}
+
+export async function passaggio(nome, files, { concorrenza = null, env, radice = RADICE, eseguibile = process.execPath, limite = LIMITE_RIGA } = {}) {
   if (!files.length) return { pass: 0, fail: 0, stato: 0 };
   const fissi = ['--test', ...(concorrenza ? [`--test-concurrency=${concorrenza}`] : [])];
   const gruppi = gruppiDiRiga(files, { radice, eseguibile, fissi, limite });
@@ -95,7 +113,7 @@ export function passaggio(nome, files, { concorrenza = null, env, radice = RADIC
 --- ${nome}: ${files.length} file${concorrenza ? `, ${concorrenza} alla volta` : ', in parallelo'}${gruppi.length > 1 ? `, in ${gruppi.length} gruppi (riga di comando troppo lunga per uno solo)` : ''} ---`);
   const t0 = Date.now(); let stato = 0;
   for (const g of gruppi) {
-    const r = spawnSync(eseguibile, [...fissi, ...g], { cwd: radice, env, stdio: 'inherit', encoding: 'utf8' });
+    const r = await lancia(eseguibile, [...fissi, ...g], { cwd: radice, env });
     if (r.error) { console.error(`
 Il lanciatore non è partito (${r.error.code ?? r.error.message}): nessuna prova di questo gruppo è stata eseguita. È un errore, non un verde.`); stato = 1; continue; }
     if (r.status === null) { console.error(`
@@ -103,6 +121,34 @@ Il processo delle prove è finito senza un esito (segnale ${r.signal ?? 'sconosc
     if (r.status) stato = r.status;
   }
   return { stato, secondi: Math.round((Date.now() - t0) / 1000) };
+}
+
+/** I giri di prima uccisi di netto: la loro cartella si toglie se il lanciatore non c'è più. */
+export function togliGiriMorti(dove = tmpdir()) {
+  const vivo = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+  const tolti = [];
+  for (const n of readdirSync(dove)) {
+    const m = n.match(RE_GIRO);
+    if (m && !vivo(Number(m[1])) && togliCartellaTemporanea(join(dove, n), { conProcessi: true })) tolti.push(n);
+  }
+  return tolti;
+}
+
+/** L'ambiente delle prove di un giro: la cartella temporanea è quella del giro. */
+export function ambienteDelGiro(giro, base = process.env) {
+  const env = { ...base, TEMP: giro, TMP: giro, TMPDIR: giro };
+  delete env.MUTANT_TEMP_PROVA; // ogni prova la ricava dalla sua cartella temporanea
+  delete env.NODE_TEST_CONTEXT; // un giro lanciato da una prova è un giro intero, non un pezzo del suo
+  return env;
+}
+
+/** Il controllo di fine giro: processi ancora accesi e cose nostre rimaste. Torna le righe da dire (vuoto = pulito). */
+export function controlloFineGiro(giro) {
+  const righe = [];
+  const accesi = chiudiProcessiSu(giro);
+  for (const p of accesi) righe.push(`processo rimasto acceso: ${p.nome} (${p.pid}), ora chiuso`);
+  for (const x of rimastiIn(giro)) righe.push(`rimasta in cartella temporanea: ${x.nome} — lasciata da ${x.chi}`);
+  return righe;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
@@ -114,17 +160,24 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const indicati = argv.filter((a) => !a.startsWith('--'));
   const files = (indicati.length ? indicati.flatMap((p) => globSync(p, { cwd: RADICE })) : globSync('tests/**/*.test.js', { cwd: RADICE }));
   if (!files.length) { console.error('Nessun file di prova trovato.'); process.exit(2); }
-  const { processi, puri } = dueGruppi(files.map((f) => join(RADICE, f)));
+  const { processi, puri } = dueGruppi(files.map((f) => resolve(RADICE, f)));
 
   const cache = join(RADICE, '.cache', 'node-compile');
   mkdirSync(cache, { recursive: true });
-  const env = { ...process.env, NODE_COMPILE_CACHE: cache };
+  for (const n of togliGiriMorti()) console.log(`Tolta la cartella di un giro interrotto: ${n}`);
+  const giro = cartellaTemporanea('giro');
+  const env = { ...ambienteDelGiro(giro), NODE_COMPILE_CACHE: cache };
 
   const t0 = Date.now();
-  const a = solo === 'puri' ? { stato: 0 } : passaggio('Prove che avviano processi', processi, { concorrenza: conc, env });
-  const b = solo === 'processi' ? { stato: 0 } : passaggio('Tutte le altre prove', puri, { env });
+  const a = solo === 'puri' ? { stato: 0 } : await passaggio('Prove che avviano processi', processi, { concorrenza: conc, env });
+  const b = solo === 'processi' ? { stato: 0 } : await passaggio('Tutte le altre prove', puri, { env });
   const secondi = Math.round((Date.now() - t0) / 1000);
   console.log(`\n--- in tutto: ${files.length} file in ${secondi} s (processi ${a.secondi ?? 0} s, altre ${b.secondi ?? 0} s) ---`);
   if (a.stato || b.stato) console.log('Qualche prova è rossa: il dettaglio sta nei due riepiloghi qui sopra.');
-  process.exit(a.stato || b.stato);
+  const resti = controlloFineGiro(giro);
+  const via = togliCartellaTemporanea(giro, { conProcessi: false });
+  if (!via) resti.push(`non si riesce a togliere la cartella del giro: ${giro}`);
+  if (resti.length) console.log(`\nLE PROVE HANNO LASCIATO QUALCOSA (il giro è rosso):\n${resti.map((r) => `  ${r}`).join('\n')}`);
+  else console.log('Cartella temporanea: niente di nostro rimasto, nessun processo acceso.');
+  process.exit(a.stato || b.stato || (resti.length ? 1 : 0));
 }

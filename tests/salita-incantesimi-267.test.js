@@ -7,14 +7,14 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // Il file di prova è la copia dell'istantanea del 17/11 (tests/fixtures/dimitri-225/), lo stesso giorno della prova di Davide.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { installaDomFinto } from './dom-finto.js';
 import { datiReali } from './helpers.js';
 import { deserializzaPersonaggio, applicaLivello, serializza } from '../src/character.js';
 import { passiDelLivello, contoIncantesimiDelLivello } from '../src/avanzamento.js';
 import { leggiBozzaSalita, salvaBozzaSalita } from '../src/bozza-salita.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 installaDomFinto();
 globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -92,7 +92,7 @@ test('3. «INDIETRO» E RITORNO, ANCHE DOPO UN RICARICAMENTO: la bozza torna ugu
 });
 
 test('4. COSA VIENE SALVATO = COSA È ELENCATO: il file scritto ha esattamente gli incantesimi che il passo nomina', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mutant-267-'));
+  const dir = cartellaTemporanea('267');
   try {
     for (const scelte of [DUE, TRE]) {
       const v = voce(scelte);

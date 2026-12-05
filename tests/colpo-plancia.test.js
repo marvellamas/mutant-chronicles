@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { applicaColpo, testoColpo } from '../src/danno.js';
 import { vistaPlancia, testoConSessione } from '../src/tavolo.js';
@@ -13,6 +12,7 @@ import { nuovoScontro, aggiungiNemici, registraColpo, annullaUltimoColpo, valida
 import { deserializzaPersonaggio } from '../src/character.js';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const FILE = 'Torvald-Krane_liv6_2026-10-02.json';
@@ -51,7 +51,7 @@ test('scontro: un colpo a un nemico aggiorna PV e Stati, va nel registro e si an
   assert.throws(() => annullaUltimoColpo(scontro), /nessun colpo/);
 });
 
-const cartelle = ['personaggi', 'nemici', 'tavolo', 'scontri'].map((x) => mkdtempSync(join(tmpdir(), `mutant-colpo-${x}-`)));
+const cartelle = ['personaggi', 'nemici', 'tavolo', 'scontri'].map((x) => cartellaTemporanea(`colpo-${x}`));
 const [cPersonaggi, cNemici, cTavolo, cScontri] = cartelle;
 let server;
 let base;

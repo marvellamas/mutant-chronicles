@@ -3,17 +3,17 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // improbabile. Il secondo a scrivere, se aveva letto prima del primo, deve avere **409** e **non** sovrascrivere; poi, riletto, scrive.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { deserializzaPersonaggio, normalizza, serializza, nomeFileEsportazione } from '../src/character.js';
 import { idPersonaggio } from '../src/storico-personaggi.js';
 import { chiaveDaFile } from '../src/cartella.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const radice = mkdtempSync(join(tmpdir(), 'mutant-due-tablet-'));
+const radice = cartellaTemporanea('due-tablet');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 const A = 'd-tablet-A-1111', B = 'd-tablet-B-2222';
 let srvMaster, baseMaster, srvTablet, baseTablet;

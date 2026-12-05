@@ -3,11 +3,11 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, existsSync, rmSync, copyFileSync, utimesSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, existsSync, rmSync, copyFileSync, utimesSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const REPO = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const SCRIPT = join(REPO, 'distribuzione', 'aggiorna-da-zip.ps1');
@@ -69,7 +69,7 @@ test('elenco unico dei file locali: tutte le cartelle del server, avvisi, config
 });
 
 test('aggiornamento con tutte le cartelle locali: restano identiche, l’app si aggiorna, copia di sicurezza fatta', opz, () => {
-  const r = mkdtempSync(join(tmpdir(), 'mutant-zip-'));
+  const r = cartellaTemporanea('zip');
   const d = installazione(r);
   const prima = soloLocali(impronta(d));
   const e = esegui(sorgente(r), d, r);
@@ -96,7 +96,7 @@ test('aggiornamento con tutte le cartelle locali: restano identiche, l’app si 
 
 test('zip incompleto: non si tocca nulla, nemmeno la copia di sicurezza', opz, () => {
   for (const senza of ['server.mjs', 'tools/file-locali.json', 'src/app.js']) {
-    const r = mkdtempSync(join(tmpdir(), 'mutant-zip-'));
+    const r = cartellaTemporanea('zip');
     const d = installazione(r);
     const prima = impronta(d);
     const s = sorgente(r, { senza });
@@ -110,7 +110,7 @@ test('zip incompleto: non si tocca nulla, nemmeno la copia di sicurezza', opz, (
 });
 
 test('copie di sicurezza: si tengono le ultime 5', opz, () => {
-  const r = mkdtempSync(join(tmpdir(), 'mutant-zip-'));
+  const r = cartellaTemporanea('zip');
   const d = installazione(r);
   const dirB = join(d, 'backup-prima-aggiornamento');
   mkdirSync(dirB);
@@ -131,7 +131,7 @@ test('copie di sicurezza: si tengono le ultime 5', opz, () => {
 });
 
 test('installazione nuova (cartella vuota): l’app arriva, nessuna copia di sicurezza', opz, () => {
-  const r = mkdtempSync(join(tmpdir(), 'mutant-zip-'));
+  const r = cartellaTemporanea('zip');
   const d = join(r, 'mutant');
   const e = esegui(sorgente(r), d, r);
   assert.equal(e.status, 0, e.stdout + e.stderr);

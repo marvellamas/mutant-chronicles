@@ -8,13 +8,13 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 //  4. dopo la concessione lo strumento dice che manca ancora il passaggio vero (trovato dalla prova generale).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { normalizzaAvanzamento, conAvanzamentoTablet, SCADENZA_MS } from '../src/avanzamento-tablet.js';
 import { stradeDelLivello } from '../src/adeguamento-abilita.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const ora = 1_000_000_000_000;
@@ -58,7 +58,7 @@ test('normalizza: valori assurdi, mancanti o fuori dal monte si rifiutano', () =
 });
 
 // --- il server: solo memoria, nessun file ---
-const radice = mkdtempSync(join(tmpdir(), 'mutant-av215-'));
+const radice = cartellaTemporanea('av215');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srv, base;
 before(async () => {

@@ -3,13 +3,13 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { operazioniDaDiff, unisciGiornale, eAccodabile, tipoCampo } from '../src/giornale.js';
 import { aggiungiOperazioni } from '../src/rientro.js';
 import { proteggiPuntiEsperienza, proteggiBlocchiMaster } from '../src/correzioni-master.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 test('un cambio dei PX non genera nessuna operazione del giornale (la coda del tablet non li vede)', () => {
   const prima = { scelte: { puntiEsperienza: 100, nome: 'Aiko' }, sessione: { pvAttuali: 10 } };
@@ -57,7 +57,7 @@ test('proteggiPuntiEsperienza: il file che si scrive tiene i PX del disco', () =
 });
 
 // --- dal server vero ---
-const radice = mkdtempSync(join(tmpdir(), 'mutant-px-tablet-'));
+const radice = cartellaTemporanea('px-tablet');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srvMaster, baseMaster, srvTablet, baseTablet;
 before(async () => {

@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { controllaRemoto, modificaLocale, revisioneDaScrivere, differenzeSessione, testoScelta, indicatoreCollegamento, fileRemoto, impronta } from '../src/collegamento.js';
 import { testoConSessione } from '../src/tavolo.js';
@@ -13,6 +12,7 @@ import { deserializzaPersonaggio } from '../src/character.js';
 import { nuovoScontro, registraRiga, validaScontro } from '../src/scontro.js';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const FILE = 'Torvald-Krane_liv6_2026-10-02.json';
@@ -92,7 +92,7 @@ test('indicatore: assente senza server, verde o grigio con il server', async () 
 });
 
 // Con il server vero, su cartelle temporanee: le funzioni di src/ui/cartella.js usate dalla scheda
-const cartelle = ['personaggi', 'nemici', 'tavolo', 'scontri'].map((x) => mkdtempSync(join(tmpdir(), `mutant-p6-${x}-`)));
+const cartelle = ['personaggi', 'nemici', 'tavolo', 'scontri'].map((x) => cartellaTemporanea(`p6-${x}`));
 const [cPersonaggi, cNemici, cTavolo, cScontri] = cartelle;
 let server;
 let ui;

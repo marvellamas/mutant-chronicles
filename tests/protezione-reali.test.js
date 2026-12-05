@@ -6,18 +6,18 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, createWriteStream } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, mkdirSync, writeFileSync, rmSync, createWriteStream } from 'node:fs';
 import fs from 'node:fs';
 import { writeFile as scriviAsync, mkdir as creaAsync, rename as spostaAsync } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { argomentiSconosciuti, suggerisci, fermaSeSconosciuti, ARGOMENTI } from '../tools/argomenti.mjs';
 import { guardiaAutomatica } from '../tools/guardia-automatica.mjs';
 import { cartelleReali, controllaAvvioDiProva, eAvvioDiProva, installaGuardiaScrittura, ScritturaRifiutata } from '../tools/protezione-reali.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const RADICE = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
-const temp = mkdtempSync(join(tmpdir(), 'mutant-reali-'));
+const temp = cartellaTemporanea('reali');
 after(() => rmSync(temp, { recursive: true, force: true }));
 const lancia = (...a) => spawnSync(process.execPath, a, { cwd: RADICE, encoding: 'utf8', timeout: 20000, env: { ...process.env, MUTANT_CONFIG_DIR: join(temp, 'profilo') } });
 

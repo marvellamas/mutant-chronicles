@@ -4,11 +4,11 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { NOME_PROVVISORIO, fileProvvisorio, haNome, nomeFileLibero, chiavePersonaggio } from '../src/cartella.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const PG = 'pg-eeeeeeeeeeeeeeeeeeeeeeee';
 const ALTRO = 'pg-ffffffffffffffffffffffff';
@@ -29,7 +29,7 @@ test('il PG che prende il nome non tiene il provvisorio come proprio nome di fil
   assert.equal(nomeFileLibero({ pg: PG, scelte: { nome: 'Lucas' }, cartella: { file: 'personaggio_liv1_2026-10-04.json' } }, lista), 'Lucas');
 });
 
-const cartella = mkdtempSync(join(tmpdir(), 'mutant-provvisorio-'));
+const cartella = cartellaTemporanea('provvisorio');
 let server;
 let base;
 before(async () => {

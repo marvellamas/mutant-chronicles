@@ -4,10 +4,10 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { serveRiavvio, statoPrimaDelRiavvio, versioneDeiFile, testoRiavvioNonRiuscito, attendiAcceso, riavviaDopoAggiornamento } from '../tools/riavvia.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const VERSIONE = 'aaaa111122';
 
@@ -45,7 +45,7 @@ test('stato del server prima del riavvio: acceso, di Mutant, e con quale version
 });
 
 test('versione dei file: quella di versione.json dopo l’aggiornamento', () => {
-  const d = mkdtempSync(join(tmpdir(), 'mutant-riavvio-'));
+  const d = cartellaTemporanea('riavvio');
   writeFileSync(join(d, 'versione.json'), JSON.stringify({ versione: VERSIONE, data: '2026-10-13 10:00' }));
   assert.equal(versioneDeiFile(d), VERSIONE);
   writeFileSync(join(d, 'versione.json'), 'non json');
@@ -59,7 +59,7 @@ test('riavvio non riuscito: messaggio con che cosa fare e riga in avvisi/registr
   assert.match(testoRiavvioNonRiuscito('non si è spento'), /Chiudi la finestra nera di Mutant e riaprilo/);
   assert.match(testoRiavvioNonRiuscito(null), /^Aggiornato, ma non sono riuscito a riavviare Mutant\./);
   // il server non si spegne: niente avvio, messaggio e registro
-  const d = mkdtempSync(join(tmpdir(), 'mutant-riavvio-'));
+  const d = cartellaTemporanea('riavvio');
   mkdirSync(join(d, 'avvisi'), { recursive: true });
   writeFileSync(join(d, 'versione.json'), JSON.stringify({ versione: VERSIONE }));
   const righe = [];
@@ -79,7 +79,7 @@ test('riavvio non riuscito: messaggio con che cosa fare e riga in avvisi/registr
 });
 
 test('riavvio riuscito: spegne, riaccende con avvia-server.bat e aspetta che risponda', async () => {
-  const d = mkdtempSync(join(tmpdir(), 'mutant-riavvio-'));
+  const d = cartellaTemporanea('riavvio');
   writeFileSync(join(d, 'versione.json'), JSON.stringify({ versione: VERSIONE }));
   writeFileSync(join(d, 'avvia-server.bat'), '@echo off\n');
   const righe = [];
@@ -115,7 +115,7 @@ test('riavvio riuscito: spegne, riaccende con avvia-server.bat e aspetta che ris
 });
 
 test('niente è cambiato: nessuno spegnimento, nessun riavvio, il server resta acceso', async () => {
-  const d = mkdtempSync(join(tmpdir(), 'mutant-riavvio-'));
+  const d = cartellaTemporanea('riavvio');
   writeFileSync(join(d, 'versione.json'), JSON.stringify({ versione: VERSIONE }));
   let spegnimenti = 0;
   let avvii = 0;
@@ -129,7 +129,7 @@ test('niente è cambiato: nessuno spegnimento, nessun riavvio, il server resta a
 });
 
 test('server spento: non si accende da solo, e si dice come avviarlo', async () => {
-  const d = mkdtempSync(join(tmpdir(), 'mutant-riavvio-'));
+  const d = cartellaTemporanea('riavvio');
   writeFileSync(join(d, 'versione.json'), JSON.stringify({ versione: VERSIONE }));
   let avvii = 0;
   const righe = [];

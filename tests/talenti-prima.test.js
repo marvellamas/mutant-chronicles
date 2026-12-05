@@ -4,17 +4,17 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readdirSync, readFileSync, copyFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readdirSync, readFileSync, copyFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { datiReali } from './helpers.js';
 import { applica, pianoNota, applicaNota, righeNota } from '../tools/migra-talenti.mjs';
 import { talentiDiPrima, testoNota, talentiDiPrimaPerScheda } from '../src/talenti-prima.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const FIX = new URL('./fixtures/talenti-vecchi/', import.meta.url);
 const pg = readdirSync(FIX).filter((f) => f.endsWith('.json') && f !== 'attese.json');
-const radice = mkdtempSync(join(tmpdir(), 'mutant-nota-'));
+const radice = cartellaTemporanea('nota');
 const cartella = join(radice, 'personaggi');
 const salvataggi = join(radice, 'salvataggi');
 const leggi = (f) => JSON.parse(readFileSync(join(cartella, f), 'utf8'));

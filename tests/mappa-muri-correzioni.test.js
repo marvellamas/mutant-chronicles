@@ -5,8 +5,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { datiReali, copia } from './helpers.js';
@@ -18,6 +17,7 @@ import { annullaUltima } from '../src/mappa/annulla.js';
 import { vistaGiocatori } from '../src/mappa/vista.js';
 import { lineaDiTiro, ostacoliVista } from '../src/mappa/visuale.js';
 import { validaDati } from '../src/validate.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const scena = (extra = {}) => ({ ...nuovaScena({ id: 'chiesa', nome: 'Chiesa', colonne: 12, righe: 8, nebbia: 'scoperta', dati }), revisione: 1, ...extra });
@@ -189,7 +189,7 @@ test('validatore: data/mappa.json → muri_linee.raddrizza e aspetto', () => {
 });
 
 // salvataggio e schermo dei giocatori, su cartelle temporanee e porta casuale
-const radice = mkdtempSync(join(tmpdir(), 'mutant-muri-'));
+const radice = cartellaTemporanea('muri');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe'].map((k) => [k, join(radice, k)]));
 let server, base;
 before(async () => {

@@ -3,13 +3,13 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { permessoSalita, livelloConsentito, sfasamento, concessioniLivello, controllaLivelloDaTablet, scelteDelLivello } from '../src/livello-px.js';
 import { aggiungiCorrezione, nuovaCorrezione, annullaCorrezione } from '../src/correzioni-master.js';
 import { livelloDaPx } from '../src/px-partita.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const p = JSON.parse(readFileSync(new URL('../data/px_partita.json', import.meta.url), 'utf8'));
 const concessione = (livello, motivo = 'recupero di una partita') => nuovaCorrezione({ chiave: 'livello', etichetta: `Passaggio al livello ${livello}`, tipo: 'concessione', motivo, livello });
@@ -79,7 +79,7 @@ test('controllaLivelloDaTablet: sale solo fino al livello dei PX del disco; scen
 });
 
 // --- dal server vero ---
-const radice = mkdtempSync(join(tmpdir(), 'mutant-a187-'));
+const radice = cartellaTemporanea('a187');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srvMaster, baseMaster, srvTablet, baseTablet;
 before(async () => {

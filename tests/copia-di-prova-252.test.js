@@ -1,7 +1,7 @@
 import '../tools/guardia-subito.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os';
 const ALTROVE = { temp: join(tmpdir(), 'mutant-temp-di-un-altro-252') };
 import { cartellaConPersonaggiDi, copiaDiProvaDi, dichiaraCopiaDiProva, MARCATORE_COPIA, cartelleReali, cartellaRealeDi } from '../tools/protezione-reali.mjs';
 import { statoDaRuolo, fasciaDaMostrare } from '../src/copia-di-lavoro.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 // Lotto 252, parte C — **la copia scrivibile dei sette, senza spegnere la protezione.**
 //
@@ -18,7 +19,7 @@ import { statoDaRuolo, fasciaDaMostrare } from '../src/copia-di-lavoro.js';
 // create dalla prova». Il criterio del lotto 161 proibiva proprio la prova che serve — provare una procedura sui sette
 // veri, su una copia. Adesso una cartella può **dichiararsi** copia di prova con un file dentro, e dentro una cartella
 // così si scrive. Quello che non cambia: le cartelle vere non si sbloccano con un file.
-const fuori = () => mkdtempSync(join(tmpdir(), 'mutant-copia-252-'));
+const fuori = () => cartellaTemporanea('copia-252');
 const conPg = (dir) => {
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'TIZIO_liv1_2026-01-01.json'), JSON.stringify({ formato: 'mutant-personaggio', scelte: { nome: 'Tizio' } }));

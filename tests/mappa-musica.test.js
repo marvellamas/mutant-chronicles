@@ -4,17 +4,17 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { fileMusicaValido, musicaDi, urlMusica } from '../src/mappa/audio.js';
 import { nuovaBozza, cambiaBozza, validaBozza, iniziaBozza } from '../src/preparazione.js';
 import { cambiaMusica, validaScontro, chiudi } from '../src/scontro.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const radice = mkdtempSync(join(tmpdir(), 'mutant-musica-'));
+const radice = cartellaTemporanea('musica');
 const musica = join(radice, 'musica');
 let server;
 let base;

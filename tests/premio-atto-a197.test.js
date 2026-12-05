@@ -4,12 +4,12 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { premiDoppi, nuoviPremiDoppi, premioBloccato, rettificaPremio, haPremio, premioGiaDato, componentiGiocatore } from '../src/px-partita.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const p = dati.px_partita;
@@ -75,7 +75,7 @@ test('l’assente prende il premio dell’Atto (è dell’Atto, non della partit
 });
 
 // ---- il server: il blocco vale anche da un’altra partita ------------------------------------------------------------
-const radice = mkdtempSync(join(tmpdir(), 'mutant-premio-'));
+const radice = cartellaTemporanea('premio');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srv, base;
 before(async () => {

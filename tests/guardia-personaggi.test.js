@@ -18,6 +18,7 @@ import { guardiaAutomatica } from '../tools/guardia-automatica.mjs';
 import { controllaSeSbagliata } from '../tools/ripara-installazione.mjs';
 import { homedir } from 'node:os';
 import { attendiServer } from './attesa-server.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
 const FIX = join(REPO, 'tests', 'fixtures', 'talenti-vecchi');
@@ -56,7 +57,7 @@ test('la cartella si riconosce dal contenuto, non dal nome; fuori dalle cartelle
   assert.equal(inCartellaDiProva(join(zip, 'personaggi', PG[0])), false);
   assert.equal(cartellaConPersonaggiDi(join(zip, 'px', 'px.json')), zip, 'tutta la cartella dei dati, non solo personaggi/');
   // una cartella con file .json che non sono personaggi non è protetta
-  const altri = mkdtempSync(join(tempProve(), 'mutant-altri-'));
+  const altri = cartellaTemporanea('altri', { dentro: tempProve() });
   assert.equal(cartellaConPersonaggiDi(join(altri, 'x.json')), null);
   rmSync(altri, { recursive: true, force: true });
 });
@@ -86,7 +87,7 @@ test('in una prova ogni scrittura nella cartella con personaggi è rifiutata, la
 });
 
 test('le cartelle nate nella prova (mkdtemp) restano scrivibili, anche con personaggi finti; il registro no', () => {
-  const mia = mkdtempSync(join(tempProve(), 'mutant-mia-'));
+  const mia = cartellaTemporanea('mia', { dentro: tempProve() });
   assert.equal(readdirSync(mia).length, 0, 'dentro la cartella non si aggiunge niente');
   for (const f of PG) writeFileSync(join(mia, f), readFileSync(join(FIX, f)));
   writeFileSync(join(mia, PG[0]), readFileSync(join(FIX, PG[1])));
@@ -126,14 +127,14 @@ console.log(JSON.stringify(installazioniMutant(process.argv[1], { radici: [[proc
   assert.equal(JSON.parse(fuoriProva).length, 1, 'fuori da una prova la ricerca è quella di sempre');
   // la strada di tests/impostazioni.test.js: un'installazione nuova (senza personaggi) in una prova, con la cartella
   // dell'utente vera, non «trova i personaggi in un'altra installazione» (sul portatile: il repo e Zip_davide)
-  const vuota = mkdtempSync(join(tempProve(), 'mutant-installazione-vuota-'));
+  const vuota = cartellaTemporanea('installazione-vuota', { dentro: tempProve() });
   assert.equal(controllaSeSbagliata(vuota, { home: homedir() }), null);
   rmSync(vuota, { recursive: true, force: true });
 });
 
 test('un server di prova con --cartella= sulla cartella con personaggi: legge, non scrive', async () => {
   const prima = impronta(zip);
-  const profilo = mkdtempSync(join(tempProve(), 'mutant-prof-srv-'));
+  const profilo = cartellaTemporanea('prof-srv', { dentro: tempProve() });
   const porta = 3700 + Math.floor(Math.random() * 200);
   // lotto 185: stdout e stderr aperti, così se il server esce il rosso dice perché
   const p = spawn(process.execPath, [join(REPO, 'server.mjs'), `--porta=${porta}`, '--solo-locale', '--senza-avvisi', `--cartella=${join(zip, 'personaggi')}`], { env: { ...process.env, MUTANT_CONFIG_DIR: profilo }, stdio: ['ignore', 'pipe', 'pipe'] });

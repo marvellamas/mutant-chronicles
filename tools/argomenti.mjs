@@ -83,6 +83,7 @@ export const ARGOMENTI = {
   'prezzi-prima-dopo.mjs': ['da'],
   'istantanea.mjs': ['cartella', 'dove', 'tieni', 'stato', 'elenco'],
   'prove.mjs': ['concorrenza', 'solo'],
+  'pulisci-prove.mjs': ['conferma', 'prova'],
   'ricognizione-manuali.mjs': ['drive', 'testi'],
   'lotto_189_edizioni.mjs': ['file', 'scrivi'],
   'edizioni-dati.mjs': [],

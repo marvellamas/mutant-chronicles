@@ -15,12 +15,12 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // Le prove che devono restare rosse: se l'E&L cambia su Drive e il controllo di inizio sessione non lo dice.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync, mkdtempSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { registro, testoManuale, improntaTesto } from '../tools/manuali.mjs';
 import { referto, letturaScambio, righeDaLeggere, blocchiDelTesto } from '../tools/ricognizione-manuali.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const reg = registro();
 const EL = reg.scambio.find((v) => v.id === 'e-l');
@@ -100,7 +100,7 @@ test('blocchiDelTesto riconosce i titoli dell\'E&L, con e senza numero', () => {
 });
 
 test('dalla riga di comando, il controllo di inizio sessione dice che l\'E&L è cambiato (e con tutto uguale non lo dice)', () => {
-  const cartella = mkdtempSync(join(tmpdir(), 'mutant-ricognizione-'));
+  const cartella = cartellaTemporanea('ricognizione');
   const lancia = (cambia) => {
     const f = join(cartella, 'drive.json');
     writeFileSync(f, JSON.stringify({ files: drive(cambia) }));

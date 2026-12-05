@@ -5,8 +5,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
@@ -16,9 +15,10 @@ import { nuovoScontro, aggiungiNemici, registraTiro, chiudi, diTurno, ordineIniz
 import { serializza } from '../src/character.js';
 import { rifiutoAiuto, assegnaAiuto, ruoloValido, ruoloDopoScontro, eAiuto, pgDaMuovere, INTESTAZIONE } from '../src/mappa/aiuto-master.js';
 import { MISHIMA_AGENTE } from './personaggi.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const radice = mkdtempSync(join(tmpdir(), 'mutant-aiuto-'));
+const radice = cartellaTemporanea('aiuto');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe'].map((k) => [k, join(radice, k)]));
 let server, base, scenaIniziale, scontroIniziale;
 const SCENA = join(radice, 'scene', 'cripta.json');

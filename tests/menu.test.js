@@ -4,13 +4,14 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync, mkdirSync, writeFileSync, existsSync, cpSync, copyFileSync, readdirSync } from 'node:fs';
-import { tmpdir, hostname } from 'node:os';
+import { readFileSync, rmSync, mkdirSync, writeFileSync, existsSync, cpSync, copyFileSync, readdirSync } from 'node:fs';
+import { hostname } from 'node:os';
 import { join } from 'node:path';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const REPO = new URL('..', import.meta.url);
 const leggi = (p) => readFileSync(new URL(p, REPO), 'utf8');
-const profilo = mkdtempSync(join(tmpdir(), 'mutant-profilo-'));
+const profilo = cartellaTemporanea('profilo');
 process.env.MUTANT_CONFIG_DIR = profilo; // mai il profilo vero di chi lancia i test
 
 const { VOCI, TASTI, righeMenu, ascii, testoStatoTalenti } = await import('../tools/menu.mjs');
@@ -60,7 +61,7 @@ test('il menu: righe in italiano, senza lettere accentate, con lo stato dei Tale
 });
 
 test('il ruolo del PC sta nel profilo e sopravvive a un aggiornamento simulato', () => {
-  const radice = mkdtempSync(join(tmpdir(), 'mutant-app-'));
+  const radice = cartellaTemporanea('app');
   writeFileSync(join(radice, 'server.mjs'), 'vecchio');
   assert.equal(leggiRuolo(radice).ruolo, null);
   scriviRuolo(radice, 'prova');
@@ -72,7 +73,7 @@ test('il ruolo del PC sta nel profilo e sopravvive a un aggiornamento simulato',
   // la stessa cartella scritta in un altro modo (maiuscole, barra finale) è la stessa installazione
   assert.equal(leggiRuolo(`${radice.toUpperCase()}\\`).ruolo, 'prova');
   // un'altra installazione dello stesso profilo ha il suo ruolo
-  const altra = mkdtempSync(join(tmpdir(), 'mutant-app-'));
+  const altra = cartellaTemporanea('app');
   assert.equal(leggiRuolo(altra).ruolo, null);
   scriviRuolo(altra, 'originale');
   assert.equal(leggiRuolo(radice).ruolo, 'prova');
@@ -96,7 +97,7 @@ test('la fascia: copia di prova con il nome vero del PC; sul PC del Direttore ni
 });
 
 test('dal server: /api/ping dice copia di prova con il nome del PC, solo con il ruolo scelto', async () => {
-  const radice = mkdtempSync(join(tmpdir(), 'mutant-ping-'));
+  const radice = cartellaTemporanea('ping');
   for (const c of ['personaggi', 'tavolo', 'scontri', 'nemici', 'scene', 'mappe', 'px']) mkdirSync(join(radice, c));
   const srv = creaServer({ radice, cartella: join(radice, 'personaggi'), tavolo: join(radice, 'tavolo'), scontri: join(radice, 'scontri'), nemici: join(radice, 'nemici'), scene: join(radice, 'scene'), mappe: join(radice, 'mappe'), px: join(radice, 'px'), eMaster: () => true });
   await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
@@ -133,7 +134,7 @@ test('«Aggiorna» dice in chiaro che cosa è cambiato, o che era già aggiornat
   const dopo = { versione: 'bbb222', data: '2026-10-25 14:01', titolo: 'Talenti nuovi' };
   assert.equal(testoEsito(prima, dopo), 'Aggiornato: prima eri alla versione del 22/10, ora sei a quella del 25/10 (Talenti nuovi).');
   assert.equal(testoEsito(dopo, dopo), 'Era gia\' aggiornato: sei alla versione del 25/10 (Talenti nuovi). Non e\' cambiato niente.');
-  const radice = mkdtempSync(join(tmpdir(), 'mutant-agg-'));
+  const radice = cartellaTemporanea('agg');
   writeFileSync(join(radice, 'versione.json'), JSON.stringify({ versione: 'aaa111', data: '2026-10-22 10:00' }));
   annotaPrima(radice);
   writeFileSync(join(radice, 'versione.json'), JSON.stringify({ versione: 'bbb222', data: '2026-10-25 14:01' }));
@@ -161,7 +162,7 @@ test('«Aggiorna» dice in chiaro che cosa è cambiato, o che era già aggiornat
 });
 
 test('le voci che cambiano i personaggi: niente senza SI; con SI il passaggio e il ritorno indietro', async () => {
-  const radice = mkdtempSync(join(tmpdir(), 'mutant-voci-'));
+  const radice = cartellaTemporanea('voci');
   mkdirSync(join(radice, 'personaggi'));
   const fix = new URL('./fixtures/talenti-vecchi/', import.meta.url);
   const pg = readdirSync(fix).filter((f) => f.endsWith('.json') && f !== 'attese.json');

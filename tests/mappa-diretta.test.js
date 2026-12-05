@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
@@ -13,6 +12,7 @@ import { nuovaScena, validaScena } from '../src/mappa/scena.js';
 import { daBase64, inBase64, rettangolo, cella } from '../src/mappa/celle.js';
 import { areaRaggiungibile, celleArea, fasceRimaste, percorso } from '../src/mappa/area.js';
 import { statoDiretta, validaDiretta, direttaPerGiocatori, celleDellaDiretta, zocDellaDiretta, trattiPercorso, visibileAiGiocatori } from '../src/mappa/diretta.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const C = 12, R = 8;
@@ -110,7 +110,7 @@ test('filtro: token nascosto o sotto la nebbia, altra scena, interruttori del ma
 });
 
 // ── server ──
-const radice = mkdtempSync(join(tmpdir(), 'mutant-diretta-'));
+const radice = cartellaTemporanea('diretta');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe'].map((k) => [k, join(radice, k)]));
 let server, base;
 before(async () => {

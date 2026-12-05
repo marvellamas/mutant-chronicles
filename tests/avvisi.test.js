@@ -4,14 +4,14 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { configurazione, messaggio, daMandare, avvisa, inviaNtfy, dataOra, INTERVALLO_AVVIO_MS } from '../tools/avvisi.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const T0 = new Date('2026-10-08T19:05:00Z');
 const radice = (conf, versione = '32fef0e927') => {
-  const r = mkdtempSync(join(tmpdir(), 'mutant-avvisi-'));
+  const r = cartellaTemporanea('avvisi');
   // 25/10/2026: la configurazione degli avvisi sta nel profilo dell'utente (tools/config-avvisi.mjs): ogni radice di prova ne ha uno suo
   process.env.MUTANT_CONFIG_DIR = join(r, 'profilo');
   writeFileSync(join(r, 'versione.json'), JSON.stringify({ versione, data: '2026-10-08 21:00' }));

@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readdirSync, readFileSync, copyFileSync, existsSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readdirSync, readFileSync, copyFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { datiReali } from './helpers.js';
 import { rapporto, applica, ripristina, zipDelPassaggio } from '../tools/migra-talenti.mjs';
@@ -13,11 +12,12 @@ import { pianoMigrazione } from '../src/migrazione-talenti.js';
 import { controllaTalentiDaTablet } from '../src/talenti-tablet.js';
 import { postiTalenti, applicaSceltaTalento, scelteSuccessive, applicaSceltaSuccessiva } from '../src/avanzamento.js';
 import { creaServer } from '../server.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const FIX = new URL('./fixtures/talenti-vecchi/', import.meta.url);
 const pg = readdirSync(FIX).filter((f) => f.endsWith('.json') && f !== 'attese.json');
-const radice = mkdtempSync(join(tmpdir(), 'mutant-talenti-'));
+const radice = cartellaTemporanea('talenti');
 const cartella = join(radice, 'personaggi');
 const salvataggi = join(radice, 'salvataggi');
 const leggi = (f) => readFileSync(join(cartella, f), 'utf8');

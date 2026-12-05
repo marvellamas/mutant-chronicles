@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync, utimesSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -14,11 +13,12 @@ import {
   ripristina, contenutoSalvataggio,
 } from '../tools/ripristina.mjs';
 import { creaZip, cartelleDi } from '../tools/salva-sessione.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
 const radici = [];
 after(() => radici.forEach((r) => rmSync(r, { recursive: true, force: true })));
-const tmp = () => { const r = mkdtempSync(join(tmpdir(), 'mutant-scelta-')); radici.push(r); return r; };
+const tmp = () => { const r = cartellaTemporanea('scelta'); radici.push(r); return r; };
 const spento = async () => false;
 
 /** Uno zip di salvataggio con il contenuto indicato: { 'personaggi/aiko.json': '{}' , … } */

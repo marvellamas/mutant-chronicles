@@ -4,9 +4,8 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs';
+import { rmSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { datiReali } from './helpers.js';
 import { creaServer } from '../server.mjs';
 import { validaScontro, ordineIniziativa, diTurno } from '../src/scontro.js';
@@ -14,6 +13,7 @@ import { profiloNemico, scelteCreatura } from '../src/crea-nemico.js';
 import {
   nuovaBozza, validaBozza, aggiungiVoce, cambiaVoce, togliVoce, cambiaBozza, duplicaBozza, eliminaBozza, iniziaBozza, pgDellaBozza, STATO_BOZZA,
 } from '../src/preparazione.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const T0 = new Date(2026, 9, 3, 21, 30, 0);
@@ -76,9 +76,9 @@ test('«Inizia»: scontro aperto con PG e nemici, Round 1, note e registro; l’
 });
 
 // --- server: bozze in scontri/ -------------------------------------------------------------------------------
-const scontri = mkdtempSync(join(tmpdir(), 'mutant-bozze-'));
-const cartella = mkdtempSync(join(tmpdir(), 'mutant-personaggi-'));
-const tavolo = mkdtempSync(join(tmpdir(), 'mutant-tavolo-'));
+const scontri = cartellaTemporanea('bozze');
+const cartella = cartellaTemporanea('personaggi');
+const tavolo = cartellaTemporanea('tavolo');
 let server;
 let base;
 before(async () => {

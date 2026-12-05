@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { vistaPlancia } from '../src/tavolo.js';
 import { calcolaScheda } from '../src/calc.js';
@@ -13,6 +12,7 @@ import { deserializzaPersonaggio, normalizza } from '../src/character.js';
 import { massimiSessione, allineaSessione } from '../src/sessione.js';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 // i personaggi d'esempio del repo (esempi/, tools/genera_esempi.mjs): a distanza, corpo a corpo, Taumaturgo, cibernetica
@@ -66,8 +66,8 @@ test('plancia: la sessione del file cambia i valori effettivi (PV, Ferita, Stati
   assert.ok(v.difese.valore < base.difese.valore);
 });
 
-const tavolo = mkdtempSync(join(tmpdir(), 'mutant-tavolo-'));
-const cartella = mkdtempSync(join(tmpdir(), 'mutant-personaggi-'));
+const tavolo = cartellaTemporanea('tavolo');
+const cartella = cartellaTemporanea('personaggi');
 let server;
 let base;
 before(async () => {

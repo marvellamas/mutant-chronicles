@@ -8,19 +8,19 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { statoLocali, svuotate, copiaDiSicurezza, rimettiCopia, elencoLocali, testoSvuotate, scriviStatoPrima, leggiStatoPrima } from '../tools/dati-locali.mjs';
 import { leggiZip } from '../tools/salva-sessione.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
 const ELENCO = JSON.parse(readFileSync(join(REPO, 'tools', 'file-locali.json'), 'utf8'));
 const radici = [];
 after(() => radici.forEach((r) => rmSync(r, { recursive: true, force: true })));
-const tmp = () => { const r = mkdtempSync(join(tmpdir(), 'mutant-spariti-')); radici.push(r); return r; };
+const tmp = () => { const r = cartellaTemporanea('spariti'); radici.push(r); return r; };
 const scrivi = (p, t) => { mkdirSync(join(p, '..'), { recursive: true }); writeFileSync(p, t); };
 const conta = (d) => (existsSync(d) ? readdirSync(d, { recursive: true }).filter((n) => statSync(join(d, n)).isFile()).length : -1);
 

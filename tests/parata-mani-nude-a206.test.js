@@ -5,8 +5,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { calcolaScheda, validaLivello } from '../src/calc.js';
 import { nuoveScelte } from '../src/character.js';
@@ -15,6 +14,7 @@ import { effettiTalenti } from '../src/talenti.js';
 import { pianoParata, applicaParata, rapporto, VECCHIO, NUOVO } from '../tools/migra-parata.mjs';
 import { datiReali } from './helpers.js';
 import { tiro } from './personaggi.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const N = 'Addestramento al Combattimento Senz’Armi';
@@ -110,7 +110,7 @@ test('migrazione: applicaParata riscrive solo il nome, su una copia; il resto de
 });
 
 test('migrazione: il rapporto legge una cartella senza scriverla; lo strumento rifiuta le cartelle vere', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'parata-'));
+  const dir = cartellaTemporanea('parata');
   try {
     writeFileSync(join(dir, 'a.json'), JSON.stringify(pg(VECCHIO)));
     writeFileSync(join(dir, 'b.json'), JSON.stringify({ ...pg(NUOVO), pg: 'p2', scelte: { nome: 'Y' } }));

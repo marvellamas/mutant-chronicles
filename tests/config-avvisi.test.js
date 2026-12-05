@@ -7,21 +7,21 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   cartellaProfilo, percorsoProfilo, leggiConfigAvvisi, scriviConfigAvvisi, assicuraConfigAvvisi, FILE_LEGACY,
 } from '../tools/config-avvisi.mjs';
 import { avvisa } from '../tools/avvisi.mjs';
 import { statoImpostazioni, salvaAvvisi } from '../tools/impostazioni.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const T0 = new Date('2026-10-25T09:00:00Z');
 const CONF = { attivo: true, ntfy_argomento: 'mutant-bwx2nydllq122yww', nome_pc: 'PC di Davide' };
 
 /** Un PC di prova: una cartella dell'app (con l'esempio tracciato) e un profilo suo, mai quello vero. */
 function pc() {
-  const base = mkdtempSync(join(tmpdir(), 'mutant-cfg-'));
+  const base = cartellaTemporanea('cfg');
   const app = join(base, 'mutant');
   mkdirSync(join(app, 'avvisi'), { recursive: true });
   writeFileSync(join(app, 'avvisi', 'avvisi.esempio.json'), JSON.stringify({ attivo: true, ntfy_argomento: 'mutant-bwx2nydllq122yww' }));

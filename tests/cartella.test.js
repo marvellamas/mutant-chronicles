@@ -5,16 +5,16 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer, NOME_FILE } from '../server.mjs';
 import { chiaveDaFile, chiavePersonaggio, ultimiPerPersonaggio, confronta, elencoUnito } from '../src/cartella.js';
 import { deserializzaPersonaggio, normalizza, serializza, nomeFileEsportazione } from '../src/character.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const cartella = mkdtempSync(join(tmpdir(), 'mutant-personaggi-'));
+const cartella = cartellaTemporanea('personaggi');
 let server;
 let base;
 before(async () => {

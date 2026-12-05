@@ -17,12 +17,12 @@
 //
 // Senza un browser sul PC non si finge: chi usa questo modulo salta il test e **lo dichiara nel nome**, come il 223.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync, mkdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { setTimeout as dormi } from 'node:timers/promises';
 import { creaServer } from '../server.mjs';
 import { attendiServer } from './attesa-server.js';
+import { cartellaTemporanea, seguiProcesso, togliCartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const CANDIDATI = [
   process.env.MUTANT_BROWSER,
@@ -38,8 +38,35 @@ const CANDIDATI = [
 export const BROWSER = CANDIDATI.find((p) => existsSync(p)) ?? null;
 export const SENZA_BROWSER = 'SALTATO — nessun browser (Edge/Chrome) trovato: i clic nella pagina vera NON sono verificati (MUTANT_BROWSER=<percorso> per indicarlo)';
 
+/** Quanto si aspetta una risposta del browser prima di dire dove ci si è fermati (lotto 278). */
+export const LIMITE_RISPOSTA = 45000;
+
+/**
+ * Avvia il browser senza finestra su un profilo dentro `base`, con la sua cartella temporanea lì dentro (Edge ne
+ * lascia di sue: `scoped_dir`, `Importer`), e torna l'indirizzo della pagina. La porta la sceglie il browser e si
+ * legge dal profilo: una porta a caso poteva essere quella di un browser già aperto.
+ */
+export async function avviaBrowser(base, { larghezza = 820, altezza = 1180 } = {}) {
+  const profilo = join(base, 'profilo');
+  const temp = join(base, 't');
+  mkdirSync(temp, { recursive: true });
+  // da Edge 157 il processo esce con 0 e lascia dietro di sé il browser vero: non si passa all'attesa (lotto 233) e
+  // per chiuderlo non basta `kill` (lotto 278: `Browser.close`, e chi nomina il profilo si chiude con la cartella)
+  const figlio = seguiProcesso(spawn(BROWSER, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profilo}`,
+    `--window-size=${larghezza},${altezza}`, '--disable-extensions', '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars', 'about:blank'],
+  { stdio: 'ignore', windowsHide: true, env: { ...process.env, TEMP: temp, TMP: temp, TMPDIR: temp } }));
+  const pagina = await attendiServer(async () => {
+    try {
+      const porta = Number(readFileSync(join(profilo, 'DevToolsActivePort'), 'utf8').split('\n')[0]);
+      const r = await fetch(`http://127.0.0.1:${porta}/json`);
+      return (await r.json()).find((x) => x.type === 'page') ?? null;
+    } catch { return null; }
+  }, { ms: 30000, cosa: 'il browser' });
+  return { figlio, url: pagina.webSocketDebuggerUrl };
+}
+
 /** Un client minimo del protocollo di Chrome, con la raccolta degli errori della pagina. */
-function cdp(url) {
+export function cdp(url, { limite = LIMITE_RISPOSTA } = {}) {
   const ws = new WebSocket(url);
   let id = 0;
   const attese = new Map();
@@ -47,7 +74,8 @@ function cdp(url) {
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data);
     if (m.id && attese.has(m.id)) {
-      const { ok, no } = attese.get(m.id);
+      const { ok, no, orologio } = attese.get(m.id);
+      clearTimeout(orologio);
       attese.delete(m.id);
       return m.error ? no(new Error(m.error.message)) : ok(m.result);
     }
@@ -64,7 +92,16 @@ function cdp(url) {
     }
   };
   const pronto = new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error('WebSocket del browser non aperto')); });
-  const manda = (method, params = {}) => new Promise((ok, no) => { const n = ++id; attese.set(n, { ok, no }); ws.send(JSON.stringify({ id: n, method, params })); });
+  // nessuna attesa senza fine (lotto 278): una risposta che non arriva, o il browser che si chiude, è un errore che
+  // dice quale comando aspettava
+  const cosa = (method, params) => `${method}${params.expression ? ` «${String(params.expression).replace(/\s+/g, ' ').slice(0, 160)}»` : ''}`;
+  ws.onclose = () => { for (const [n, a] of attese) { clearTimeout(a.orologio); a.no(new Error(`il browser si è chiuso mentre aspettava ${a.cosa}`)); attese.delete(n); } };
+  const manda = (method, params = {}) => new Promise((ok, no) => {
+    const n = ++id;
+    const orologio = setTimeout(() => { attese.delete(n); no(new Error(`il browser non ha risposto in ${limite / 1000} s a ${cosa(method, params)}`)); }, limite);
+    attese.set(n, { ok, no, orologio, cosa: cosa(method, params) });
+    ws.send(JSON.stringify({ id: n, method, params }));
+  });
   const valuta = async (espressione) => {
     const r = await manda('Runtime.evaluate', { expression: `(async () => { ${espressione} })()`, awaitPromise: true, returnByValue: true });
     if (r.exceptionDetails) throw new Error(`nella pagina: ${r.exceptionDetails.exception?.description ?? r.exceptionDetails.text}`);
@@ -81,20 +118,17 @@ function cdp(url) {
  */
 export async function apriApp({ cartella, cartelle = {}, eMaster = () => false, larghezza = 820, altezza = 1180 } = {}) {
   if (!BROWSER) throw new Error('nessun browser: chi chiama deve controllare BROWSER e saltare');
-  const base = mkdtempSync(join(tmpdir(), 'mutant-browser-250-'));
+  const base = cartellaTemporanea('browser', { conProcessi: true });
   const srv = creaServer({ cartella, ...cartelle, eMaster });
   await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
   const porta = srv.address().port;
   const url = `http://127.0.0.1:${porta}/`;
-  const portaCdp = 9300 + Math.floor(Math.random() * 600);
-  const figlio = spawn(BROWSER, [`--headless=new`, `--remote-debugging-port=${portaCdp}`, `--user-data-dir=${join(base, 'profilo')}`,
-    `--window-size=${larghezza},${altezza}`, '--disable-extensions', '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars', 'about:blank'],
-  { stdio: 'ignore', windowsHide: true });
-  // da Edge 157 il processo esce con 0 e lascia dietro di sé il browser vero: non si passa `figlio` all'attesa (lotto 233)
-  const pagina = await attendiServer(async () => {
-    try { const r = await fetch(`http://127.0.0.1:${portaCdp}/json`); return (await r.json()).find((x) => x.type === 'page') ?? null; } catch { return null; }
-  }, { ms: 30000, cosa: 'il browser' });
-  const s = cdp(pagina.webSocketDebuggerUrl);
+  const spegni = async () => { srv.closeAllConnections?.(); await new Promise((ok) => srv.close(ok)); };
+  // se il browser non parte, il server si spegne lo stesso: acceso terrebbe vivo il processo per sempre
+  let avviato;
+  try { avviato = await avviaBrowser(base, { larghezza, altezza }); } catch (e) { await spegni(); togliCartellaTemporanea(base); throw e; }
+  const { figlio } = avviato;
+  const s = cdp(avviato.url);
   await s.pronto;
   await s.manda('Runtime.enable');
   await s.manda('Emulation.setDeviceMetricsOverride', { width: larghezza, height: altezza, deviceScaleFactor: 1, mobile: false });
@@ -122,18 +156,24 @@ export async function apriApp({ cartella, cartelle = {}, eMaster = () => false, 
       return { stato: r.status, corpo: await r.json().catch(() => null) };
     },
     chiudi: async () => {
-      try { s.chiudi(); } catch { /* il browser sta già chiudendo */ }
+      // prima il browser vero, poi il server, poi la cartella: chi la tiene aperta si chiude prima di cancellare
+      await chiudiBrowser(s);
       figlio.kill();
-      await new Promise((ok) => srv.close(ok));
-      await dormi(300);
-      try { rmSync(base, { recursive: true, force: true }); } catch { /* il profilo del browser può restare bloccato un attimo */ }
+      await spegni();
+      togliCartellaTemporanea(base);
     },
   };
 }
 
+/** Chiede al browser di chiudersi (al massimo 3 s) e chiude il collegamento. */
+export async function chiudiBrowser(s) {
+  try { await Promise.race([s.manda('Browser.close'), dormi(3000, null, { ref: false })]); } catch { /* si è già chiuso */ }
+  try { s.chiudi(); } catch { /* il browser sta già chiudendo */ }
+}
+
 /** Una cartella di prova vuota, con le sottocartelle del server. */
-export function cartelleDiProva(prefisso = 'mutant-prova-250-') {
-  const base = mkdtempSync(join(tmpdir(), prefisso));
+export function cartelleDiProva(nome = '') {
+  const base = cartellaTemporanea(nome);
   const cartella = join(base, 'personaggi');
   mkdirSync(cartella, { recursive: true });
   const cartelle = Object.fromEntries(['tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px', 'galleria', 'musica']

@@ -3,14 +3,14 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // dopo una serata andata storta, e prima di oggi `elencoSalvataggi` non la conosceva (la prova generale l'ha trovato).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { elencoSalvataggi, TIPI } from '../tools/ripristina.mjs';
 import { PREFISSO, nomeZip } from '../tools/adegua-abilita.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 test('il prefisso della copia dell\'adeguamento è quello che Ripristina riconosce', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'rip215-'));
+  const dir = cartellaTemporanea('rip215');
   const sal = join(dir, 'salvataggi'); mkdirSync(sal);
   const nome = nomeZip(new Date(2026, 10, 17, 21, 5, 0));
   assert.ok(nome.startsWith(PREFISSO));
@@ -25,7 +25,7 @@ test('il prefisso della copia dell\'adeguamento è quello che Ripristina riconos
 });
 
 test('MUTANTE: un file zip con un altro nome non entra nell\'elenco (il riconoscimento non è «qualunque zip»)', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'rip215-'));
+  const dir = cartellaTemporanea('rip215');
   const sal = join(dir, 'salvataggi'); mkdirSync(sal);
   writeFileSync(join(sal, 'qualcosa-altro_2026-11-17.zip'), 'x');
   assert.equal(elencoSalvataggi({ salvataggi: sal, autosave: join(dir, 'autosave') }).length, 0);

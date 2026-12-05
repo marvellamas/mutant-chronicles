@@ -14,8 +14,7 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 //  4–7. uno dei quattro blocchi del punto B smette di fermare.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, readdirSync, mkdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { datiReali, copia } from './helpers.js';
 import { deserializzaPersonaggio, applicaLivello } from '../src/character.js';
@@ -25,6 +24,7 @@ import { avvisoIncantesimo, contoDaScheda } from '../src/quote-incantesimi.js';
 import { controllaTalentiDaTablet } from '../src/talenti-tablet.js';
 import { controllaTiriDaTablet } from '../src/tiri-avanzamento.js';
 import { creaServer } from '../server.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const FILE_DIMITRI = new URL('./fixtures/dimitri-225/Dimitri-Orlav_liv7_2026-11-11.json', import.meta.url);
@@ -259,7 +259,7 @@ test('3b. NIENTE AVVISO FALSO SUL LIMITE: il livello nuovo si giudica sul VA che
 // ---------------------------------------------------------------------------
 // 4–7. I blocchi del punto B: fermano ancora
 
-const radice = mkdtempSync(join(tmpdir(), 'mutant-241-'));
+const radice = cartellaTemporanea('241');
 const cartelle = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srvMaster, baseMaster, srvTablet, baseTablet;
 before(async () => {

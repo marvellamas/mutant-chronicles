@@ -12,13 +12,13 @@ import '../tools/guardia-subito.mjs';
 // per personaggio (37 file per sette PG, il 14/11): la riga di inizio sessione diceva «37 personaggi».
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import {
   CARTELLE, faiIstantanea, leggiIstantanea, indiceIstantanea, vociIstantanea, quantiPersonaggi, rigaFreschezza,
 } from '../tools/istantanea.mjs';
 import { leggiZip } from '../tools/salva-sessione.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const pg = (nome, livello, px, { data = '2026-11-11', pgId = null, ferite = 0, regimeTalenti = 2, regimeAbilita = undefined } = {}) => ({
   nome: `${nome}_liv${livello}_${data}.json`,
@@ -35,8 +35,8 @@ const pg = (nome, livello, px, { data = '2026-11-11', pgId = null, ferite = 0, r
 
 /** Una cartella di dati come quella di Davide: ogni cartella di CARTELLE con qualcosa dentro. */
 function conDati(personaggi) {
-  const base = mkdtempSync(join(tmpdir(), 'mutant-199-'));
-  const cloud = mkdtempSync(join(tmpdir(), 'mutant-199-cloud-'));
+  const base = cartellaTemporanea('199');
+  const cloud = cartellaTemporanea('199-cloud');
   for (const c of CARTELLE) mkdirSync(join(base, c), { recursive: true });
   for (const p of personaggi) writeFileSync(join(base, 'personaggi', p.nome), p.testo);
   writeFileSync(join(base, 'veicoli', 'veiprova1.json'), '{"formato":"mutant-veicolo","id":"veiprova1","mezzo":{"profilo":"asa-scout-mk4","nome":"FIAT LUX"}}');

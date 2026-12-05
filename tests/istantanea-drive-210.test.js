@@ -4,12 +4,12 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // 15/11 alle 18:45 ne è arrivata una che per due giorni non abbiamo visto (trovata per caso).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { writeFileSync, mkdtempSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { registro } from '../tools/manuali.mjs';
 import { confrontaIstantanee, righeIstantaneaDrive, referto } from '../tools/ricognizione-manuali.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const reg = registro();
 const Z1 = 'mutant-stato_2026-11-14_2004.zip';
@@ -57,7 +57,7 @@ test('la ricognizione porta il confronto nel referto, e un’istantanea da porta
 });
 
 test('dalla riga di comando: con un’istantanea nuova su Drive il controllo lo dice e esce con 3', () => {
-  const cartella = mkdtempSync(join(tmpdir(), 'mutant-istantanea-210-'));
+  const cartella = cartellaTemporanea('istantanea-210');
   const f = join(cartella, 'drive.json');
   // una data di un secolo da ora: più recente di qualunque cosa abbiamo, qualunque sia la cartella locale di questo PC
   writeFileSync(f, JSON.stringify({ files: drive('mutant-stato_2099-01-01_1200.zip') }));

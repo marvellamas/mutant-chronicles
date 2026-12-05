@@ -3,8 +3,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, copyFileSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
@@ -14,10 +13,11 @@ import {
 import { avvisa } from '../tools/avvisi.mjs';
 import { scriviConfigAvvisi } from '../tools/config-avvisi.mjs';
 import { salvataggioCompleto } from '../tools/salva-sessione.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const REPO = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const nuova = () => {
-  const r = mkdtempSync(join(tmpdir(), 'mutant-imp-'));
+  const r = cartellaTemporanea('imp');
   // 25/10/2026: la configurazione degli avvisi sta nel profilo dell'utente (tools/config-avvisi.mjs): ogni radice di prova ne ha uno suo
   process.env.MUTANT_CONFIG_DIR = join(r, 'profilo');
   mkdirSync(join(r, 'avvisi'));

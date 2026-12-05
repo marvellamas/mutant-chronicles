@@ -3,19 +3,19 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { AVVIATORI, OBSOLETI, togliObsoleti, daFare, aggiornaAvviatori, testoEsito, uguali } from '../tools/aggiorna-avviatori.mjs';
 import { statoLocali, svuotate, leggiStatoPrima } from '../tools/dati-locali.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
 const ELENCO = JSON.parse(readFileSync(join(REPO, 'tools', 'file-locali.json'), 'utf8'));
 const radici = [];
 after(() => radici.forEach((r) => rmSync(r, { recursive: true, force: true })));
-const tmp = () => { const r = mkdtempSync(join(tmpdir(), 'mutant-sicuro-')); radici.push(r); return r; };
+const tmp = () => { const r = cartellaTemporanea('sicuro'); radici.push(r); return r; };
 const scrivi = (p, t) => { mkdirSync(join(p, '..'), { recursive: true }); writeFileSync(p, t); };
 
 /** Un pacchetto zip installato: <base>\1_...bat, 3_avvia.bat… e <base>\mutant\ con l'app. */

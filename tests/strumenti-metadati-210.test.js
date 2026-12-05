@@ -10,9 +10,8 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // uno, `aggiornato_da` è «master», `aggiornato_il` è nuovo; le versioni vecchie non si muovono di un byte.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, mkdtempSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { datiReali } from './helpers.js';
 import { cartellaComeDavide, improntaCartella, differenze } from './cartella-come-davide.mjs';
@@ -20,6 +19,7 @@ import { personaggiDellaCartella } from '../tools/personaggi-cartella.mjs';
 import { scriviPersonaggio } from '../tools/scrivi-personaggio.mjs';
 import { applica as adegua, annulla as annullaAdeguamento } from '../tools/adegua-abilita.mjs';
 import { applica as ricollega } from '../tools/riferimenti-rotti.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const RADICE = new URL('../', import.meta.url);
@@ -50,7 +50,7 @@ function controllaMetadati(prima, dopo, nome, { cambia = [] } = {}) {
 // ───────────── l'helper ─────────────
 
 test('scriviPersonaggio: versione +1, quando e da chi come l’app; «chi» e «quando» sono obbligatori', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mutant-scrivi-210-'));
+  const dir = cartellaTemporanea('scrivi-210');
   const f = join(dir, 'A.json');
   const base = { formato: 'mutant-personaggio', versione: 8, pg: 'pg-x', scelte: { nome: 'A' } };
   writeFileSync(f, JSON.stringify({ ...base, ...PRIMA }));

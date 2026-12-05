@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, copyFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { contesto, resa, dati } from './scheda-aiuti.js';
 import { tabellaControllo, CASI } from '../tools/px-controllo.mjs';
@@ -13,6 +12,7 @@ import {
   livelloDaPx, confrontoLivelloPx, fraseLivelloPx, titoloPerLivello, componentiGiocatore, partiteDiverseSeSfalsato, fasceDiversePerScarto, passaggiDiLivello, riepilogo,
 } from '../src/px-partita.js';
 import { voceStato } from '../tools/console.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const p = dati.px_partita;
 // le soglie approvate (A.170): totali da raggiungere, 1° → 0 … 20° → 10.340
@@ -84,7 +84,7 @@ test('Identità: PX e livello a confronto — nessun avviso se tornano, avviso (
 test('voce C «Controlla lo stato»: per ogni personaggio PX, livello della scheda, livello dei PX e l’avviso se ne ha uno in più', async () => {
   const FIX = new URL('./fixtures/talenti-vecchi/', import.meta.url);
   const f = readdirSync(FIX).find((x) => x.startsWith('Dimitri'));
-  const radice = mkdtempSync(join(tmpdir(), 'mutant-px-'));
+  const radice = cartellaTemporanea('px');
   mkdirSync(join(radice, 'personaggi'), { recursive: true });
   mkdirSync(join(radice, 'data'), { recursive: true });
   copyFileSync(new URL('../data/px_partita.json', import.meta.url), join(radice, 'data', 'px_partita.json'));

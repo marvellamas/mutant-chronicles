@@ -4,17 +4,17 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { deserializzaPersonaggio, normalizza, serializza, nomeFileEsportazione } from '../src/character.js';
 import { idPersonaggio } from '../src/storico-personaggi.js';
 import { chiaveDaFile } from '../src/cartella.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const radice = mkdtempSync(join(tmpdir(), 'mutant-dispositivi-'));
+const radice = cartellaTemporanea('dispositivi');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srvMaster, baseMaster, srvTablet, baseTablet;
 const ID1 = 'd-tablet-uno-1234';

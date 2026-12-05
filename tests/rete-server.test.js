@@ -3,13 +3,14 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir, networkInterfaces } from 'node:os';
+import { networkInterfaces } from 'node:os';
 import { creaServer } from '../server.mjs';
 import { indirizziRete } from '../src/rete.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
-const cartelle = ['personaggi', 'tavolo', 'scontri', 'nemici'].map((n) => mkdtempSync(join(tmpdir(), `mutant-rete-${n}-`)));
+const cartelle = ['personaggi', 'tavolo', 'scontri', 'nemici'].map((n) => cartellaTemporanea(`rete-${n}`));
 let server;
 let porta;
 before(async () => {

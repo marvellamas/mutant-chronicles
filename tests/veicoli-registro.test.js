@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { normalizzaVeicoli, colpisciVeicolo } from '../src/veicoli.js';
@@ -15,6 +14,7 @@ import {
 import { normalizza, serializza, deserializza } from '../src/character.js';
 import { datiReali, copia } from './helpers.js';
 import { MISHIMA_AGENTE } from './personaggi.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const pablo = { pg: 'pg-pablo', chiave: 'PABLO-ZAION', nome: 'PABLO ZAION' }; // come la scheda: maiuscole diverse dal file
@@ -23,7 +23,7 @@ const lia = { pg: 'pg-lia', chiave: 'lia', nome: 'Lia' };
 const scoutDiPablo = () => normalizzaVeicoli([{ uid: 'veimuu14mqa0', profilo: 'asa-scout-mk4', nome: 'Scout', gruppo: true, conducente: false, andatura: 'controllata',
   pi: { corpo: 60, propulsione: 36, motore: 24 }, rinforzi: { copriruote: { montati: [3, 3, 3, 3], ricambi: [3, 3] } }, nec: { lx: 100000 } }], dati)[0];
 
-const radice = mkdtempSync(join(tmpdir(), 'mutant-veicoli-'));
+const radice = cartellaTemporanea('veicoli');
 const veicoli = join(radice, 'veicoli');
 let server;
 let base;

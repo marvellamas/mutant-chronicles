@@ -3,8 +3,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { installaDomFinto } from './dom-finto.js';
 import { datiReali, copia } from './helpers.js';
@@ -20,6 +19,7 @@ import {
   ripristinoDiretta, descriviScelte, soloScelte, ripristinaScelte, contestoMaster, modalitaMaster, mostraMarchio, circostanzeMasterAttive, scadutiAFineScontro,
   sessioneConCircostanzeMaster, proteggiBlocchiMaster, masterDiverso, testoConBlocchiMaster, conCircostanzaMandata, senzaCircostanza, senzaCircostanzeDelloScontro, FONTE,
 } from '../src/correzioni-master.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 installaDomFinto();
 globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -447,7 +447,7 @@ let server;
 let base;
 let serverTablet;
 let baseTablet;
-const cartella = mkdtempSync(join(tmpdir(), 'mutant-master-'));
+const cartella = cartellaTemporanea('master');
 const personaggi = join(cartella, 'personaggi');
 const backup = join(cartella, 'backup-master');
 before(async () => {

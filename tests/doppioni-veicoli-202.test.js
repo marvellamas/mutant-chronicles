@@ -14,16 +14,16 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // esiste si continua a salvare, e un secondo esemplare dichiarato passa. **Niente si fonde e niente si cancella.**
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { erroreDoppioneVeicolo, quandoNato } from '../src/veicoli.js';
 import { migraVeicoli } from '../src/veicoli-registro.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const radice = mkdtempSync(join(tmpdir(), 'mutant-doppioni-202-'));
+const radice = cartellaTemporanea('doppioni-202');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srv, base;
 

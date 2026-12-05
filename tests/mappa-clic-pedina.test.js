@@ -12,9 +12,8 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, cpSync } from 'node:fs';
+import { rmSync, mkdirSync, writeFileSync, cpSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
@@ -26,9 +25,10 @@ import { nuovoTemplate } from '../src/mappa/template.js';
 import { oggettoSotto } from '../src/mappa/editor.js';
 import { mappaSemplice } from '../src/mappa/semplice.js';
 import { azioneDelClic, pedinaCheMuove } from '../src/mappa/clic.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const radice = mkdtempSync(join(tmpdir(), 'mutant-clic-'));
+const radice = cartellaTemporanea('clic');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe'].map((k) => [k, join(radice, k)]));
 let server, base;
 

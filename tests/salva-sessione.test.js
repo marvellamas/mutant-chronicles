@@ -5,9 +5,8 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, utimesSync } from 'node:fs';
+import { rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, utimesSync } from 'node:fs';
 import { rename, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'node:http';
 import { spawnSync } from 'node:child_process';
@@ -17,10 +16,11 @@ import {
   cartellaDrive, confNtfy, rigaEsito, dimensione, CARTELLE_DATI,
 } from '../tools/salva-sessione.mjs';
 import { creaServer, daQuestoPc } from '../server.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const radici = [];
 after(() => radici.forEach((r) => rmSync(r, { recursive: true, force: true })));
-const tmp = () => { const r = mkdtempSync(join(tmpdir(), 'mutant-salva-')); radici.push(r); return r; };
+const tmp = () => { const r = cartellaTemporanea('salva'); radici.push(r); return r; };
 const testo = (z, n) => z[n]?.toString('utf8');
 // un'immagine finta (non compressibile, come un JPG vero)
 const IMMAGINE = Buffer.from(Array.from({ length: 4096 }, (_, i) => (i * 7919) % 251));

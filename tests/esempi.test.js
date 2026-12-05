@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ESEMPI, costruisci } from '../tools/genera_esempi.mjs';
 // il PG con le Tecniche Interiori (Aiko Tenzan, da main): stesso costruttore, file suo
@@ -13,6 +12,7 @@ import { ESEMPIO_TECNICHE, costruisci as costruisciTecniche } from '../tools/gen
 import { validaNemico, formattaErrore } from '../src/validate.js';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const cartellaEsempi = new URL('../esempi/', import.meta.url);
@@ -53,7 +53,7 @@ test('i 2 nemici d’esempio seguono data/formato_nemici.json: uno debole da gru
   assert.ok(pv[1] >= 3 * pv[0]);
 });
 
-const cartelle = ['personaggi', 'nemici', 'tavolo', 'scontri'].map((x) => mkdtempSync(join(tmpdir(), `mutant-esempi-${x}-`)));
+const cartelle = ['personaggi', 'nemici', 'tavolo', 'scontri'].map((x) => cartellaTemporanea(`esempi-${x}`));
 const [cPersonaggi, cNemici, cTavolo, cScontri] = cartelle;
 let server;
 let base;

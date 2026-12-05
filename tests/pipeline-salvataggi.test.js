@@ -3,8 +3,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, readdirSync, existsSync, mkdirSync, utimesSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync, rmSync, readdirSync, existsSync, mkdirSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { ultimiPerPg, NOME_FILE } from '../src/cartella.js';
@@ -12,9 +11,10 @@ import { conMetadati, versioneDi, serveCopia, copieDaTogliere, idPersonaggio, CA
 import { deserializzaPersonaggio, normalizza, serializza } from '../src/character.js';
 import { rapporto, testoRapporto, sposta } from '../tools/pulizia-personaggi.mjs';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const cartella = mkdtempSync(join(tmpdir(), 'mutant-pipeline-'));
+const cartella = cartellaTemporanea('pipeline');
 let server;
 let base;
 before(async () => {
@@ -192,7 +192,7 @@ test('fuori dalla sessione i personaggi non si toccano: preparare nemici e scont
 
 test('la pulizia: il rapporto dice quale file è l’originale e quali andrebbero in storico, senza toccare niente', async () => {
   // NB: il rapporto che guarda dentro i file (segni, casi dubbi) è provato in tests/copia-di-lavoro.test.js
-  const prova = mkdtempSync(join(tmpdir(), 'mutant-pulizia-'));
+  const prova = cartellaTemporanea('pulizia');
   const pg = 'pg-7777777777777777aaaa7777';
   mkdirSync(join(prova), { recursive: true });
   writeFileSync(join(prova, 'Aiko_liv5_2026-10-01.json'), testo('Aiko', pg));

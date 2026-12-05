@@ -4,13 +4,13 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, mkdtempSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, rmSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { segnaDalTavolo, arrivoDalTavolo, tornaAlTavolo, scorrimentoDaRimettere, dimenticaTavolo } from '../src/ui/ritorno.js';
 import { pgDaAggiungere } from '../src/tavolo.js';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 /** Lo storage della scheda del browser: un ricaricamento (F5) rilegge lo stesso. */
@@ -76,7 +76,7 @@ test('pgDaAggiungere: nome dell’export tenuto, nome diverso rinominato, file n
   assert.match(pgDaAggiungere('x.json', JSON.stringify({ formato: 'mutant-personaggio', versione: 8, scelte: { nome: ' ' } }), dati).errore, /non ha un nome/);
 });
 
-const cartelle = ['personaggi', 'nemici', 'tavolo', 'scontri'].map((x) => mkdtempSync(join(tmpdir(), `mutant-aggiungi-${x}-`)));
+const cartelle = ['personaggi', 'nemici', 'tavolo', 'scontri'].map((x) => cartellaTemporanea(`aggiungi-${x}`));
 const [cPersonaggi, cNemici, cTavolo, cScontri] = cartelle;
 let server;
 let base;

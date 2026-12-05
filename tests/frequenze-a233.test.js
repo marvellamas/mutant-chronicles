@@ -5,8 +5,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { datiReali } from './helpers.js';
 import { creaServer } from '../server.mjs';
@@ -17,6 +16,7 @@ import { massimiSessione, allineaSessione, nuovaSessione, usaUnaVoltaSessione, v
 import { calcolaScheda } from '../src/calc.js';
 import { deserializzaPersonaggio, normalizza } from '../src/character.js';
 import { frequenzaDaTesto, AL_TAVOLO } from '../tools/lotti/lotto_175_frequenze.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const F = dati.regole.frequenze;
@@ -181,7 +181,7 @@ test('il comando del Direttore non tocca PM, munizioni né altre riserve: cambia
 });
 
 // --- il server: GET per tutti, POST solo dal PC del Direttore, nessun file dei PG toccato
-const radice = mkdtempSync(join(tmpdir(), 'mutant-momento-'));
+const radice = cartellaTemporanea('momento');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srvM, srvT, baseM, baseT;
 before(async () => {

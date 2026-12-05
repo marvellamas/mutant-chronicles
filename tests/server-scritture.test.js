@@ -6,14 +6,14 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer, operazioniFile, RIPROVA_RENAME, inCoda } from '../server.mjs';
 import { nuovoScontro, rigaMovimentoLibero } from '../src/scontro.js';
 import { aggiornaInScontri } from '../src/ui/immagine-nemico.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
-const radice = mkdtempSync(join(tmpdir(), 'mutant-scritture-'));
+const radice = cartellaTemporanea('scritture');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe'].map((k) => [k, join(radice, k)]));
 let server, base;
 const renameVero = operazioniFile.rename;

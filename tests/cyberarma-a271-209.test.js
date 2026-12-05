@@ -9,9 +9,8 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 //     copia di sicurezza, idempotente.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, readdirSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, copyFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { datiReali } from './helpers.js';
@@ -20,6 +19,7 @@ import { testoAttivazione } from '../src/attivazione-arma.js';
 import { conversioneDellaVoce, alimentazioneDellaVoce, incoerenzeAlimentazione, controllaConsegna } from '../src/cyberarma.js';
 import { apriProgetto, scegliAlimentazione, registraTentativo, chiudiProgetto, consegnaArma, configurazioneConsegna, modelliProgetto } from '../src/progetti.js';
 import { correggi, rapporto, vociDaCorreggere, autonomia, VOCE_GIUSTA } from '../tools/correggi-cyberarma-dimitri.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const Q = '2026-11-17T08:00:00.000Z';
@@ -216,7 +216,7 @@ test('A.271: l\'autonomia della CyberArma giusta, con la A.260: 2 PM per 10 Roun
 
 /** Una cartella di prova nata nel test (la guardia la riconosce), con due versioni di Dimitri. */
 function cartellaConDimitri() {
-  const base = mkdtempSync(join(tmpdir(), 'mutant-a271-'));
+  const base = cartellaTemporanea('a271');
   const d = dimitriSbagliato();
   const scrivi = (nome, quando, sessione = d.sessione) => {
     const json = JSON.parse(serializza(d.creazione, { livelli: d.livelli, sessione }));

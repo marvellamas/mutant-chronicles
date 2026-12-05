@@ -4,13 +4,14 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir, networkInterfaces } from 'node:os';
+import { rmSync } from 'node:fs';
+import { networkInterfaces } from 'node:os';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { creaServer, daQuestoPc } from '../server.mjs';
 import { statoContestoMaster, RIGA_CARTA_NON_MASTER, nuovaCorrezione, registro } from '../src/correzioni-master.js';
 import { serveAggiornamento, urlRicarica, serverDaRiavviare } from '../src/versione.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const RETE = { Ethernet: [{ address: '192.168.1.57', family: 'IPv4', internal: false }, { address: 'fe80::dbbc:6fc2:3e8c:ef71', family: 'IPv6', internal: false }], Loopback: [{ address: '127.0.0.1', family: 'IPv4', internal: true }] };
 
@@ -31,7 +32,7 @@ test('non è il PC del master: un altro dispositivo della rete, o nessun indiriz
 
 let server;
 let porta;
-const cartella = mkdtempSync(join(tmpdir(), 'mutant-master-contesto-'));
+const cartella = cartellaTemporanea('master-contesto');
 before(async () => {
   server = creaServer({ cartella });
   await new Promise((ok) => server.listen(0, '0.0.0.0', ok));

@@ -15,8 +15,8 @@
 // programma che cerca la cartella dei dati, quindi ogni strumento che può scriverci).
 // Non è un interruttore: non c'è nessuna variabile che la spegne. Il server vero sulla 3000 e gli strumenti del menu
 // lanciati da Davide non sono prove e scrivono normalmente.
-import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { cartellaTemporanea } from './cartelle-temporanee.mjs';
 import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cartelleReali, installaGuardiaScrittura } from './protezione-reali.mjs';
@@ -57,10 +57,8 @@ export function attivaGuardiaAutomatica(opz = {}) {
   // lotto 161: la cartella temporanea delle cartelle di prova, la stessa per i processi figli (tools/protezione-reali.mjs)
   env.MUTANT_TEMP_PROVA ??= tmpdir();
   if (!env.MUTANT_CONFIG_DIR) {
-    const profilo = mkdtempSync(join(tmpdir(), 'mutant-profilo-prova-'));
-    env.MUTANT_CONFIG_DIR = profilo;
-    // il profilo di prova è di questo processo: alla fine si toglie (non si accumulano centinaia di cartelle in %TEMP%)
-    process.on('exit', () => { try { rmSync(profilo, { recursive: true, force: true }); } catch { /* resta: pazienza */ } });
+    // il profilo di prova è di questo processo: lo toglie tools/cartelle-temporanee.mjs quando il processo finisce
+    env.MUTANT_CONFIG_DIR = cartellaTemporanea('profilo');
   }
   globalThis[SEGNO] = { motivo, reali };
   return globalThis[SEGNO];

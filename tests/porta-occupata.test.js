@@ -6,12 +6,12 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chiOccupa, testoDomanda, risposteSi, pidDaNetstat } from '../src/porta-occupata.js';
 import { attendiCondizione } from './attesa-server.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 test('testoDomanda: versione e ora di avvio; un server di prima senza versione', () => {
   const avviato = new Date(2026, 9, 6, 12, 50, 40).toISOString();
@@ -39,7 +39,7 @@ test('pidDaNetstat: solo la riga in ascolto sulla porta giusta, anche IPv6 e in 
 
 // --- prove con processi veri, su una porta libera ---
 const radice = fileURLToPath(new URL('..', import.meta.url));
-const temp = mkdtempSync(join(tmpdir(), 'mutant-porta-'));
+const temp = cartellaTemporanea('porta');
 const figli = [];
 after(() => { for (const f of figli) try { f.kill(); } catch { /* già spento */ } rmSync(temp, { recursive: true, force: true }); });
 

@@ -7,12 +7,12 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // E `tools/copia-di-prova.mjs` copiava i file in sola lettura delle istantanee: la copia nasceva già rotta.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, chmodSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, writeFileSync, chmodSync } from 'node:fs';
 import { join } from 'node:path';
 import { installaDomFinto } from './dom-finto.js';
 import { datiReali } from './helpers.js';
 import { copiaScrivibile, fileNonScrivibili, riparaCopia } from '../tools/copia-scrivibile.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 installaDomFinto();
 globalThis.localStorage ??= { getItem: () => null, setItem: () => {}, removeItem: () => {} };
@@ -95,7 +95,7 @@ test('«Colpito» non resta appeso: se il file non si salva la finestra lo dice 
 });
 
 test('la copia di prova nasce scrivibile: anche da una sorgente in sola lettura (come le istantanee)', () => {
-  const radice = mkdtempSync(join(tmpdir(), 'mutant-copia-'));
+  const radice = cartellaTemporanea('copia');
   try {
     const src = join(radice, 'istantanea'); const dst = join(radice, 'copia');
     mkdirSync(src); mkdirSync(dst);

@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const RADICE = fileURLToPath(new URL('..', import.meta.url)).replace(/[\/]$/, '');
 const SEGNI = ['server.mjs', 'Mutant.bat'];
@@ -34,9 +35,8 @@ test('dentro la copia di lavoro non c’è una seconda installazione di Mutant',
 });
 
 test('il controllo trova davvero una seconda installazione (e non una cartella qualunque)', async () => {
-  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
-  const { tmpdir } = await import('node:os');
-  const r = mkdtempSync(join(tmpdir(), 'mutant-una-inst-'));
+  const { mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const r = cartellaTemporanea('una-inst');
   try {
     mkdirSync(join(r, 'distribuzione', 'mutant'), { recursive: true });
     mkdirSync(join(r, 'docs'), { recursive: true });

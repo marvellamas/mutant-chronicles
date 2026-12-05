@@ -4,8 +4,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   calcolaAttaccoDistanza, calcolaAttaccoRavvicinato, penalitaMovimento, esitoAtletica, ESITI_ATLETICA,
@@ -14,6 +13,7 @@ import {
 import { movimentoDelRound } from '../src/mappa/annulla.js';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const P = dati.regole.attacco_distanza.movimento.prova_atletica;
@@ -133,7 +133,7 @@ test('A.136, dato dalla mappa: Passo diventato Corsa, Scatto, Passo soltanto, al
 });
 
 // server: /api/movimento-round su cartelle temporanee e porta casuale
-const radice = mkdtempSync(join(tmpdir(), 'mutant-a136-'));
+const radice = cartellaTemporanea('a136');
 let server;
 let base;
 before(async () => {

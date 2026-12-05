@@ -9,9 +9,8 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import {
   CARTELLE, PREFISSO, TIENI, nomeIstantanea, quandoDalNome, cartellaIstantanee, quanteTenere,
@@ -20,13 +19,14 @@ import {
 } from '../tools/istantanea.mjs';
 import { eCartellaDiIstantanee, scriviImpostazione, cartellaDati } from '../tools/dati-pc.mjs';
 import { salvaIstantanee, statoImpostazioni, testoIstantanee } from '../tools/impostazioni.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const RADICE = dirname(dirname(fileURLToPath(import.meta.url)));
 const PG = { formato: 'mutant-personaggio', versione: 8, scelte: { nome: 'Prova Uno' }, livelli: [{}, {}, {}, {}, {}], sessione: {} };
 
 /** Una cartella di prova con dentro i personaggi, i veicoli e i PX. Nasce qui, quindi la guardia la lascia scrivere. */
 function conDati({ quanti = 2 } = {}) {
-  const base = mkdtempSync(join(tmpdir(), 'mutant-ist-'));
+  const base = cartellaTemporanea('ist');
   for (const c of CARTELLE) mkdirSync(join(base, c), { recursive: true });
   for (let i = 0; i < quanti; i++) {
     writeFileSync(join(base, 'personaggi', `PG-${i}_liv6_2026-11-14.json`), JSON.stringify({ ...PG, scelte: { nome: `Prova ${i}` } }));
@@ -34,7 +34,7 @@ function conDati({ quanti = 2 } = {}) {
   writeFileSync(join(base, 'veicoli', 'veicolo.json'), '{"id":"v1"}');
   writeFileSync(join(base, 'px', 'px.json'), '{"partite":[]}');
   const cartelle = Object.fromEntries(CARTELLE.map((c) => [c, join(base, c)]));
-  const cloud = mkdtempSync(join(tmpdir(), 'mutant-cloud-'));
+  const cloud = cartellaTemporanea('cloud');
   return { base, cartelle, cloud };
 }
 
@@ -49,7 +49,7 @@ test('la cartella delle istantanee non può essere la cartella dei dati: né ugu
   assert.match(erroreCartellaIstantanee(cartelle.personaggi, base), /sta dentro la cartella dei dati/);
   assert.match(erroreCartellaIstantanee(dirname(base), base), /contiene la cartella dei dati/);
   // e il salvataggio delle impostazioni lo rifiuta davvero, non solo la funzione che controlla
-  const app = mkdtempSync(join(tmpdir(), 'mutant-app-'));
+  const app = cartellaTemporanea('app');
   assert.equal(salvaIstantanee(app, base, { dati: base }).ok, false);
   assert.equal(salvaIstantanee(app, cartelle.personaggi, { dati: base }).ok, false);
   const ok = salvaIstantanee(app, cloud, { dati: base });
@@ -64,7 +64,7 @@ test('e al contrario: una cartella che contiene istantanee non diventa la cartel
   assert.equal(eCartellaDiIstantanee(cloud), true);
   assert.equal(eCartellaIstantanee(cloud), true);
   assert.equal(eCartellaDiIstantanee(base), false);
-  const profilo = mkdtempSync(join(tmpdir(), 'mutant-prof-'));
+  const profilo = cartellaTemporanea('prof');
   assert.throws(() => scriviImpostazione(cloud, { profilo }), /non può essere la cartella dei dati/);
   // una cartella normale si imposta come sempre
   assert.equal(scriviImpostazione(base, { profilo }).cartella.toLowerCase(), base.toLowerCase());
@@ -142,9 +142,9 @@ test('la cartella non impostata: lo dice e non tocca niente', () => {
   assert.equal(cartellaIstantanee({ cartella_istantanee: '   ' }), null);
   assert.equal(cartellaIstantanee({ cartella_istantanee: ' G:/Drive/Stato ' }), 'G:/Drive/Stato');
   // una cartella dei personaggi vuota non produce un'istantanea vuota
-  const vuota = mkdtempSync(join(tmpdir(), 'mutant-vuota-'));
+  const vuota = cartellaTemporanea('vuota');
   for (const c of CARTELLE) mkdirSync(join(vuota, c), { recursive: true });
-  const cloud = mkdtempSync(join(tmpdir(), 'mutant-cloud2-'));
+  const cloud = cartellaTemporanea('cloud2');
   assert.equal(faiIstantanea({ cartelle: Object.fromEntries(CARTELLE.map((c) => [c, join(vuota, c)])), dove: cloud, dati: vuota }).fatto, false);
   assert.deepEqual(readdirSync(cloud), []);
 });
@@ -191,9 +191,9 @@ test('le impostazioni dicono in una riga com’è la cartella, e il file d’ese
   assert.match(testoIstantanee({ stato: 'inesistente', percorso: 'G:/x' }), /NON TROVATA/);
   assert.match(testoIstantanee({ stato: 'ok', percorso: 'G:/x', tenere: 20 }), /G:\/x \(trovata\) · ne tiene 20/);
   // e lo stato le legge dal file dell'app
-  const app = mkdtempSync(join(tmpdir(), 'mutant-app2-'));
-  const cloud = mkdtempSync(join(tmpdir(), 'mutant-cloud3-'));
-  salvaIstantanee(app, cloud, { dati: mkdtempSync(join(tmpdir(), 'mutant-dati2-')) });
+  const app = cartellaTemporanea('app2');
+  const cloud = cartellaTemporanea('cloud3');
+  salvaIstantanee(app, cloud, { dati: cartellaTemporanea('dati2') });
   assert.equal(statoImpostazioni(app).istantanee.stato, 'ok');
 });
 

@@ -1,14 +1,14 @@
 import '../tools/guardia-subito.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { datiReali } from './helpers.js';
 import { validaDati } from '../src/validate.js';
 import { verificaCompensazione, annullaCorrezioniRimaste, vaAbilita } from '../src/adeguamento-abilita.js';
 import { pianoCompensazione, applicaCompensazione, metroDi } from '../tools/correzione-compensativa.mjs';
 import { scriviPersonaggio } from '../tools/scrivi-personaggio.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 // Lotto 256, parte C — **un attrezzo che corregge verifica la premessa su cui corregge.**
 //
@@ -27,7 +27,7 @@ const file = (correzioni, { regime = 2, adeguamentoDel = null } = {}) => ({
 });
 const metro = (extra = {}) => ({ personaggio: 'Torvald', abilita: ABIL, va: null, fonte: 'prova', perche: 'prova', ...extra });
 const conMetro = (m) => ({ ...dati, regole: { ...dati.regole, adeguamento_abilita: { ...dati.regole.adeguamento_abilita, metro: m ? [m] : [] } } });
-const tmp = () => mkdtempSync(join(tmpdir(), 'compensativa-256-'));
+const tmp = () => cartellaTemporanea('compensativa-256');
 const su = (o) => { const d = tmp(); const p = join(d, 'Torvald-Krane_liv6_2026-11-27.json'); writeFileSync(p, `${JSON.stringify(o, null, 2)}\n`); return p; };
 
 // lo stato che Davide descrive: i due +1 annullati, il −2 in piedi

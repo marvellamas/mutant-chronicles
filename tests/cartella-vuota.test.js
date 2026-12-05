@@ -4,19 +4,19 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { avvisoCartellaVuota, elencoSalvataggi, postiSalvataggi, rigaSalvataggio, TIPI } from '../tools/ripristina.mjs';
 import { righeCartellaVuota } from '../tools/console.mjs';
 import { testoCartellaVuota, quando, leggiAvvioVuoto } from '../src/ui/cartella-vuota.js';
 import { creaServer } from '../server.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
 const radici = [];
 after(() => radici.forEach((r) => rmSync(r, { recursive: true, force: true })));
-const tmp = () => { const r = mkdtempSync(join(tmpdir(), 'mutant-vuota-')); radici.push(r); return r; };
+const tmp = () => { const r = cartellaTemporanea('vuota'); radici.push(r); return r; };
 
 /** Un'installazione con i salvataggi nei quattro posti e la cartella dei personaggi vuota. */
 function conSalvataggi(r, { personaggi = 0 } = {}) {

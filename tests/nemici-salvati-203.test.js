@@ -7,12 +7,12 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // edizione scritta accanto. La prova gira su una cartella di prova — i nemici veri di Davide si leggono soltanto.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, readFileSync, mkdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { sistemaSalute, senzaFerite } from '../src/senza-ferite.js';
 import { validaNemico } from '../src/validate.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 
@@ -31,7 +31,7 @@ const SALVATO = {
 };
 
 test('il nemico salvato conserva i suoi PV e la sua edizione, mentre il corpus è passato alla 0.69', () => {
-  const dove = mkdtempSync(join(tmpdir(), 'mutant-nemici-203-'));
+  const dove = cartellaTemporanea('nemici-203');
   const file = join(dove, 'lorath.json');
   writeFileSync(file, `${JSON.stringify(SALVATO, null, 2)}\n`);
 

@@ -7,12 +7,12 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // niente. Una riga nello storico dice che cosa ha fatto.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
 import { rapporto, applica, recordDelRegistro } from '../tools/riferimenti-rotti.mjs';
 import { cartellaComeDavide, improntaCartella, differenze } from './cartella-come-davide.mjs';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 
@@ -45,7 +45,7 @@ function conRiferimentiRotti({ record = [FIAT_LUX], chi = 2 } = {}) {
 }
 
 test('recordDelRegistro legge i record e ignora quello che non è un veicolo', () => {
-  const dove = mkdtempSync(join(tmpdir(), 'mutant-reg-201-'));
+  const dove = cartellaTemporanea('reg-201');
   writeFileSync(join(dove, 'veimvozx57q0.json'), JSON.stringify(FIAT_LUX));
   writeFileSync(join(dove, 'LEGGIMI.txt'), 'non è un json');
   writeFileSync(join(dove, 'rovinato.json'), '{ questo non è json');

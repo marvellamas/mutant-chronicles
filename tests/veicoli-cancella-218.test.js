@@ -14,13 +14,13 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // codice (nel server il file si toglie solo dopo che la copia è stata scritta e riletta).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { citazioniVeicolo, fraseDiConferma, copiaDiSicurezza, copiaValida, ripristinaDaCopia, nomeCopia, CARTELLA_CANCELLATI } from '../src/veicoli-cancella.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
-const radice = mkdtempSync(join(tmpdir(), 'mutant-cancella-218-'));
+const radice = cartellaTemporanea('cancella-218');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srvMaster, srvTablet, baseM, baseT;
 

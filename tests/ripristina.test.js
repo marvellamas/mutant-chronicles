@@ -5,17 +5,17 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, utimesSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
 import { elencoSalvataggi, ripristina, statoServer, spegniServer, contenutoSalvataggio, nomeCopiaSicurezza, rigaSalvataggio } from '../tools/ripristina.mjs';
 import { creaZip, leggiZip, cartelleDi, salvataggioCompleto } from '../tools/salva-sessione.mjs';
 import { preparaImpostazioni, testoVersione } from '../tools/console.mjs';
 import { creaServer } from '../server.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const radici = [];
 after(() => radici.forEach((r) => rmSync(r, { recursive: true, force: true })));
-const tmp = () => { const r = mkdtempSync(join(tmpdir(), 'mutant-ripristina-')); radici.push(r); return r; };
+const tmp = () => { const r = cartellaTemporanea('ripristina'); radici.push(r); return r; };
 const spento = async () => false;
 // le cartelle di prova anche per il server (mai quelle dell'app)
 const cartelleServer = (r) => Object.fromEntries(Object.entries(cartelleDi(r)).map(([k, v]) => [k === 'personaggi' ? 'cartella' : k, v]).concat([['musica', join(r, 'musica')]]));

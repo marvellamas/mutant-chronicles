@@ -6,16 +6,16 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // che con un altro scontro già aperto non si sovrascrive e non si perde niente: due strade, entrambe salvano i dati (una scelta, mai un blocco muto).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
 import { nuovoScontro, aggiungiNemici, registraTiro, avanti, chiudi, riapri, variaPvNemico } from '../src/scontro.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const T0 = new Date('2026-12-01T20:00:00Z');
-const radice = mkdtempSync(join(tmpdir(), 'mutant-riapri-'));
+const radice = cartellaTemporanea('riapri');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe'].map((k) => [k, join(radice, k)]));
 let server, serverTablet, base, baseTablet;
 const predone = JSON.parse(readFileSync(new URL('../esempi/nemici/predone-delle-lande.json', import.meta.url), 'utf8'));

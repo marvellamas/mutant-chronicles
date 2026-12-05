@@ -13,15 +13,15 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 // esistente non si potrebbe più correggere — e quello di troppo lo cancella il Direttore, non noi.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { erroreEsemplareUnico, profiliCreabili } from '../src/veicoli.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const radice = mkdtempSync(join(tmpdir(), 'mutant-unico-'));
+const radice = cartellaTemporanea('unico');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srv, base;
 

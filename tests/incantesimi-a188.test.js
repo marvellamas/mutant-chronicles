@@ -5,8 +5,7 @@ import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunqu
 import { eSpento } from '../src/ui/spento.js'; // lotto 258: spento = aria-disabled (toccabile, col motivo), non `disabled`
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, mkdirSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { contesto, resa, clic, dati } from './scheda-aiuti.js';
@@ -17,6 +16,7 @@ import { controllaIncantesimiDaTablet } from '../src/talenti-tablet.js';
 import { preparaTab } from '../src/stampa.js';
 import { tabFissi } from '../src/ui/tab.js';
 import { allineaStorico, rigaStorico } from '../src/storico.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const FILE = 'Fratello-Anselmo-Viri_liv3_2026-10-02.json';
 const anselmo = JSON.parse(readFileSync(new URL(`../esempi/${FILE}`, import.meta.url), 'utf8'));
@@ -124,7 +124,7 @@ test('c’è davvero un incantesimo che rientra nelle regole (i controlli condiz
 });
 
 // --- dal server vero ---
-const radice = mkdtempSync(join(tmpdir(), 'mutant-a188-'));
+const radice = cartellaTemporanea('a188');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srvMaster, baseMaster, srvTablet, baseTablet;
 before(async () => {

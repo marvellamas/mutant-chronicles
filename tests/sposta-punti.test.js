@@ -3,8 +3,7 @@
 // che lui forza; il giocatore non lo fa (il server rifiuta, controllaPuntiDaTablet); le correzioni a parte restano.
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
-import { mkdtempSync, rmSync, mkdirSync, readFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import assert from 'node:assert/strict';
@@ -17,6 +16,7 @@ import {
 } from '../src/sposta-punti.js';
 import { datiReali } from './helpers.js';
 import { MISHIMA_AGENTE, tiro } from './personaggi.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const QUARTO = { 'Tecnologia': 3, 'Medicina': 2, 'Sopravvivenza': 2 };
@@ -254,7 +254,7 @@ test('dal tablet restano i modi del giocatore: «Assegna» dei punti mancanti o 
 });
 
 // --- dal server vero (cartelle temporanee, porta a caso)
-const radice = mkdtempSync(join(tmpdir(), 'mutant-sposta-'));
+const radice = cartellaTemporanea('sposta');
 const c = Object.fromEntries(['personaggi', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'px'].map((k) => [k, join(radice, k)]));
 let srvMaster, baseMaster, srvTablet, baseTablet;
 before(async () => {

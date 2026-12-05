@@ -5,8 +5,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, readdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { readFileSync, writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { fileDelPg, nomeFileLibero, nomiCheSiConfondono, formaNome, elencoUnito } from '../src/cartella.js';
@@ -14,6 +13,7 @@ import { controllaRemoto } from '../src/collegamento.js';
 import { serializza, deserializzaPersonaggio, nuovoPg, isPg, normalizza } from '../src/character.js';
 import { testoConSessione } from '../src/tavolo.js';
 import { datiReali } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const PG_LUCAS = 'pg-aaaaaaaaaaaaaaaaaaaaaaaa';
@@ -78,7 +78,7 @@ test('PG di prima senza identificativo: si riconosce dal file come prima; la pla
   assert.deepEqual(nomiCheSiConfondono([{ file: 'Rhea_liv1_2026-10-01.json', mtime: 1 }]), []);
 });
 
-const cartella = mkdtempSync(join(tmpdir(), 'mutant-identita-'));
+const cartella = cartellaTemporanea('identita');
 let server;
 let base;
 before(async () => {

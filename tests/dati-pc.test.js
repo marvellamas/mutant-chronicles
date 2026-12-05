@@ -5,8 +5,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, existsSync, rmSync, copyFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, statSync, existsSync, rmSync, copyFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -16,13 +15,14 @@ import { cerca, radiciDischi, copieDellApp, risolviPercorsoManuale, installazion
 import { voceCerca, voceStato } from '../tools/console.mjs';
 import { creaZip } from '../tools/salva-sessione.mjs';
 import { attendiServer } from './attesa-server.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const REPO = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const windows = process.platform === 'win32';
 const FIX = new URL('./fixtures/talenti-vecchi/', import.meta.url);
 const fixture = readdirSync(FIX).filter((f) => f.endsWith('.json') && f !== 'attese.json');
 const scrivi = (p, t) => { mkdirSync(join(p, '..'), { recursive: true }); writeFileSync(p, t); };
-const tmp = () => mkdtempSync(join(tmpdir(), 'mutant-datipc-'));
+const tmp = () => cartellaTemporanea('datipc');
 function impronta(dir, base = dir, out = {}) {
   if (!existsSync(dir)) return out;
   for (const n of readdirSync(dir)) {

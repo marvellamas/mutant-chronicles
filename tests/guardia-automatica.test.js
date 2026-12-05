@@ -9,15 +9,15 @@ import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, rmSync, readdirSync, readFileSync, statSync, writeFileSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, readdirSync, readFileSync, statSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { riconosciProva, attivaGuardiaAutomatica, guardiaAutomatica } from '../tools/guardia-automatica.mjs';
 import { CARTELLE_DATI, FILE_DATI } from '../tools/dati-pc.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const RADICE = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
-const temp = mkdtempSync(join(tmpdir(), 'mutant-guardia-auto-'));
+const temp = cartellaTemporanea('guardia-auto');
 after(() => rmSync(temp, { recursive: true, force: true }));
 
 test('come si riconosce una prova da dentro: test runner, --test, file di tests/, processo figlio; il resto no', () => {

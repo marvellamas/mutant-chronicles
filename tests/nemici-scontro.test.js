@@ -3,8 +3,7 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   nuovoScontro, aggiungiNemici, variaPvNemico, cambiaStatoNemico, registraTiro, registraDurata, ordineIniziativa,
@@ -14,6 +13,7 @@ import { vociBestiario, nemicoVuoto, pulisciNemico, idDaNome, voceVuota } from '
 import { validaNemico } from '../src/validate.js';
 import { creaServer } from '../server.mjs';
 import { datiReali, copia } from './helpers.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
 const T0 = new Date(2026, 9, 1, 21, 0, 0);
@@ -162,7 +162,7 @@ test('editor: bozza vuota dal formato, pulizia dei campi vuoti e non ammessi, id
   assert.deepEqual(validaNemico(n, dati), []);
 });
 
-const cartelle = ['nemici', 'scontri', 'personaggi', 'tavolo'].map((x) => mkdtempSync(join(tmpdir(), `mutant-${x}-`)));
+const cartelle = ['nemici', 'scontri', 'personaggi', 'tavolo'].map((x) => cartellaTemporanea(`${x}`));
 const [cNemici, cScontri, cPersonaggi, cTavolo] = cartelle;
 let server;
 let base;

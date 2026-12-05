@@ -11,9 +11,9 @@
 // I contenuti vengono dai personaggi del repo (`esempi/` e `tests/collaudo/`): **nessun dato di Davide entra nei
 // test**, i suoi file si leggono soltanto e stanno fuori da git. Quello che imita la sua cartella è la **forma**:
 // nomi, date, livelli crescenti, `aggiornato_il` e tempi di modifica in ordine.
-import { mkdtempSync, mkdirSync, readdirSync, readFileSync, writeFileSync, utimesSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, utimesSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 /** I sette del tavolo: nome e Classe come nell'istantanea del 14/11, per leggere i rapporti come li legge Davide. */
 export const SETTE = [
@@ -55,7 +55,7 @@ export function sorgenti(radice = new URL('../', import.meta.url), escludi = [])
  * @returns {{ cartella, salvataggi, voci: [{ nome, chiave, pg, attuale, file: [...] }], quantiFile }}
  */
 export function cartellaComeDavide({ quanti = 7, versioni = 5, escludi = [], radice = new URL('../', import.meta.url) } = {}) {
-  const base = mkdtempSync(join(tmpdir(), 'mutant-come-davide-'));
+  const base = cartellaTemporanea('come-davide');
   const cartella = join(base, 'personaggi');
   const salvataggi = join(base, 'salvataggi');
   mkdirSync(cartella, { recursive: true });

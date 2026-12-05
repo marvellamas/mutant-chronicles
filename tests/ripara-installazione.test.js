@@ -10,13 +10,13 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { controllaSeSbagliata, segnaCartellaVuota, eseguiRinominePendenti, aggiornaCodiceAltra } from '../tools/ripara-installazione.mjs';
 import { proponiRiparazione, creaCollegamento } from '../tools/console.mjs';
 import { percorsoImpostazione, leggiImpostazione, cartellaDati, quantiPersonaggi } from '../tools/dati-pc.mjs';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const windows = process.platform === 'win32';
 const opz = { skip: windows ? false : 'solo su Windows (PowerShell, robocopy, collegamento)' };
@@ -28,7 +28,7 @@ const percorsoPendenti = () => join(process.env.MUTANT_CONFIG_DIR, 'riparazioni-
 
 /** Una cartella "PC" isolata, con una "home" vuota propria: la ricerca (home) non esce mai da qui. */
 function pc() {
-  const r = mkdtempSync(join(tmpdir(), 'mutant-ripara-'));
+  const r = cartellaTemporanea('ripara');
   const home = join(r, 'utente');
   mkdirSync(home, { recursive: true });
   return { r, home, opzRicerca: { home } };

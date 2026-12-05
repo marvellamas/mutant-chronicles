@@ -2,16 +2,16 @@
 import '../tools/guardia-subito.mjs'; // la guardia sulle cartelle vere, comunque si lanci il test
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { rmSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { creaServer } from '../server.mjs';
 import { datiReali } from './helpers.js';
 import { nuovaScena } from '../src/mappa/scena.js';
 import { nuovaMaschera, inBase64, rettangolo, daBase64 } from '../src/mappa/celle.js';
+import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
 
 const { dati } = await datiReali();
-const radice = mkdtempSync(join(tmpdir(), 'mutant-mappa-'));
+const radice = cartellaTemporanea('mappa');
 const scene = join(radice, 'scene');
 const mappe = join(radice, 'mappe');
 let server;
