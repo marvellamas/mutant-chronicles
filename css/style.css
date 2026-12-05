@@ -3268,3 +3268,9 @@ p.da-applicare { margin: 0.2rem 0 0.5rem; }
 .griglia-categorie .cat-btn[aria-pressed="true"] { outline: 2px solid var(--cat); background: color-mix(in srgb, var(--cat) 14%, var(--sfondo)); }
 .cat-btn.rete { border-style: dashed; display: inline-flex; min-height: 2.75rem; gap: 0.3rem; align-items: center; padding: 0.15rem 0.4rem; border-left: 4px solid var(--cat); border-radius: 4px; background: var(--sfondo); color: inherit; }
 .categoria-aperta .titolo-categoria { margin: 0.2rem 0; }
+
+/* Lotto 277: la dotazione di squadra ha quattro colonne, e a 820 px devono vedersi tutte senza scorrere. */
+.dotazione-squadra table { width: 100%; font-size: 0.78rem; }
+.dotazione-squadra th, .dotazione-squadra td { padding: 0.2rem; text-align: left; overflow-wrap: anywhere; }
+.dotazione-squadra td:nth-child(2), .dotazione-squadra th:nth-child(2) { overflow-wrap: normal; }
+.dotazione-squadra td:not(:nth-child(2)) { white-space: nowrap; }

@@ -109,5 +109,6 @@ Totale: 3 + 1 + 3 + 1 + 4 + 3 + 4 + 3 = **22**. I 19 non ancora fatti sono dichi
 
 ## Stato
 
-- Gruppo 1: **fatto** (lotto 276). Restano i gruppi 2–8, 19 mezzi.
+- Gruppo 1: **fatto** (lotto 276).
+- Gruppo 2: **fatto** (lotto 277, Pursuit T4 con la dotazione di squadra; A.332). Restano i gruppi 3–8, 18 mezzi.
 - Veicoli 0.25: **recepita** (edizione e testo); `data/veicoli.json` resta dichiarato alla 0.19 per i profili di prima, i tre nuovi dichiarano `fonte_edizione` 0.25.

@@ -2730,6 +2730,104 @@
    ],
    "dotazione": "Attrezzi professionali, cric, due ruote di scorta e cavo da traino. Estintori, corredo medico, acqua e razioni.",
    "senza_energia_precedente": true
+  },
+  {
+   "id": "pursuit-t4",
+   "nome": "Pursuit T4",
+   "paragrafo": "§18.1",
+   "fonte_edizione": "Veicoli 0.25",
+   "tipo": "terrestre",
+   "descrizione": "SUV blindato urbano per pattugliamento, scorta e intervento, con dotazione protetta per cinque operatori.",
+   "equipaggio": {
+    "conducente": 1,
+    "posti": 5,
+    "composizione": "pilota e quattro passeggeri"
+   },
+   "dimensioni": {
+    "lunghezza_m": 5.4,
+    "larghezza_m": 2.1,
+    "ingombro_q": "4 × 2"
+   },
+   "altezza": {
+    "m": 2.1
+   },
+   "massa_kg": 3000,
+   "carico_kg": 1000,
+   "bagagliaio_litri": "600 litri; 1.500 litri con sedili posteriori ripiegati e due posti utilizzabili",
+   "vano_sicurezza_litri": "300 litri, compresi nel bagagliaio",
+   "bagagliaio_libero_litri": "300 litri; 1.200 litri con sedili posteriori ripiegati",
+   "mov_q": 50,
+   "man": 2,
+   "qualita": "Non comune",
+   "ps_integrita": 12,
+   "ar": {
+    "totale": 4,
+    "magica": 0
+   },
+   "corazzato": 1,
+   "pi": {
+    "corpo": 50,
+    "propulsione": 30,
+    "motore": 20
+   },
+   "prezzo_cr": 218000,
+   "reperibilita": "Rara",
+   "alimentazione": {
+    "formato": "mec-rosso",
+    "quantita": 1,
+    "km_per_carica": 100
+   },
+   "supporto_vitale": {
+    "verde": {
+     "formato": "cec-verde",
+     "quantita": 1,
+     "carica_per_giorno": 1
+    },
+    "aria": {
+     "bombole": 2,
+     "ore_massime": 16
+    },
+    "testo": "Ossigeno: due bombole dimensionate per l’impianto, 16 ore effettive con cinque occupanti. Il manuale non dà prezzo e ricarica di queste bombole (A.330)."
+   },
+   "armi": [],
+   "proprieta": [
+    {
+     "nome": "Trazione integrale",
+     "testo": "La trazione integrale riduce di 1, fino a un minimo di 0, le penalità dovute al terreno sconnesso.",
+     "pilotare_terreno": 1
+    },
+    {
+     "nome": "Ignifugo 1",
+     "testo": "Ignifugo 1.",
+     "valore": 1
+    }
+   ],
+   "sistemi": [
+    {
+     "nome": "Comunicatore ponte",
+     "testo": "Comunicatore ponte da 50 km.",
+     "km": 50
+    },
+    {
+     "nome": "Navigatore, telecamere e registrazione",
+     "testo": "Navigatore, telecamere perimetrali e notturne, rilevatori ambientali e registratore di bordo."
+    },
+    {
+     "nome": "Segnalazione",
+     "testo": "Lampeggianti, sirena e altoparlante esterno."
+    },
+    {
+     "nome": "Cabina sigillabile",
+     "testo": "Cabina sigillabile con filtrazione atmosferica."
+    },
+    {
+     "nome": "Vano di sicurezza",
+     "testo": "Armadio integrato da 300 litri, fissato allo scafo, con serratura elettronica, apertura meccanica d’emergenza e alloggiamenti antiurto. Accesso dal portellone posteriore senza sacrificare i cinque posti. È compreso nel volume del bagagliaio."
+    }
+   ],
+   "dotazione": "Kit medico, estintore e attrezzi professionali per manutenzione. Nel vano di sicurezza, la dotazione standard della squadra (§18.2).",
+   "dotazione_squadra": "squadra-urbana",
+   "senza_energia_precedente": true
   }
  ],
  "opportunita": {
@@ -2938,8 +3036,8 @@
  },
  "corpus": {
   "edizione": "0.21",
-  "mezzi_nel_manuale": 13,
-  "profili": 9,
+  "mezzi_nel_manuale": 14,
+  "profili": 10,
   "fuori_catalogo": 4,
   "campi_letti": {
    "autovettura-civile": 10,
@@ -3203,15 +3301,116 @@
     "gruppo": 6
    },
    {
-    "nome": "Pursuit T4",
-    "paragrafo": "§18.1",
-    "gruppo": 2
-   },
-   {
     "nome": "Pursuit T4 SIA",
     "paragrafo": "§18.3",
     "gruppo": 3
    }
   ]
+ },
+ "dotazioni_squadra": {
+  "_nota": "Veicoli 0.25 §18.2: la stessa dotazione è compresa nei due allestimenti del Pursuit T4, quindi è scritta una volta e il profilo la cita. Il costo di ogni riga viene dal catalogo (rif × quantità, src/veicoli-risolvi.js); il peso è quello della riga del manuale, perché il catalogo non lo dà. I totali si calcolano.",
+  "squadra-urbana": {
+   "paragrafo": "§18.2",
+   "fonte_edizione": "Veicoli 0.25",
+   "voci": [
+    {
+     "quantita": 5,
+     "nome": "Carabine Punisher con lanciagranate integrato",
+     "rif": "armi_distanza_corporative:carabina-punisher",
+     "peso_kg": 22.5
+    },
+    {
+     "quantita": 5,
+     "nome": "Soprabiti SIA",
+     "rif": "rinforzi:soprabito-sia",
+     "peso_kg": 10
+    },
+    {
+     "quantita": 5,
+     "nome": "Elmetti SIA Recon",
+     "rif": "elmetti:elmetto-sia-recon",
+     "peso_kg": 8
+    },
+    {
+     "quantita": 15,
+     "nome": "Caricatori Punisher da 30 colpi",
+     "rif": "munizioni:caricatore-vuoto-per-arma-media",
+     "peso_kg": 3.75
+    },
+    {
+     "quantita": 450,
+     "nome": "Proiettili ordinari da fucile",
+     "rif": "munizioni:proiettili-da-fucile",
+     "peso_kg": 11.25
+    },
+    {
+     "quantita": 10,
+     "nome": "Caricatori AXIS 227 da 15 colpi",
+     "rif": "munizioni:caricatore-vuoto-per-arma-leggera",
+     "peso_kg": 1.5
+    },
+    {
+     "quantita": 150,
+     "nome": "Proiettili ordinari da pistola",
+     "rif": "munizioni:proiettili-da-pistola",
+     "peso_kg": 1.8
+    },
+    {
+     "quantita": 5,
+     "nome": "Torce tattiche",
+     "rif": "accessori_armi:torcia-tattica",
+     "peso_kg": 0.75
+    },
+    {
+     "quantita": 10,
+     "nome": "Granate fumogene",
+     "rif": "corredi_dispositivi:granata-fumogena",
+     "peso_kg": 5
+    },
+    {
+     "quantita": 10,
+     "nome": "Granate elettroshock",
+     "rif": "corredi_dispositivi:granata-elettroshock",
+     "peso_kg": 4.5
+    },
+    {
+     "quantita": 1,
+     "nome": "Kit di pronto soccorso Professionale, 5 applicazioni",
+     "rif": "sanitario:kit-di-pronto-soccorso-professionale",
+     "peso_kg": 1.5
+    },
+    {
+     "quantita": 1,
+     "nome": "Pistola sanitaria",
+     "rif": "sanitario:pistola-sanitaria",
+     "peso_kg": 0.9
+    },
+    {
+     "quantita": 5,
+     "nome": "Cartucce sanitarie Coagulanti",
+     "rif": "sanitario:cartuccia-coagulante",
+     "peso_kg": 0.15
+    },
+    {
+     "quantita": 5,
+     "nome": "Cartucce sanitarie Curative",
+     "rif": "sanitario:cartuccia-curativa",
+     "peso_kg": 0.15
+    },
+    {
+     "quantita": 5,
+     "nome": "NEC Verdi 3 di riserva per gli elmetti",
+     "rif": "nec:verde-standard",
+     "peso_kg": 0.5
+    }
+   ],
+   "note": [
+    "La dotazione mobile rientra nel carico utile.",
+    "Le cinque AXIS 227 e i caricatori già indossati dagli operatori appartengono alla dotazione personale e non vengono acquistati di nuovo con il mezzo.",
+    "Per ciascuna Carabina Punisher: tre caricatori da 30 colpi, uno inserito e due di riserva. Per ciascuna AXIS 227 personale: due caricatori di riserva da 15 colpi.",
+    "I Soprabiti SIA sono rinforzi leggeri compatibili con Divisa d’ordinanza SIA o Divisa operativa SIA: AR +1 e requisito FOR +1. Non sono un’armatura autonoma.",
+    "Gli elmetti sono SIA Recon correnti, non gli elmetti ASA storici dei PG."
+   ]
+  }
  }
 }

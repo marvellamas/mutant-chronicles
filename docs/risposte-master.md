@@ -3553,3 +3553,4 @@ prove da sbloccare, quattro voci di catalogo e interfaccia, e i controlli chiusi
 - **A.329** — costo dei ricambi per PI e tariffa d'officina dei mezzi nuovi.
 - **A.330** — prezzo, peso, tempo e costo di ricarica delle bombole «dimensionate per l'impianto».
 - **A.331** — con due o più accumulatori, che cos'è un ricambio e da quale si consuma.
+- **A.332** (lotto 277) — il capitolo 18 non dà ingombro di trasporto, piazzola né passaggio libero del Pursuit T4.

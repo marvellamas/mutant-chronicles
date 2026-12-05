@@ -103,7 +103,7 @@
     "forma": "testo semplice (text/plain): nel testo non ci sono le immagini, il grassetto né i livelli dei titoli; un titolo si riconosce dalla sua numerazione",
     "capitoli": {
      "dentro": "capitoli 1–13, §16.1 e i §§16.3, 16.5, 16.6 (Vigilant T4, Carrier T6, Carrier T8).",
-     "fuori": "gli altri diciannove mezzi dei capitoli 16–18, dichiarati uno per uno in data/veicoli.json → da_recepire (docs/piano-veicoli-16-18.md)."
+     "fuori": "gli altri diciotto mezzi dei capitoli 16–18, dichiarati uno per uno in data/veicoli.json → da_recepire (docs/piano-veicoli-16-18.md)."
     }
    },
    "versioni_mai_viste": {

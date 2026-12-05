@@ -81,8 +81,29 @@ function riempiAccumulatore(a, dati, dove, doppioni) {
   return nome;
 }
 
+/** Il costo di ogni voce di una dotazione di squadra: quantità × prezzo di catalogo (lotto 277, §18.2). */
+function riempiDotazioni(dati) {
+  for (const [id, d] of Object.entries(dati?.veicoli?.dotazioni_squadra ?? {})) {
+    if (id.startsWith('_') || !isOggetto(d) || d._risolto) continue;
+    const doppioni = [];
+    for (const [i, x] of (d.voci ?? []).entries()) {
+      const c = voceCatalogo(x.rif, dati)?.costo;
+      if (typeof c === 'number') riempi(x, { costo_cr: x.quantita * c }, `voci[${i}]`, doppioni);
+    }
+    d._risolto = true;
+    if (doppioni.length) d._doppioni = doppioni;
+  }
+}
+
+/** I totali di una dotazione di squadra: si calcolano, non si scrivono. null dove una riga non ha il numero. */
+export function totaliDotazione(d) {
+  const somma = (k) => ((d?.voci ?? []).every((x) => typeof x[k] === 'number') ? Math.round(d.voci.reduce((a, x) => a + x[k], 0) * 100) / 100 : null);
+  return { costo_cr: somma('costo_cr'), peso_kg: somma('peso_kg') };
+}
+
 /** Completa i profili che usano rif e formati. Si può chiamare più volte: la seconda non fa niente. */
 export function risolviVeicoli(dati) {
+  riempiDotazioni(dati);
   for (const p of dati?.veicoli?.profili ?? []) {
     if (!isOggetto(p) || p._risolto) continue;
     const usa = p.alimentazione?.formato || p.supporto_vitale?.verde?.formato || (p.armi ?? []).some((a) => a?.dal_catalogo);

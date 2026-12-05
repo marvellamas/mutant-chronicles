@@ -238,7 +238,8 @@ const RISPOSTE = [
   }],
   ['A.304', 'i mezzi dei capitoli 16, 17 e 18 restano fuori dal catalogo finché non si sa quali servono al tavolo', () => {
     const nomi = new Set(dati.veicoli.profili.map((p) => p.nome));
-    for (const m of ['Recon T6', 'Bastion TC', 'Warden TC', 'Pursuit T4']) assert.equal(nomi.has(m), false, m);
+    // lotti 276 e 277: i gruppi 1 e 2 sono entrati; questi tre aspettano il loro gruppo
+    for (const m of ['Recon T6', 'Bastion TC', 'Warden TC']) assert.equal(nomi.has(m), false, m);
     assert.equal(dati.veicoli.corpus.profili, dati.veicoli.profili.length, 'il conto dei profili è dichiarato e torna');
   }],
   // lotto 238: il trasporto a bordo di una nave e il recupero dello scudo. Qui non si rilegge il manuale riga per

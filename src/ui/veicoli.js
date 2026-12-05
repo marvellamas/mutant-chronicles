@@ -10,6 +10,7 @@ import { cambiaDotazioneExtra } from '../valore-veicolo.js';
 import { recuperaScudo, statoScudo } from '../scudo-veicolo.js';
 import { quadroTrasporto, datiDaMostrare } from '../trasporto-veicolo.js';
 import { h, segno } from './dom.js';
+import { totaliDotazione } from '../veicoli-risolvi.js';
 import { rigaProvenienzaProfilo, edizioneCorrenteVeicoli, motivoIndietroProfilo } from '../provenienza-veicoli.js';
 import { infoValore } from './tooltip.js';
 import { rigaScelte } from './pannello-passi.js';
@@ -366,7 +367,7 @@ function schedaVeicolo(ctx, mezzo, pilotare, registro = null) {
     v.vista.fuoriUso ? h('p', { class: 'riquadro errore' }, 'Fuori uso: Corpo principale o Motore a 0 PI. Il mezzo non funziona, non esplode e il movimento residuo prosegue (§5.5).') : null,
     v.gruppo && !registro ? h('p', { class: 'nota' }, 'Veicolo del gruppo: senza il server le modifiche restano in questa scheda (A.91).') : null,
     h('div', { class: 'veicolo-colonne' },
-      h('div', {}, profiloVeicolo(v, d, { ctx, mezzo, aggiorna }), pilotareVeicolo(v, d), andatureVeicolo(ctx, mezzo, v, aggiorna), dotazioneVeicolo(v), valoreEsemplareUi(v, d, { ctx, mezzo, aggiorna }), trasportoUi(v, d)),
+      h('div', {}, profiloVeicolo(v, d, { ctx, mezzo, aggiorna }), pilotareVeicolo(v, d), andatureVeicolo(ctx, mezzo, v, aggiorna), dotazioneVeicolo(v), dotazioneSquadraUi(v, d), valoreEsemplareUi(v, d, { ctx, mezzo, aggiorna }), trasportoUi(v, d)),
       h('div', {}, struttureVeicoloUi(ctx, mezzo, v, aggiorna), rinforziVeicolo(mezzo, v, aggiorna, ctx), necVeicolo(ctx, mezzo, v, aggiorna), munizioniVeicolo(ctx, mezzo, v, aggiorna))),
     v.risorse?.neverlost ? neverlostUi(ctx, mezzo, v, aggiorna) : null,
     armiEProprieta(v),
@@ -411,6 +412,21 @@ function dotazioneVeicolo(v) {
     h('summary', {}, v.dotazione.esemplare ? 'Dotazione di questo esemplare' : 'Dotazione standard'),
     h('p', { class: 'nota' }, v.dotazione.testo),
     v.dotazione.nota ? h('p', { class: 'nota' }, v.dotazione.nota) : null);
+}
+
+/** La dotazione di squadra del mezzo (§18.2, lotto 277): si legge, con i totali calcolati; non sposta oggetti. */
+function dotazioneSquadraUi(v, d) {
+  const q = d.veicoli?.dotazioni_squadra?.[v.profilo.dotazione_squadra];
+  if (!q) return null;
+  const n = (x) => (typeof x === 'number' ? x.toLocaleString('it-IT') : '—');
+  const tot = totaliDotazione(q);
+  return dettagliRicordati('dotazione-squadra', { class: 'dotazione-squadra' },
+    h('summary', {}, `Dotazione di squadra (${q.paragrafo}): ${q.voci.length} voci`),
+    h('div', { class: 'tabella-scorre' }, h('table', { class: 'tabella compatta' },
+      h('thead', {}, h('tr', {}, ['Q.tà', 'Equipaggiamento', 'cr', 'kg'].map((x) => h('th', {}, x)))),
+      h('tbody', {}, q.voci.map((x) => h('tr', {}, h('td', {}, n(x.quantita)), h('td', {}, x.nome), h('td', {}, n(x.costo_cr)), h('td', {}, n(x.peso_kg))))),
+      h('tfoot', {}, h('tr', {}, h('td', {}), h('th', {}, 'Totale dotazione'), h('td', {}, n(tot.costo_cr)), h('td', {}, n(tot.peso_kg)))))),
+    q.note.map((x) => h('p', { class: 'nota' }, x)));
 }
 
 /**
@@ -973,7 +989,7 @@ function trasportoUi(v, d) {
     // lotto 238, punto C: i quattro che si LEGGONO e non calcolano niente. Quali siano lo dicono i dati
     // (trasporto.da_mostrare): quando i mezzi dei capitoli 16, 17 e 18 entreranno, compariranno da sé.
     ...datiDaMostrare(v.profilo, d).map((x) => h('p', { class: 'nota dato-mostrato' },
-      h('strong', {}, `${x.nome}: `), `${x.valore}${x.unita ? ` ${x.unita}` : ''}`)),
+      h('strong', {}, `${x.nome}: `), `${x.valore}${x.unita && !String(x.valore).includes(x.unita) ? ` ${x.unita}` : ''}`)),
     ...q.navi.map((x) => h('p', { class: `nota esito-trasporto esito-${x.esito.esito.replace(/ /g, '-')}` },
       h('strong', {}, `${x.nome}: `), x.esito.frase)));
 }

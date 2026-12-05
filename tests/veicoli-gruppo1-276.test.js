@@ -149,12 +149,13 @@ for (const [id, titolo, dopo] of GRUPPO) {
   });
 }
 
-test('i ventidue della A.304: tre nel catalogo, diciannove dichiarati col loro gruppo, e il manuale li ha tutti', () => {
+// lotto 277: anche il gruppo 2 (Pursuit T4) è nel catalogo
+test('i ventidue della A.304: quattro nel catalogo, diciotto dichiarati col loro gruppo, e il manuale li ha tutti', () => {
   const R = dati.veicoli.da_recepire.mezzi;
-  assert.equal(R.length + GRUPPO.length, 22);
+  assert.equal(R.length + GRUPPO.length + 1, 22);
   for (const m of R) {
     assert.ok(RIGHE.includes(`${m.paragrafo.slice(1)} ${m.nome}`), `${m.nome} ${m.paragrafo}`);
-    assert.ok(m.gruppo >= 2 && m.gruppo <= 8, m.nome);
+    assert.ok(m.gruppo >= 3 && m.gruppo <= 8, m.nome);
     assert.equal(dati.veicoli.profili.some((p) => p.nome === m.nome), false, m.nome);
   }
 });

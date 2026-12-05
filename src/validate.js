@@ -3583,6 +3583,18 @@ function validaVeicoli(dati, err) {
   }
   // profili dei mezzi (§9, §10)
   const qualita = dati.regole?.integrita?.ps_per_qualita ?? {};
+  // lotto 277: le dotazioni di squadra (§18.2): ogni voce è nel catalogo e il costo non si riscrive
+  for (const [id, d] of Object.entries(v.dotazioni_squadra ?? {})) {
+    if (id.startsWith('_')) continue;
+    for (const x of d?._doppioni ?? []) err(F, `dotazioni_squadra.${id}.${x}`, 'scritto in due posti: il costo viene dal catalogo (quantità × prezzo)');
+    (d?.voci ?? []).forEach((x, j) => {
+      const k = `dotazioni_squadra.${id}.voci[${j}] (${x?.nome})`;
+      if (!isTesto(x?.nome) || !isIntero(x?.quantita) || x.quantita < 1) err(F, k, 'nome e quantità intera ≥ 1 attesi');
+      if (!voceCatalogo(x?.rif, dati)) err(F, `${k}.rif`, `«${x?.rif}» non è nel catalogo`);
+      else if (typeof x.costo_cr !== 'number') err(F, `${k}.rif`, 'la voce del catalogo non ha un prezzo');
+      if (typeof x?.peso_kg !== 'number' || x.peso_kg < 0) err(F, `${k}.peso_kg`, 'peso della riga atteso');
+    });
+  }
   const ids = new Set();
   (v.profili ?? []).forEach((p, i) => {
     const k = `profili[${i}] (${p?.nome})`;
@@ -3591,6 +3603,7 @@ function validaVeicoli(dati, err) {
     else ids.add(p.id);
     // lotto 276: ciò che viene dal catalogo o dai formati non si riscrive nel profilo (src/veicoli-risolvi.js)
     for (const x of p?._doppioni ?? []) err(F, `${k}.${x}`, 'scritto in due posti: viene già dal catalogo delle armi, dai formati degli accumulatori o dal calcolo');
+    if (p?.dotazione_squadra !== undefined && !isOggetto(v.dotazioni_squadra?.[p.dotazione_squadra])) err(F, `${k}.dotazione_squadra`, `«${p.dotazione_squadra}» non è in dotazioni_squadra`);
     for (const [dove, a] of [['alimentazione', p?.alimentazione], ['supporto_vitale.verde', p?.supporto_vitale?.verde]]) {
       if (a?.formato && !v.formati_energia?.[a.formato]) err(F, `${k}.${dove}.formato`, `«${a.formato}» non è in formati_energia`);
     }
