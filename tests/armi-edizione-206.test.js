@@ -50,7 +50,7 @@ test('il lettore legge tutte le colonne che le tabelle d’arma dichiarano', () 
   const ignote = etichetteNonRiconosciute(testoManuale('armamenti')).map((x) => x.etichetta);
   for (const x of ignote) {
     assert.ok(
-      ['Categoria', 'Cartucce', 'Costo vuoto', 'Vantaggi compresi', 'Descrizione', 'Compatibilità', 'Tipo', 'Proprietà comprese oltre al profilo'].includes(x),
+      ['Categoria', 'Cartucce', 'Costo vuoto', 'Vantaggi compresi', 'Descrizione', 'Compatibilità', 'Tipo', 'Tipo e ingombro', 'Proprietà comprese oltre al profilo'].includes(x),
       `etichetta non riconosciuta e non dichiarata: «${x}» — va letta o messa fra quelle che non sono d’arma`,
     );
   }

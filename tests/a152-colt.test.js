@@ -25,8 +25,8 @@ test('niente più «tamburo pieno in 1 AzP»: vale la A.135', () => {
   const cat = catalogo(dati);
   const colt = cat.perRif.get('armi_distanza_corporative:colt-hammershot');
   assert.doesNotMatch(colt.note_manuale, /tamburo con munizioni pronte richiede 1 AzP/);
-  assert.match(colt.note_manuale, /A\.135/);
-  assert.match(colt.note_manuale, /2 cartucce per AzP/);
+  // lotto 280: la nota è il paragrafo degli Armamenti 0.95, che dice la regola senza citare il numero della risposta
+  assert.match(colt.note_manuale, /2 cartucce per 1 AzP/);
   // e il motore ricarica il revolver a inserimento singolo, come vuole la A.135
   assert.equal(modoRicarica(colt, dati).modo, 'inserimento');
   assert.equal(modoRicarica(colt, dati).carichino, 'tamburo', 'e accetta il carichino per tamburo');

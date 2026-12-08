@@ -1,5 +1,5 @@
 {
-  "versione_manuale": "Armamenti 0.92",
+  "versione_manuale": "Armamenti 0.95",
   "fonte": "Manuale degli Armamenti v0.50, §7.4 Scudi e protezioni (pp. 23–30): tabelle §7.4.2 e §7.4.11, schede in prosa §7.4.1, §7.4.4–7.4.10, proprietà §7.4.3; lotto 3",
   "_nota": "Generato da tools/lotti/lotto3_scudi.mjs; da qui in poi si modifica questo file. «parata» sono i modificatori propri dello Scudo alle Parate (§7.4.11), prima di armatura, FOR insufficiente e altri effetti; «profili_alternativi» sono le condizioni che li cambiano (SIN collegato, Scudo Magico, Contenimento, Antiesplosione). Le proprietà e le note delle schede corporative sono trascritte dal testo in prosa.",
   "regole": [
@@ -56,7 +56,7 @@
       "proprieta": [],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -91,7 +91,7 @@
       "proprieta": [],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -134,12 +134,12 @@
         "attacchi_ravvicinati": -1,
         "attacchi_distanza": -1
       },
-      "_nota_penalita": "Armamenti 0.92 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
+      "_nota_penalita": "Armamenti 0.95 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "penalita": "Armamenti 0.92",
-          "proprieta.Ingombrante": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "penalita": "Armamenti 0.95",
+          "proprieta.Ingombrante": "Armamenti 0.95"
         }
       }
     },
@@ -187,7 +187,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -231,7 +231,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -301,12 +301,12 @@
         "attacchi_ravvicinati": -1,
         "attacchi_distanza": -1
       },
-      "_nota_penalita": "Armamenti 0.92 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
+      "_nota_penalita": "Armamenti 0.95 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "penalita": "Armamenti 0.92",
-          "proprieta.Ingombrante": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "penalita": "Armamenti 0.95",
+          "proprieta.Ingombrante": "Armamenti 0.95"
         }
       }
     },
@@ -350,7 +350,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -390,7 +390,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -438,7 +438,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -489,12 +489,12 @@
         "attacchi_ravvicinati": -1,
         "attacchi_distanza": -1
       },
-      "_nota_penalita": "Armamenti 0.92 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
+      "_nota_penalita": "Armamenti 0.95 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "penalita": "Armamenti 0.92",
-          "proprieta.Ingombrante": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "penalita": "Armamenti 0.95",
+          "proprieta.Ingombrante": "Armamenti 0.95"
         }
       }
     },
@@ -542,7 +542,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -582,7 +582,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -652,12 +652,12 @@
         "attacchi_ravvicinati": -1,
         "attacchi_distanza": -1
       },
-      "_nota_penalita": "Armamenti 0.92 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
+      "_nota_penalita": "Armamenti 0.95 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "penalita": "Armamenti 0.92",
-          "proprieta.Ingombrante": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "penalita": "Armamenti 0.95",
+          "proprieta.Ingombrante": "Armamenti 0.95"
         }
       }
     },
@@ -705,7 +705,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -757,7 +757,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -816,12 +816,12 @@
         "attacchi_ravvicinati": -1,
         "attacchi_distanza": -1
       },
-      "_nota_penalita": "Armamenti 0.92 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
+      "_nota_penalita": "Armamenti 0.95 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "penalita": "Armamenti 0.92",
-          "proprieta.Ingombrante": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "penalita": "Armamenti 0.95",
+          "proprieta.Ingombrante": "Armamenti 0.95"
         }
       }
     },
@@ -872,12 +872,12 @@
         "attacchi_ravvicinati": -1,
         "attacchi_distanza": -1
       },
-      "_nota_penalita": "Armamenti 0.92 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
+      "_nota_penalita": "Armamenti 0.95 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "penalita": "Armamenti 0.92",
-          "proprieta.Ingombrante": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "penalita": "Armamenti 0.95",
+          "proprieta.Ingombrante": "Armamenti 0.95"
         }
       }
     },
@@ -921,7 +921,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -965,7 +965,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1005,7 +1005,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1049,7 +1049,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1100,12 +1100,12 @@
         "attacchi_ravvicinati": -1,
         "attacchi_distanza": -1
       },
-      "_nota_penalita": "Armamenti 0.92 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
+      "_nota_penalita": "Armamenti 0.95 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "penalita": "Armamenti 0.92",
-          "proprieta.Ingombrante": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "penalita": "Armamenti 0.95",
+          "proprieta.Ingombrante": "Armamenti 0.95"
         }
       }
     },
@@ -1149,7 +1149,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1189,7 +1189,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1240,12 +1240,12 @@
         "attacchi_ravvicinati": -1,
         "attacchi_distanza": -1
       },
-      "_nota_penalita": "Armamenti 0.92 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
+      "_nota_penalita": "Armamenti 0.95 §7.4 e Giocatore 0.69 §5.9 (revisione approvata il 24/11/2026): la categoria Enorme dà −1 VA agli attacchi e alle Prove di Agilità. Il −1 NON si applica alle Prove di Difese, comprese Schivate e Parate: per questo qui non c’è una chiave «difese», e il validatore non la ammette. Lo esclude src/equipaggiamento.js → penalitaScudo.",
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "penalita": "Armamenti 0.92",
-          "proprieta.Ingombrante": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "penalita": "Armamenti 0.95",
+          "proprieta.Ingombrante": "Armamenti 0.95"
         }
       }
     },
@@ -1327,7 +1327,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1367,8 +1367,8 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "proprieta.Manutenzione semplice": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "proprieta.Manutenzione semplice": "Armamenti 0.95"
         }
       }
     },
@@ -1416,8 +1416,8 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "proprieta.Contenimento 1": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "proprieta.Contenimento 1": "Armamenti 0.95"
         }
       }
     },
@@ -1457,7 +1457,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1497,7 +1497,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1537,8 +1537,8 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "proprieta.Struttura robusta": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "proprieta.Struttura robusta": "Armamenti 0.95"
         }
       }
     },
@@ -1578,8 +1578,8 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "proprieta.Manutenzione semplice": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "proprieta.Manutenzione semplice": "Armamenti 0.95"
         }
       }
     },
@@ -1619,8 +1619,8 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "proprieta.Manutenzione semplice": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "proprieta.Manutenzione semplice": "Armamenti 0.95"
         }
       }
     },
@@ -1660,7 +1660,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1700,7 +1700,7 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     },
@@ -1740,8 +1740,8 @@
       ],
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92",
-          "proprieta.Struttura robusta": "Armamenti 0.92"
+          "mov": "Armamenti 0.95",
+          "proprieta.Struttura robusta": "Armamenti 0.95"
         }
       }
     },
@@ -1796,7 +1796,7 @@
       },
       "_edizione": {
         "campi": {
-          "mov": "Armamenti 0.92"
+          "mov": "Armamenti 0.95"
         }
       }
     }

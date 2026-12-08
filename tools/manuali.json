@@ -51,18 +51,18 @@
    "nome": "Manuale degli Armamenti",
    "drive": "1eDZJHfgBIYPvzKg78tEGwiLtrI_6gzpQOIfJA9aYiYg",
    "formato": "doc",
-   "versione": "0.92",
-   "testo": "armamenti-0.92.md",
-   "modificato": "2026-11-25T15:36:32Z",
+   "versione": "0.95",
+   "testo": "armamenti-0.95.md",
+   "modificato": "2026-12-06T17:02:34Z",
    "recepita": {
-    "versione": "0.90",
-    "quando": "2026-11-20",
-    "lotto": 231,
-    "cosa": "Impronta riscaricata 69efdd855282 = quella del registro delle 11:22 UTC. Il testo è lo stesso delle 10:38 già salvato come 0.89 dal lotto 229 (compreso tutto il §7.28.3: Thunder TC, Storm T8, Sentinel TC): cambiano il numero, il «Registro delle modifiche 0.89 → 0.90» e la forma dei titoli e delle tabelle del §7.28.3. Le armi del catalogo rilette sulla 0.90: 222 voci su 222 identiche al lotto 230. Cannoni, lanciamissili e artiglieria (§§7.28.2–7.28.3) hanno profilo di combattimento, ma «specifiche autonome di acquisto, massa, Integrità e FOR restano da definire» e i mezzi che li montano (Veicoli cap. 16–17) non sono leggibili: nessuna voce nel catalogo (A.305).",
-    "documento": "docs/diff-lotto231-2026-11-20.md"
+    "versione": "0.95",
+    "quando": "2026-12-08",
+    "lotto": 280,
+    "cosa": "Due profili cambiati (E&L del 05/12/2026): Colt Hammershot VA −1 → 0, Equalizer danno 1d6+3 → 1d6+2; nota della Colt allineata al tamburo da quattro colpi. Il resto del testo nuovo sono ingombri, taglie e agganci, che l’app non conta (docs/diff-manuali-0-70-0-95-0-46.md). 0.93 e 0.94 mai viste.",
+    "documento": "docs/diff-manuali-0-70-0-95-0-46.md"
    },
-   "confronto": "alla cieca (in sezione 7 del Doc non c’è la riga della 0.90; l’ultima è la 0.89)",
-   "nota": "Lotto 255: recepita la 0.92 (Drive 25/11 15:36). §7.4: penalità degli scudi per categoria (la revisione del 24/11), profili d’attacco degli scudi per taglia con i tre modelli speciali e i rimandi ai Talenti, Ingombrante che richiama la categoria senza raddoppiarla, e il richiamo al Maldestro in Difesa rettificato. La 0.91 non è stata recepita a parte: il suo contenuto è dentro la 0.92, e il registro delle modifiche della 0.92 lo dichiara."
+   "confronto": "alla cieca (in sezione 7 del Doc non c’è la riga della 0.95); la decisione sulle due armi è nell’E&L del 05/12/2026",
+   "nota": "Lotto 280: recepita la 0.95 (Drive 06/12 17:02)."
   },
   {
    "id": "equipaggiamento",
@@ -578,6 +578,11 @@
    "testo": "archivio/veicoli-0.21.md",
    "archiviato": "2026-11-23",
    "motivo": "Superata dalla 0.23 col lotto 236, e nessun dato la cita: data/veicoli.json dichiara la 0.19 (edizioni_in_attesa) e la 0.10 resta come rete del lettore. Un archiviato non è un doppione: resta leggibile, fuori dalla cartella di lavoro (regola 5 del protocollo)."
+  },
+  {
+   "testo": "archivio/armamenti-0.92.md",
+   "archiviato": "2026-12-08",
+   "motivo": "Nessun dato la cita più dal lotto 280: le etichette sono passate alla 0.95."
   }
  ],
  "_confronto": "Lotto 191: il campo `confronto` di una voce dice come si è arrivati a conoscere che cosa è cambiato in quell'edizione. «alla cieca» vuol dire che in sezione 7 del Doc «Per Davide» non c'è la riga di registro di quella pubblicazione, e la differenza è stata ricavata dal solo diff dei testi: per quei manuali una differenza ambigua è un'ipotesi, non una certezza, e chi lavora al lotto B o C deve saperlo. La ricognizione del 190 ha trovato 3 righe su 27 pubblicazioni (Magia 1.16, Equipaggiamento 0.40, Mostri 0.47).",
