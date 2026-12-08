@@ -511,6 +511,8 @@ La v1 (creazione al 1° livello) è chiusa. Oggi il progetto comprende:
 
 - **Gruppo 2 dei mezzi: il Pursuit T4** (05/12/2026, lotto 277, `docs/diff-lotto277-2026-12-05.md`): catalogo a 10 profili, 18 mezzi in `da_recepire`. La **dotazione di squadra** sta in `veicoli.dotazioni_squadra` (il profilo la cita con `dotazione_squadra`; il Pursuit T4 SIA citerà la stessa): costo = quantità × catalogo, totali calcolati, solo il peso scritto; è un elenco da leggere. Primo numero libero: **A.333**.
 - **Le prove non lasciano niente** (05/12/2026, lotto 278, `docs/diff-lotto278-2026-12-05.md`): le cartelle temporanee di test e strumenti di prova si creano solo con `cartellaTemporanea()` di `tools/cartelle-temporanee.mjs` (mai `mkdtempSync`); il browser delle prove si apre solo da `tests/browser-vero.js`. `npm test` gira in una cartella temporanea sua ed è rosso se resta qualcosa. **Non redirigere `TEMP` a mano attorno a `npm test`** (le cartelle `tmp-test…` venivano da lì). Resti vecchi: `npm run pulisci-prove` (senza `--conferma` non tocca niente).
+- **Colt Hammershot ed Equalizer; tre manuali letti** (08/12/2026, lotto 280, `docs/diff-manuali-0-70-0-95-0-46.md`): E&L del 05/12, Armamenti **0.95** recepita (Colt VA 0, Equalizer 1d6+2; dei sette cambia solo il VA della Colt di Michele). Giocatore 0.70 ed Equipaggiamento 0.46 **letti e non recepiti**: introducono gli **ingombri** (ING, taglia, tasche, vani, agganci), che l’app non conta; stima 5 lotti (lettore e dati delle armi; dati del resto; contenitori e motore; Inventario; stampa), avvisi e mai blocchi. Domande A.333–A.335. Primo numero libero: **A.336**.
+
 Fuori perimetro per ora: tiri automatici fuori dalla plancia; manovre, inseguimenti e collisioni dei veicoli al tavolo.
 
 ## Riferimenti

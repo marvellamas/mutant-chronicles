@@ -394,3 +394,4 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | Secondo gruppo: Pursuit T4 con la dotazione di squadra; domanda A.332 nel pacchetto | 05/12 | 277 |
 | Le prove automatiche non lasciano più niente nella cartella temporanea del PC (nessuna domanda) | 05/12 | 278 |
 | Il Doc «Per Davide» in pari con i lotti 273–277 (domande A.320–A.332), E&L del 05/12 e tre manuali nuovi letti e non recepiti | 08/12 | 279 |
+| Colt Hammershot ed Equalizer (E&L del 05/12) e ricognizione di Giocatore 0.70, Armamenti 0.95, Equipaggiamento 0.46; domande A.333–A.335 nel pacchetto | 08/12 | 280 |

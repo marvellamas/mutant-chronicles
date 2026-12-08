@@ -3584,4 +3584,7 @@ Filtri interni approvati: Viveri e Vestiario → Viveri / Vestiario; Lavoro → 
 Artefatti è anche una vista aggiuntiva degli stessi oggetti classificati per funzione. Un’arma mistica compare sia in Armi sia in Artefatti mantenendo un unico esemplare: quantità, peso, Integrità, riserve e stato sono condivisi, senza duplicazioni.  
 Visualizzazione approvata: dodici pulsanti in una griglia di quattro colonne e tre righe, mantenendo l’ordine indicato. Ogni pulsante mostra il numero di voci possedute. Le categorie vuote restano visibili e attenuate per conservare la posizione delle etichette.  
 Sopra le categorie rimangono visibili la ricerca, i crediti, il peso trasportato e il limite di carico.  
-Stato: specifica di interfaccia approvata e registrata per l’app. Questa registrazione non attesta modifiche al codice o alla versione pubblicata dell’app.  
+Stato: specifica di interfaccia approvata e registrata per l’app. Questa registrazione non attesta modifiche al codice o alla versione pubblicata dell’app.
+
+5 dicembre 2026 — Colt Hammershot (Capitol) ed Equalizer (Bauhaus)  
+Colt Hammershot: VA da −1 a 0; danno invariato a 1d6+3. Equalizer: danno da 1d6+3 a 1d6+2; VA invariato a \+1. Entrambe conservano 4 colpi e le modalità S e TR. Restano invariati gli altri dati di profilo. Riferimento: Manuale degli Armamenti, edizione 0.95.

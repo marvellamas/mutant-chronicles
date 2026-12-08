@@ -3,7 +3,7 @@
  "_protocollo": "docs/manuali-drive.md e la sezione «Protocollo dei manuali» di CLAUDE.md",
  "cartella_lavoro": "1p4jh2tKIN9kRimD4ifzth_YjWUZTH6-6",
  "cartella_archivio": "1tVAzASERKxCEZPCrAf-LFHiYLqhey9Rc",
- "controllato": "2026-12-04",
+ "controllato": "2026-12-08",
  "manuali": [
   {
    "id": "giocatore",
@@ -27,7 +27,15 @@
     ],
     "perché": "Lotto 248: terza intermedia che salta, dopo la Veicoli 0.20 e 0.22 (A.303). Che cosa conteneva lo dice il registro dell’E&L del 24/11, non una deduzione nostra: il blocco «Scudi: protezione, penalità e Assalto Armato» scrive «Recepito nel Manuale del Giocatore v0.67, §§2.16.8, 2.16.27, 3.5.4 e 5.9, e nel Manuale degli Armamenti v0.91, §§7.4, 7.11.1 e 7.22.4». Quindi la 0.67 è l’edizione degli Scudi, e la 0.68 aggiunge i Salti (§5.2.8). Il testo della 0.67 non è recuperabile: il Doc ha una sola revisione."
    },
-   "nota": "Lotto 255: recepita la 0.69 (Drive 25/11 15:36). Porta le due regole approvate il 24/11 nell’E&L — Scudi (§§2.16.8, 2.16.27, 3.5.4, 5.9) e Salti a fasce di Atletica (§5.2.8, tabella nativa) — più il Fallimento Maldestro in Difesa allineato alla tabella dei Maldestri (§5.17, niente −2 VA fisso) e gli Stati da undici a dodici con Avvelenato e Ammalato a fasi (§5.18, A.312)."
+   "nota": "Lotto 255: recepita la 0.69 (Drive 25/11 15:36). Porta le due regole approvate il 24/11 nell’E&L — Scudi (§§2.16.8, 2.16.27, 3.5.4, 5.9) e Salti a fasce di Atletica (§5.2.8, tabella nativa) — più il Fallimento Maldestro in Difesa allineato alla tabella dei Maldestri (§5.17, niente −2 VA fisso) e gli Stati da undici a dodici con Avvelenato e Ammalato a fasi (§5.18, A.312).",
+   "recepimento_in_attesa": {
+    "versione": "0.70",
+    "modificato": "2026-12-03T16:15:28Z",
+    "impronta": "5dd0bf97e406",
+    "testo": "giocatore-0.70.md",
+    "motivo": "Lotto 280 (parte di soli documenti): letta contro la 0.69, non recepita. Nomi nuovi di zaino e cintura e le due tasche da 2 ING; si applica col lotto dei contenitori.",
+    "documento": "docs/diff-manuali-0-70-0-95-0-46.md"
+   }
   },
   {
    "id": "magia",
@@ -81,9 +89,12 @@
     "documento": "docs/diff-lotto212-2026-11-17.md"
    },
    "recepimento_in_attesa": {
-    "versione": "0.43",
-    "motivo": "Lotto 239 (solo documenti): letto contro la 0.42, non recepito. Cambia soltanto il §6.6: trattamenti delle malattie a fasi — supporto (+2 alle PS previste per 24 ore), sospensivo, risolutivo (+1 successo, al massimo uno per fase e per malattia, nessun effetto sui Terminali); nessuno dei trattamenti stabilizza Morente. Il resto è forma (le celle del carico «Oltre FOR × 10 kg» e «fino a FOR × 20 kg», unite in una nella 0.42, e una riga di sottolineatura). Blocco dell’E&L del 23/11.",
-    "documento": "docs/diff-lotto239-2026-11-23.md"
+    "versione": "0.46",
+    "modificato": "2026-12-06T18:49:48Z",
+    "impronta": "1d7d165ac2f5",
+    "testo": "equipaggiamento-0.46.md",
+    "motivo": "Lotto 280 (parte di soli documenti): letta contro la 0.42, non recepita. Sistema degli ingombri (§2.2 e blocchi per capitolo), contenitori nuovi, e il §6.6 della 0.43 che aspetta il playtest (A.312). I dati restano alla edizione di prima.",
+    "documento": "docs/diff-manuali-0-70-0-95-0-46.md"
    }
   },
   {
@@ -238,8 +249,8 @@
    "drive": "1Jg5rqbBtcHGE1E10xYElO_qCDCwh8K87LAInovtpF6A",
    "formato": "doc",
    "testo": "../per-davide.md",
-   "modificato": "2026-12-02T17:58:36Z",
-   "impronta": "8cdb36b2482a",
+   "modificato": "2026-12-08T17:46:29Z",
+   "impronta": "bb341939aff1",
    "nota": "Fonte unica delle domande; lo scrive solo Davide (e Cowork per il pacchetto). docs/protocollo-davide.md. Lotto 255: il cambio del 26/11 13:38 è nostro (Cowork ha applicato i pacchetti dei lotti 253 e 254: il Doc si intitola «Aggiornato al 26 novembre 2026»). Lotto 260: il cambio del 27/11 08:47 è il pacchetto del lotto 257 applicato (copia salvata ora in testo semplice, nessuna riga di Davide in coda). Riletta per intero la coda: in sezione 7 non ci sono risposte nuove — le ultime sono del 19/11, e quelle del 24/11 (Scudi, Salti, A.307–A.312) stanno nell’E&L. Lotto 276: il cambio del 02/12 17:58 è nostro (pacchetto applicato); nessuna risposta nuova di Davide in coda."
   },
   {
@@ -248,8 +259,8 @@
    "drive": "1VaqZaAe4NK5P8A956Eahua_ZT60eh3ohnR2xSqh-tVs",
    "formato": "doc",
    "testo": "../risposte-master-2026-09-26.md",
-   "modificato": "2026-11-30T11:42:09Z",
-   "impronta": "b39a7519d64c",
+   "modificato": "2026-12-05T19:57:25Z",
+   "impronta": "171178ffe9bf",
    "nota": "Lotto 248: riscaricato per intero (regola 10). Blocchi nuovi del 24/11: risposte A.307, A.308, A.309, A.310, A.312 e le due revisioni approvate — «Scudi: protezione, penalità e Assalto Armato» e «Salti ordinari a fasce di Atletica». Registrate in docs/risposte-master.md; da applicare in un lotto a parte, perché toccano valori di combattimento e di movimento."
   }
  ],
