@@ -6,7 +6,7 @@
 
 **Come si legge la colonna «Applicata».** Una data vuol dire che l’app fa quello che Davide ha deciso; «già così» che lo faceva già prima della risposta; «vedi A.n» che il numero è trattato dentro un’altra voce; «chiusa», «ritirata» o «mai usato» che non c’è niente da applicare. Dove la risposta ne supera un’altra, o dove resta una riserva, è scritto nella stessa riga.
 
-**I numeri che non sono qui sono nel Doc**, perché riguardano Davide o sono lavoro in corso: A.296, A.299, A.300, A.301, A.304, A.305, A.312 e da A.315 a A.319. (La A.311 è qui: l’abbiamo ritirata.)
+**I numeri che non sono qui sono nel Doc**, perché riguardano Davide o sono lavoro in corso: A.296, A.301, A.304, A.305, A.312 e da A.315 a A.332. (La A.311 è qui: l’abbiamo ritirata.)
 
 ## Decisioni ricevute per mail il 29/11/2026 — ricevute; A.306, A.313 e A.314 applicate (lotto 262), le altre in implementazione
 
@@ -309,6 +309,8 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | A.295 | Le voci SIA nel catalogo, e i soprabiti dei PG | 19/11 | 20/11 — la migrazione del soprabito: nell’istantanea del 27/11 resta da fare solo per Botha (il 21/11 erano cinque); sezione 8 | 228 |
 | A.297 | Il tiro dei PV e dei PM alla salita di livello | 19/11 | 20/11 | 228 |
 | A.298 | Pietre di Luna: l'ultimo contatto e l'avviso «Verifica il vincolo» | 19/11 | 20/11 | 228 |
+| A.299 | L’AR segue la forma del licantropo | 29/11 (mail) | 03/12 — cinque licantropi: AR 0 da umanoidi, `arAttuale` | 275 |
+| A.300 | Lo Sciacallo mannaro a tre forme | 29/11 (mail) | 03/12 — morso, pugnale, entrambi; AR 1 provvisoria (A.320), il cambio di forma non scala PM (A.321) | 275 |
 | A.302 | I due «120°» del FIAT LUX e il doppio nome «Veloce»/«Rapida» nel Manuale dei Veicoli | 29/11 (mail) | chiusa: la Veicoli 0.25 scrive «settore frontale di 180°» anche in didascalia e «Veloce» ovunque (letta nel lotto 260, nessun valore cambia; la 0.25 si recepisce con i ventidue mezzi, A.304) | 260, 271 |
 | A.303 | Un numero di versione nuovo a ogni pubblicazione, anche per un paragrafo | 29/11 (mail) | 02/12 — scritta come regola di Davide nel protocollo (`docs/protocollo-davide.md`) | 271 |
 | A.306 | Warden TC: peso, Qualità, PS, PI e Reperibilità dei due moduli e del Cofanetto | 29/11 (mail) | 30/11 — moduli 0,5 kg, Non comune, PS 12, 4 PI, Molto rara; Cofanetto Molto rara; nessuno dei sette li porta | 262 |
@@ -391,3 +393,4 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | Veicoli 0.25 recepita; piano dei ventidue mezzi e primo gruppo (Vigilant T4, Carrier T6, Carrier T8); domande A.328–A.331 nel pacchetto | 04/12 | 276 |
 | Secondo gruppo: Pursuit T4 con la dotazione di squadra; domanda A.332 nel pacchetto | 05/12 | 277 |
 | Le prove automatiche non lasciano più niente nella cartella temporanea del PC (nessuna domanda) | 05/12 | 278 |
+| Il Doc «Per Davide» in pari con i lotti 273–277 (domande A.320–A.332), E&L del 05/12 e tre manuali nuovi letti e non recepiti | 08/12 | 279 |
