@@ -73,7 +73,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "revolver",
@@ -136,7 +138,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "pistola-pesante",
@@ -199,7 +203,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "pistola-mitragliatrice-compatta",
@@ -264,7 +270,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "aggancio": "fondina"
   },
   {
    "id": "carabina",
@@ -327,7 +335,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "fucile-d-assalto",
@@ -394,7 +405,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "fucile-di-precisione",
@@ -457,7 +471,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "fucile-a-pompa",
@@ -524,7 +541,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "doppietta",
@@ -593,7 +613,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "mitragliatore-leggero",
@@ -657,7 +680,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "mitragliatore-pesante",
@@ -721,7 +747,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 20,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciagranate",
@@ -781,7 +810,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciarazzi",
@@ -840,7 +872,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "pugnale",
@@ -903,7 +938,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "taglia": "Piccola",
+   "aggancio": "fodero"
   },
   {
    "id": "ascia-leggera",
@@ -965,7 +1003,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "shuriken",
@@ -1089,7 +1130,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "balestra-grande",
@@ -1151,7 +1195,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "balestra-piccola",
@@ -1213,7 +1260,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "taglia": "Media"
   },
   {
    "id": "fucile-al-plasma",
@@ -1282,7 +1331,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciafiamme",
@@ -1349,7 +1401,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 14,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "granata-a-frammentazione",

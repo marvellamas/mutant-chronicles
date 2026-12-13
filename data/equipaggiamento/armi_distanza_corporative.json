@@ -137,7 +137,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "piranha",
@@ -201,7 +203,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "aggancio": "fondina"
   },
   {
    "id": "punisher",
@@ -266,7 +270,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "hellblazer",
@@ -335,7 +341,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "kep-808",
@@ -404,7 +412,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "carabina-punisher",
@@ -472,7 +482,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "plasma-intruder",
@@ -542,7 +555,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciagranate-alleanza",
@@ -603,7 +619,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciagranate-carabina-punisher",
@@ -785,7 +804,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 22,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "nimrod-autocannon",
@@ -850,7 +872,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 24,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "gehemmapuker",
@@ -918,7 +943,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "hg10",
@@ -982,7 +1010,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "aggancio": "fondina"
   },
   {
    "id": "hg12",
@@ -1046,7 +1076,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "aggancio": "fondina"
   },
   {
    "id": "equalizer",
@@ -1110,7 +1142,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "mp105",
@@ -1176,7 +1210,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "aggancio": "fondina"
   },
   {
    "id": "sa30-a-dardi",
@@ -1245,7 +1281,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "aggancio": "fondina"
   },
   {
    "id": "hd14m",
@@ -1314,7 +1352,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "hg14",
@@ -1382,7 +1423,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "mp105gw",
@@ -1450,7 +1494,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "panzerknacker",
@@ -1518,7 +1565,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 14,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciagranate-mp105gw",
@@ -1699,7 +1749,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "sa50f-a-dardi",
@@ -1769,7 +1822,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 14,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "mg40",
@@ -1834,7 +1890,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "mg80",
@@ -1899,7 +1958,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 20,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "arg17",
@@ -1960,7 +2022,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 18,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "bolter-09",
@@ -2071,7 +2136,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "aggancio": "fondina"
   },
   {
    "id": "colt-trooper",
@@ -2135,7 +2202,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "colt-frontier",
@@ -2199,7 +2268,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "modulo-al-plasma-banshee",
@@ -2333,7 +2404,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "colt-hammershot",
@@ -2398,7 +2471,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "bolter-10",
@@ -2462,7 +2537,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "aggancio": "fondina"
   },
   {
    "id": "bolter-13",
@@ -2527,7 +2604,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "bolter-20",
@@ -2592,7 +2671,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "ironfist-15",
@@ -2657,7 +2738,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "lanciagranate-bolter-20",
@@ -2944,7 +3027,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "m510",
@@ -3012,7 +3098,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "m516s",
@@ -3080,7 +3169,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "m516d",
@@ -3148,7 +3240,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "m410",
@@ -3218,7 +3313,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "car24",
@@ -3284,7 +3382,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "m50",
@@ -3352,7 +3453,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 14,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "sr30",
@@ -3416,7 +3520,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "sr50",
@@ -3481,7 +3588,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "m606",
@@ -3546,7 +3656,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "mitragliatore-leggero-punisher",
@@ -3589,7 +3702,10 @@
    "ps_int": 12,
    "reperibilita": "RA",
    "costo": 25000,
-   "proprieta": []
+   "proprieta": [],
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "improved-m89",
@@ -3654,7 +3770,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 20,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciarazzi-deuce",
@@ -3715,7 +3834,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 18,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "p500",
@@ -3779,7 +3901,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "p1000",
@@ -3845,7 +3969,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "aggancio": "fondina"
   },
   {
    "id": "sa-sg2001",
@@ -3914,7 +4040,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "caw2000",
@@ -3980,7 +4109,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "ar3000",
@@ -4048,7 +4180,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 14,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciagranate-caw2000",
@@ -4230,7 +4365,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "tsw4000",
@@ -4295,7 +4433,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "ssw4200p",
@@ -4360,7 +4501,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 20,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciarazzi-ssw5500",
@@ -4421,7 +4565,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 18,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "eliminator",
@@ -4495,7 +4642,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "nemesis-100",
@@ -4564,7 +4713,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "nemesis-210",
@@ -4634,7 +4785,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "nemesis-214",
@@ -4704,7 +4857,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "nemesis-221",
@@ -4774,7 +4929,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "nemesis-21",
@@ -4844,7 +5001,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "volcano",
@@ -4917,7 +5077,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 14,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "eruptor",
@@ -4987,7 +5150,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 17,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "mefisto",
@@ -5057,7 +5223,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "justifier",
@@ -5127,7 +5296,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "purifier",
@@ -5197,7 +5369,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 22,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciafiamme-nemesis-214",
@@ -5597,7 +5772,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "aggancio": "fondina"
   },
   {
    "id": "aggressor",
@@ -5662,7 +5839,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "aggancio": "fondina"
   },
   {
    "id": "mandible",
@@ -5732,7 +5911,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "interceptor",
@@ -5798,7 +5980,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "invader",
@@ -5866,7 +6051,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "assailant",
@@ -5931,7 +6119,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "destroyer",
@@ -5996,7 +6187,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "charger",
@@ -6061,7 +6255,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 20,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciarazzi-southpaw",
@@ -6122,7 +6319,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 20,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciagranate-interceptor",
@@ -6302,7 +6502,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "aggancio": "fondina"
   },
   {
    "id": "ronin-45ap",
@@ -6367,7 +6569,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "aggancio": "fondina"
   },
   {
    "id": "airbrush",
@@ -6436,7 +6640,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "windrider-n4",
@@ -6502,7 +6709,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "shogun",
@@ -6570,7 +6780,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 14,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "archer",
@@ -6635,7 +6848,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "kensai",
@@ -6700,7 +6916,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 16,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "dragonfire",
@@ -6765,7 +6984,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 20,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciarazzi-daimyo",
@@ -6826,7 +7048,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 18,
+   "taglia": "Ingombrante",
+   "aggancio": "cinghia"
   },
   {
    "id": "lanciagranate-windrider-n4",
@@ -7006,7 +7231,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "car10",
@@ -7070,7 +7298,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "caw1000",
@@ -7134,7 +7365,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "nemesis-11",
@@ -7203,7 +7437,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "defender",
@@ -7267,7 +7504,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "ashigaru-r1",
@@ -7331,7 +7571,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "stg10",
@@ -7399,7 +7642,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "m40",
@@ -7467,7 +7713,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "ar2000",
@@ -7535,7 +7784,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "volcano-100",
@@ -7608,7 +7860,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "conqueror-10",
@@ -7676,7 +7931,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "shogun-10",
@@ -7744,7 +8002,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 12,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "psg50",
@@ -7808,7 +8069,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "sr20",
@@ -7872,7 +8136,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "sr1500",
@@ -7936,7 +8203,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "mefisto-100",
@@ -8005,7 +8275,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "marksman",
@@ -8069,7 +8342,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "archer-10",
@@ -8133,7 +8409,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 15,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "hd10",
@@ -8201,7 +8480,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "sa-sg1000",
@@ -8269,7 +8551,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "judicator-100",
@@ -8341,7 +8626,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "breacher",
@@ -8409,7 +8697,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   },
   {
    "id": "kaze-10",
@@ -8477,7 +8768,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 10,
+   "taglia": "Grande",
+   "aggancio": "cinghia"
   }
  ]
 }

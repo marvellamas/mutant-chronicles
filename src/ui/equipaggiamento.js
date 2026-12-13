@@ -6,6 +6,7 @@
 // (SEZIONI_INVENTARIO), stato con il deposito comune, costo / Qualità / reperibilità / peso nella
 // riga, contenuto aggiunto dalla tab (ctx.rigaExtra: PI e Ripara) e «Compra» (ctx.compra).
 import { testoCapacita } from '../cariche-mistiche.js';
+import { tagliaScudo } from '../ingombri.js';
 import { conAvviso } from './procedi.js';
 import { h } from './dom.js';
 import { info } from './tooltip.js';
@@ -642,7 +643,7 @@ function riassuntoProfilo(o) {
   if (o.munizioni?.capacita) parti.push(o.munizioni.unita === 'cariche' ? `${o.munizioni.capacita} cariche` : o.munizioni.unita === 'PM' ? `riserva ${o.munizioni.capacita} PM` : `CC ${o.munizioni.capacita}`);
   if (o.modalita?.length) parti.push(o.modalita.join(' '));
   if (o.ar) parti.push(`AR ${o.ar.totale}`);
-  if (o.taglia) parti.push(o.taglia);
+  if (tagliaScudo(o)) parti.push(o.taglia);
   if (o.parata) parti.push(`Parata ${o.parata.ravvicinata >= 0 ? '+' : '−'}${Math.abs(o.parata.ravvicinata)} / ${o.parata.distanza >= 0 ? '+' : '−'}${Math.abs(o.parata.distanza)}`);
   if (o.mov) parti.push(`MOV −${-o.mov} Q`);
   if (o.categoria) parti.push(o.categoria);

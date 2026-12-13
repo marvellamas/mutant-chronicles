@@ -1,6 +1,7 @@
 // Contenuto dei tooltip e della scheda completa degli incantesimi, ricavato solo dai dati.
 // Funzioni pure: la UI (src/ui/tooltip.js) trasforma il risultato in DOM.
 import { costiCreazione } from './consumabili-mistici.js';
+import { tagliaScudo } from './ingombri.js';
 import { testoProprieta, notaConIGradi } from './segnaposto.js';
 import { catalogo, NOMI_TIPI, moduliDi, munizioneDiRiferimento, tabellaSin, tabellaMunizioniArmi, NOMI_FAMIGLIE_MUNIZIONI, infoArtefatto, testoCura, testoProvaPostazione, etichettaValore } from './equipaggiamento.js';
 
@@ -98,7 +99,7 @@ function tooltipOggetto(rif, dati) {
   if (o.modalita?.length) riga['Modalità'] = o.modalita.join(' ');
   if (o.mov) riga.MOV = `−${-o.mov} Q`;
   if (o.categoria) riga.Categoria = o.categoria;
-  if (o.taglia) riga.Taglia = o.taglia;
+  if (tagliaScudo(o)) riga.Taglia = o.taglia;
   // lotto 254 (rif. 07): l'AR si scrive se c'è un totale. Il Cofanetto del Silenzio ha un blocco `ar` con la
   // sola parte magica, e la riga diceva «AR undefined».
   if (Number.isFinite(o.ar?.totale)) riga.AR = `${o.ar.totale}${o.ar.magica ? ` (${o.ar.magica} magica)` : ''}`;

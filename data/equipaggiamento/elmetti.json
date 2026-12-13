@@ -25,7 +25,10 @@
       "reperibilita": "CO",
       "costo": 200,
       "proprieta": [],
-      "effetti": []
+      "effetti": [],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "visiera-antibagliore",
@@ -64,7 +67,10 @@
           "proprieta": "Antibagliore 2",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "protezione-acustica",
@@ -103,7 +109,10 @@
           "proprieta": "Protezione acustica 2",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "maschera-filtrante",
@@ -142,7 +151,10 @@
           "proprieta": "Filtro respiratorio 2",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "sensori-visivi-1",
@@ -179,7 +191,10 @@
           "proprieta": "Sensori 1 alla vista",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "sensori-visivi-2",
@@ -216,7 +231,10 @@
           "proprieta": "Sensori 2 alla vista",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "sensori-acustici-1",
@@ -253,7 +271,10 @@
           "proprieta": "Sensori 1 all’udito",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "sensori-acustici-2",
@@ -290,7 +311,10 @@
           "proprieta": "Sensori 2 all’udito",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "interfaccia-di-pilotaggio",
@@ -328,7 +352,10 @@
           "proprieta": "Interfaccia di pilotaggio 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "visore-notturno",
@@ -355,7 +382,10 @@
           "testo": "Entro 80 Q ignora le penalità per scarsa illuminazione. Richiede luce ambientale residua e non funziona nel buio completo. Fumo, nebbia e ostacoli mantengono i loro effetti."
         }
       ],
-      "effetti": []
+      "effetti": [],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "visore-termico",
@@ -382,7 +412,10 @@
           "testo": "Entro 40 Q permette di osservare e prendere di mira bersagli con sufficiente contrasto termico, anche nel buio naturale completo. Ignora il −4 VA della Fumogena standard se il bersaglio è distinguibile termicamente."
         }
       ],
-      "effetti": []
+      "effetti": [],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "assistenza-offensiva",
@@ -420,7 +453,10 @@
           "proprieta": "Assistenza offensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "assistenza-difensiva",
@@ -468,7 +504,10 @@
           "proprieta": "Assistenza difensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "allerta-tattica",
@@ -505,7 +544,10 @@
           "proprieta": "Allerta tattica 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "interfaccia-neurale-percettiva-1",
@@ -532,7 +574,10 @@
           "testo": "Il SIN conserva la propria regola: è distinto dal bonus ordinario dello strumento, ma si applica un solo SIN pertinente, fino a +2. I moduli neurali percettivi degli elmetti riguardano soltanto Percezione, non attacco o Difese."
         }
       ],
-      "effetti": []
+      "effetti": [],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "interfaccia-neurale-percettiva-2",
@@ -559,7 +604,10 @@
           "testo": "Il SIN conserva la propria regola: è distinto dal bonus ordinario dello strumento, ma si applica un solo SIN pertinente, fino a +2. I moduli neurali percettivi degli elmetti riguardano soltanto Percezione, non attacco o Difese."
         }
       ],
-      "effetti": []
+      "effetti": [],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "elmetto-wacht",
@@ -639,7 +687,10 @@
           "proprieta": "Assistenza difensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-venus-scout",
@@ -697,7 +748,10 @@
           "proprieta": "Allerta tattica 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-ranger-scout",
@@ -754,7 +808,10 @@
           "proprieta": "Assistenza offensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-airborne-hud",
@@ -822,7 +879,10 @@
           "proprieta": "Allerta tattica 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-cs-100",
@@ -878,7 +938,10 @@
           "proprieta": "Allerta tattica 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-cs-400",
@@ -926,7 +989,10 @@
           "proprieta": "Assistenza offensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-trencher-mk-ii",
@@ -1006,7 +1072,10 @@
           "proprieta": "Assistenza difensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-pathfinder-recon",
@@ -1062,7 +1131,10 @@
           "proprieta": "Allerta tattica 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-kabuto-senshi",
@@ -1154,7 +1226,10 @@
           "proprieta": "Assistenza difensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-maschera-kage",
@@ -1210,7 +1285,10 @@
           "proprieta": "Allerta tattica 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-custode",
@@ -1305,7 +1383,10 @@
           "proprieta": "Assistenza difensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-scrutatore",
@@ -1362,7 +1443,10 @@
           "proprieta": "Assistenza offensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-asa-recon",
@@ -1519,7 +1603,10 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "nota_sigla": "Voce distinta dall’Elmetto Recon ASA: l’esemplare ASA ha le proprie funzioni (A.294), il SIA Recon le sue."
+      "nota_sigla": "Voce distinta dall’Elmetto Recon ASA: l’esemplare ASA ha le proprie funzioni (A.294), il SIA Recon le sue.",
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-doomtrooper-assault",
@@ -1617,7 +1704,10 @@
           "proprieta": "Assistenza difensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "elmetto-commando",
@@ -1694,7 +1784,10 @@
           "proprieta": "Assistenza difensiva 1",
           "fonte": "Armamenti §7.21.2"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     }
   ]
 }

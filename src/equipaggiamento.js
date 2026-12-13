@@ -17,6 +17,7 @@
 // peso: kg per unità (Equipaggiamento §1.6, §1.10), per il carico (src/carico.js).
 
 import { bonusDannoCaratteristica, caratteristicaDanno } from './calc.js';
+import { tagliaScudo } from './ingombri.js';
 import { dataValida } from './calendario.js';
 import { riga, provenienza, rigaBonusCaratteristica as rigaBonus } from './provenienza.js';
 import { calcolaAR, oggettiConPi, oggettiSenzaPi, oggettiIndistruttibili, oggettiIntegritaDaDefinire } from './protezione.js';
@@ -1108,7 +1109,7 @@ export function calcolaEquipaggiamento(base, voci, dati) {
     }
     const forMancante = forRichiesta ? Math.max(0, forRichiesta - FOR) : 0;
     protezioni.push({
-      uid: o.uid, nome: o.nome, tipo: o.tipo, categoria, taglia: d?.taglia ?? null,
+      uid: o.uid, nome: o.nome, tipo: o.tipo, categoria, taglia: tagliaScudo(d),
       categoriaBase: d?.categoria ?? null, rinforzo: kit ? { nome: kit.nome, kit: kit.def.rinforzo.kit, uid: kit.uid } : null,
       arKit: kit ? kit.def.rinforzo.ar : 0,
       // A.48: protezione classificata Artefatto Mistico o TecnoMistico (Corazza Potenziata)

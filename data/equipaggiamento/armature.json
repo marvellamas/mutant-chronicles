@@ -59,7 +59,9 @@
         "Leggero",
         "Pesante"
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 6,
+      "taglia": "Media"
     },
     {
       "id": "armatura-civile-media",
@@ -85,7 +87,9 @@
       "rinforzi_ammessi": [
         "Leggero"
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 9,
+      "taglia": "Grande"
     },
     {
       "id": "armatura-civile-pesante",
@@ -109,7 +113,9 @@
       "reperibilita": "RA",
       "costo": 7000,
       "rinforzi_ammessi": [],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 12,
+      "taglia": "Grande"
     }
   ],
   "proprieta_gestite": [

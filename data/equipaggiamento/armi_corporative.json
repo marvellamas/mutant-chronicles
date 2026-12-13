@@ -62,7 +62,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "taglia": "Piccola",
+   "aggancio": "fodero"
   },
   {
    "id": "bordone-templare",
@@ -124,7 +127,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Ingombrante",
+   "aggancio": "fodero"
   },
   {
    "id": "sciabola-da-duello",
@@ -180,7 +186,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 5,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "tonfa-stella-cadente",
@@ -250,7 +259,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "spada-dell-onore",
@@ -298,7 +310,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "artigli-elettrificati",
@@ -367,7 +382,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "baionetta-elettrificata",
@@ -440,7 +458,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "elettrosega-csb600",
@@ -510,7 +531,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 7,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "frusta-elettrificata",
@@ -579,7 +603,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "manganello-elettrificato",
@@ -644,7 +671,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "spada-elettrificata-csa-404",
@@ -710,7 +740,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "tirapugni-elettrificato",
@@ -775,7 +808,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "taglia": "Piccola",
+   "aggancio": "fodero"
   },
   {
    "id": "spada-avenger",
@@ -828,7 +864,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "spada-mortis",
@@ -881,7 +920,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "spada-deathdealer",
@@ -939,7 +981,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "spada-vindicator",
@@ -1006,7 +1051,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "spada-deliverer",
@@ -1077,7 +1125,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 7,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "lancia-castigator",
@@ -1144,7 +1195,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Ingombrante",
+   "aggancio": "fodero"
   },
   {
    "id": "sbudellatrice",
@@ -1204,7 +1258,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "artiglio-del-lupo",
@@ -1264,7 +1321,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "ascia-tagliateste-a-una-mano",
@@ -1329,7 +1389,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "ascia-tagliateste-a-due-mani",
@@ -1394,7 +1457,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 9,
+   "taglia": "Ingombrante",
+   "aggancio": "fodero"
   },
   {
    "id": "baionetta-retrattile",
@@ -1454,7 +1520,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "catena-chiodata",
@@ -1510,7 +1579,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "chainreaper",
@@ -1570,7 +1642,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "martello-spaccateste-a-una-mano",
@@ -1635,7 +1710,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 5,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "martello-spaccateste-a-due-mani",
@@ -1718,7 +1796,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 9,
+   "taglia": "Ingombrante",
+   "aggancio": "fodero"
   },
   {
    "id": "spada-violator",
@@ -1788,7 +1869,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 7,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "spadone-claymore",
@@ -1835,7 +1919,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Ingombrante",
+   "aggancio": "fodero"
   },
   {
    "id": "kriss",
@@ -1890,7 +1977,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "taglia": "Piccola",
+   "aggancio": "fodero"
   },
   {
    "id": "wakizashi",
@@ -1946,7 +2036,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 4,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "katana",
@@ -2002,7 +2095,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "katana-ryujin",
@@ -2073,7 +2169,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "lama-mushashi",
@@ -2134,7 +2233,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   },
   {
    "id": "lama-demontooth",
@@ -2204,7 +2306,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 8,
+   "taglia": "Ingombrante",
+   "aggancio": "fodero"
   },
   {
    "id": "lancia-naginata",
@@ -2260,7 +2365,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 7,
+   "taglia": "Ingombrante",
+   "aggancio": "fodero"
   },
   {
    "id": "lancia-duskdealer",
@@ -2328,7 +2436,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 9,
+   "taglia": "Ingombrante",
+   "aggancio": "fodero"
   },
   {
    "id": "nunchaku",
@@ -2384,7 +2495,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 2,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "nunchaku-elettrificato",
@@ -2453,7 +2567,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 3,
+   "taglia": "Media",
+   "aggancio": "fodero"
   },
   {
    "id": "spada-punisher",
@@ -2526,7 +2643,10 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 6,
+   "taglia": "Grande",
+   "aggancio": "fodero"
   }
  ]
 }

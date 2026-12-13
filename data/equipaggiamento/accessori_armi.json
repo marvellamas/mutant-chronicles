@@ -31,7 +31,10 @@
         "testo": "Fino a 80 Q; nessuna preparazione aggiuntiva."
       },
       "proprieta": [],
-      "effetto_breve": "Fino a 80 Q; nessuna preparazione aggiuntiva."
+      "effetto_breve": "Fino a 80 Q; nessuna preparazione aggiuntiva.",
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "mirino-ottico",
@@ -61,7 +64,10 @@
         "testo": "Fino a 500 Q; almeno 2 Azioni Principali complessive."
       },
       "proprieta": [],
-      "effetto_breve": "Fino a 500 Q; almeno 2 Azioni Principali complessive."
+      "effetto_breve": "Fino a 500 Q; almeno 2 Azioni Principali complessive.",
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "mirino-di-precisione",
@@ -91,7 +97,10 @@
         "testo": "Entro la gittata massima dell’arma; almeno 2 Azioni Principali complessive."
       },
       "proprieta": [],
-      "effetto_breve": "Entro la gittata massima dell’arma; almeno 2 Azioni Principali complessive."
+      "effetto_breve": "Entro la gittata massima dell’arma; almeno 2 Azioni Principali complessive.",
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "attenuatore",
@@ -119,7 +128,10 @@
       },
       "percezione": "−2 VA",
       "proprieta": [],
-      "effetto_breve": "Percezione dello sparo: −2 VA; VA per colpire 0; danno 0."
+      "effetto_breve": "Percezione dello sparo: −2 VA; VA per colpire 0; danno 0.",
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "attenuatore-rinforzato",
@@ -147,7 +159,10 @@
       },
       "percezione": "−2 VA",
       "proprieta": [],
-      "effetto_breve": "Percezione dello sparo: −2 VA; VA per colpire 0; danno 0."
+      "effetto_breve": "Percezione dello sparo: −2 VA; VA per colpire 0; danno 0.",
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "smorzatore",
@@ -175,7 +190,10 @@
       },
       "percezione": "−4 VA",
       "proprieta": [],
-      "effetto_breve": "Percezione dello sparo: −4 VA; VA per colpire −1; danno 0."
+      "effetto_breve": "Percezione dello sparo: −4 VA; VA per colpire −1; danno 0.",
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "smorzatore-rinforzato",
@@ -203,7 +221,10 @@
       },
       "percezione": "−4 VA",
       "proprieta": [],
-      "effetto_breve": "Percezione dello sparo: −4 VA; VA per colpire −1; danno 0."
+      "effetto_breve": "Percezione dello sparo: −4 VA; VA per colpire −1; danno 0.",
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "silenziatore",
@@ -231,7 +252,10 @@
       },
       "percezione": "Nessuna Prova uditiva",
       "proprieta": [],
-      "effetto_breve": "Percezione dello sparo: Nessuna Prova uditiva; VA per colpire −2; danno −1."
+      "effetto_breve": "Percezione dello sparo: Nessuna Prova uditiva; VA per colpire −2; danno −1.",
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "silenziatore-rinforzato",
@@ -259,7 +283,10 @@
       },
       "percezione": "Nessuna Prova uditiva",
       "proprieta": [],
-      "effetto_breve": "Percezione dello sparo: Nessuna Prova uditiva; VA per colpire −2; danno −1."
+      "effetto_breve": "Percezione dello sparo: Nessuna Prova uditiva; VA per colpire −2; danno −1.",
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "bipiede",
@@ -286,7 +313,10 @@
         "condizione": "finché il personaggio mantiene posizione e appoggio"
       },
       "proprieta": [],
-      "effetto_breve": "Concede +1 VA per colpire finché il personaggio mantiene posizione e appoggio."
+      "effetto_breve": "Concede +1 VA per colpire finché il personaggio mantiene posizione e appoggio.",
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "treppiede",
@@ -340,7 +370,10 @@
         "nec": "nec:verde-compatto",
         "ordinaria": true,
         "paragrafo": "§5.4.3"
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "modulo-di-visione-notturna",
@@ -368,7 +401,10 @@
         "nec": "nec:verde-standard",
         "ordinaria": true,
         "paragrafo": "§5.4.3"
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "modulo-di-visione-termica",
@@ -396,7 +432,10 @@
         "nec": "nec:verde-standard",
         "ordinaria": true,
         "paragrafo": "§5.4.3"
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "ricarica-per-tamburo",

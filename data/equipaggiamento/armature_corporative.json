@@ -56,7 +56,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Manutenzione semplice"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-ussara-hussar-mk-i",
@@ -110,7 +113,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-dei-dragoni-wolfheads",
@@ -189,7 +195,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Interfaccia da equipaggio 1"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-dei-ranger-venusiani",
@@ -264,7 +273,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Filtro respiratorio 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-d-assalto-blitzer",
@@ -349,7 +361,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Ignifuga 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "tuta-delle-etoiles-mortants",
@@ -398,7 +413,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Mimetismo 2"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "armatura-d-ordinanza-bleu",
@@ -462,7 +480,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Isolante 2"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "armatura-dell-artillery-korps",
@@ -526,7 +547,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Protezione acustica 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-da-cavalleria-vorreiter",
@@ -589,7 +613,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Imbracatura da sella 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "abito-protettivo-dell-agente-bauhaus",
@@ -642,7 +669,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Mimetismo 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "armatura-da-equipaggio-dei-dragoni",
@@ -719,7 +749,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Interfaccia da equipaggio 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "armatura-dei-jungle-kommandos",
@@ -783,7 +816,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Filtro respiratorio 2"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-delle-guardie-ducali",
@@ -856,7 +892,10 @@
           "fonte": "Armamenti §7.11.5",
           "proprieta": "Isolante 2"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "juggernaut-xo-102-steel-strider",
@@ -934,7 +973,10 @@
         "precedente": {
           "ore": 8
         }
-      }
+      },
+      "ing": 24,
+      "taglia": "Ingombrante",
+      "aggancio": false
     },
     {
       "id": "vulkan",
@@ -1026,7 +1068,10 @@
         "precedente": {
           "ore": 8
         }
-      }
+      },
+      "ing": 32,
+      "taglia": "Ingombrante",
+      "aggancio": false
     },
     {
       "id": "divisa-d-ordinanza-asa",
@@ -1139,7 +1184,10 @@
           "proprieta": "Imbottita 1"
         }
       ],
-      "nota_sigla": "Dotazione dell’agenzia SIA dell’Alleanza (504 PE): voce distinta dalla dotazione storica ASA dei PG della Neverlost (§7.26), con cui condivide le regole di protezione."
+      "nota_sigla": "Dotazione dell’agenzia SIA dell’Alleanza (504 PE): voce distinta dalla dotazione storica ASA dei PG della Neverlost (§7.26), con cui condivide le regole di protezione.",
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "divisa-operativa-asa",
@@ -1270,7 +1318,10 @@
           "proprieta": "Imbottita 1"
         }
       ],
-      "nota_sigla": "Dotazione dell’agenzia SIA dell’Alleanza (504 PE): voce distinta dalla dotazione storica ASA dei PG della Neverlost (§7.26), con cui condivide le regole di protezione."
+      "nota_sigla": "Dotazione dell’agenzia SIA dell’Alleanza (504 PE): voce distinta dalla dotazione storica ASA dei PG della Neverlost (§7.26), con cui condivide le regole di protezione.",
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "armatura-marte",
@@ -1375,7 +1426,10 @@
           "fonte": "Armamenti §7.11.7",
           "proprieta": "Protezione occulta 1"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-vulcano",
@@ -1458,7 +1512,10 @@
           "fonte": "Armamenti §7.11.7",
           "proprieta": "Protezione occulta 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-mercurio",
@@ -1559,7 +1616,10 @@
           "fonte": "Armamenti §7.11.7",
           "proprieta": "Protezione occulta 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-freedom-brigades",
@@ -1610,7 +1670,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Manutenzione semplice"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-tortoise-mk-i",
@@ -1660,7 +1723,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-tortoise-mk-ii",
@@ -1732,7 +1798,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Antiesplosione 1"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-rangers",
@@ -1792,7 +1861,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Mimetica ambientale 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-airborne-rangers",
@@ -1855,7 +1927,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Imbracatura da lancio 2"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-free-marines",
@@ -1919,7 +1994,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Antiesplosione 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "predator-martian-banshees",
@@ -1994,7 +2072,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Imbottita 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "panther-sea-lions",
@@ -2056,7 +2137,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Articolazione da arrampicata 2"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "survivor-desert-scorpions",
@@ -2130,7 +2214,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Protezione climatica 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-sunset-strikers",
@@ -2206,7 +2293,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Filtro respiratorio 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "sea-devil",
@@ -2269,7 +2359,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Protezione climatica 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "divisa-css",
@@ -2323,7 +2416,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "abito-agente-capitol",
@@ -2376,7 +2472,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Mimetismo 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "alpha-force",
@@ -2453,7 +2552,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Antiesplosione 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "tuta-pilota-capitol",
@@ -2531,7 +2633,10 @@
           "fonte": "Armamenti §7.13.1",
           "proprieta": "Interfaccia aeronautica 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "abito-protettivo-degli-agenti-isc",
@@ -2569,7 +2674,10 @@
           "nome": "Discreta",
           "testo": "La protezione è integrata nell’abito o nella divisa e non risulta evidente a una semplice osservazione casuale. Un esame ravvicinato o una perquisizione possono rivelarla. Componenti corazzati visibili non vengono nascosti da questa proprietà (§7.11.4)."
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-da-trincea-trencher",
@@ -2639,7 +2747,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Manutenzione semplice"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-d-assalto-stormtrencher",
@@ -2712,7 +2823,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Filtro respiratorio 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "tenuta-operativa-grey-ghost",
@@ -2774,7 +2888,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Imbracatura tecnica 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-pesante-blood-beret",
@@ -2850,7 +2967,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Filtro respiratorio 2"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-degli-highland-clan-warriors",
@@ -2920,7 +3040,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Stabile 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "mk-iv-felis-pattern-dei-golden-lions",
@@ -3048,7 +3171,10 @@
         "precedente": {
           "ore": 8
         }
-      }
+      },
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-da-incursione-wolfbane",
@@ -3111,7 +3237,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "armatura-d-assalto-headhunter",
@@ -3185,7 +3314,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Stabile 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "tenuta-da-ricognizione-pathfinder",
@@ -3247,7 +3379,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Passo sicuro 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "armatura-da-cavalleria-fenris",
@@ -3314,7 +3449,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Imbracatura da sella 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-dei-life-dragoons",
@@ -3394,7 +3532,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Filtro respiratorio 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "tenuta-delle-mourning-wolves",
@@ -3443,7 +3584,10 @@
           "fonte": "Armamenti §7.14.1",
           "proprieta": "Mimetismo 2"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "divisa-della-sicurezza",
@@ -3521,7 +3665,10 @@
           "fonte": "Armamenti §7.15.2",
           "proprieta": "SIN 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "abito-degli-agenti-ies",
@@ -3602,7 +3749,10 @@
           "fonte": "Armamenti §7.15.2",
           "proprieta": "SIN 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-chasseur",
@@ -3670,7 +3820,10 @@
           "fonte": "Armamenti §7.15.2",
           "proprieta": "SIN 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "ia3000-chasseur-corazzato",
@@ -3757,7 +3910,10 @@
           "fonte": "Armamenti §7.15.2",
           "proprieta": "SIN 2"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "ia3000-mirrorman",
@@ -3827,7 +3983,10 @@
           "fonte": "Armamenti §7.15.2",
           "proprieta": "SIN 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "ia3000-shock-trooper",
@@ -3915,7 +4074,10 @@
           "fonte": "Armamenti §7.15.2",
           "proprieta": "SIN 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "ia3000-silent",
@@ -3985,7 +4147,10 @@
           "fonte": "Armamenti §7.15.2",
           "proprieta": "SIN 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "ia3000-reaver",
@@ -4060,7 +4225,10 @@
           "fonte": "Armamenti §7.15.2",
           "proprieta": "SIN 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "tuta-dr-diana",
@@ -4139,7 +4307,10 @@
           "fonte": "Armamenti §7.15.2",
           "proprieta": "SIN 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "armatura-ashigaru",
@@ -4190,7 +4361,10 @@
           "fonte": "Armamenti §7.16.1",
           "proprieta": "Manutenzione agevolata"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-samurai-bushido",
@@ -4251,7 +4425,10 @@
           "fonte": "Armamenti §7.16.1",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-samurai-ronin",
@@ -4312,7 +4489,10 @@
           "fonte": "Armamenti §7.16.1",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-hatamoto",
@@ -4375,7 +4555,10 @@
           "fonte": "Armamenti §7.16.1",
           "proprieta": "Imbottita 2"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-dei-draghi-tigre",
@@ -4446,7 +4629,10 @@
           "fonte": "Armamenti §7.16.1",
           "proprieta": "Mimetismo 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-dei-diavoli-scarlatti",
@@ -4515,7 +4701,10 @@
           "fonte": "Armamenti §7.16.1",
           "proprieta": "Filtro respiratorio 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "tuta-delle-ombre",
@@ -4591,7 +4780,10 @@
           "fonte": "Armamenti §7.16.1",
           "proprieta": "Imbracatura tecnica 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "armatura-dei-portatori-di-morte",
@@ -4658,7 +4850,10 @@
           "fonte": "Armamenti §7.16.1",
           "proprieta": "Imbottita 2"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-dei-droni",
@@ -4710,7 +4905,10 @@
           "fonte": "Armamenti §7.16.1",
           "proprieta": "Imbottita 2"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "powersuit",
@@ -4838,7 +5036,9 @@
         "precedente": {
           "ore": 8
         }
-      }
+      },
+      "ing": 16,
+      "taglia": "Ingombrante"
     },
     {
       "id": "shoa-ace-custom",
@@ -4966,7 +5166,9 @@
         "precedente": {
           "ore": 6
         }
-      }
+      },
+      "ing": 18,
+      "taglia": "Ingombrante"
     },
     {
       "id": "demonhunter",
@@ -5108,7 +5310,9 @@
         "precedente": {
           "ore": 6
         }
-      }
+      },
+      "ing": 18,
+      "taglia": "Ingombrante"
     },
     {
       "id": "abito-protettivo-del-revisore",
@@ -5162,7 +5366,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-del-soldato",
@@ -5227,7 +5434,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Filtro respiratorio 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-del-soldato-d-elite",
@@ -5296,7 +5506,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Imbottita 2"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-del-pellegrino",
@@ -5375,7 +5588,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Stabile 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-dell-inquisitore",
@@ -5466,7 +5682,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-del-mistico",
@@ -5546,7 +5765,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-delle-furie",
@@ -5653,7 +5875,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Stabile 2"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-dei-sacri-guerrieri",
@@ -5753,7 +5978,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Imbottita 2"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-delle-valchirie",
@@ -5851,7 +6079,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "tuta-del-mortificator",
@@ -5957,7 +6188,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Imbracatura tecnica 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-del-custode-dell-arte",
@@ -6035,7 +6269,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Imbottita 2"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-degli-arcivescovi",
@@ -6139,7 +6376,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Filtro respiratorio 2"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "armatura-della-sentinella",
@@ -6237,7 +6477,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "tuta-da-volo-dell-arcangelo",
@@ -6315,7 +6558,10 @@
           "fonte": "Armamenti §7.17.2",
           "proprieta": "Interfaccia di pilotaggio 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "giubba-di-servizio-c100",
@@ -6366,7 +6612,10 @@
           "fonte": "Armamenti §7.22.3",
           "proprieta": "Isolante 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "veste-protettiva-dell-accolito",
@@ -6417,7 +6666,10 @@
           "fonte": "Armamenti §7.22.3",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "giubba-territoriale-dei-clan",
@@ -6456,7 +6708,10 @@
           "nome": "Struttura robusta",
           "testo": "+2 PI massimi, già inclusi nella tabella del modello; nessun incremento della PS Integrità (§7.22.5)."
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corazza-ussara-r0",
@@ -6506,7 +6761,10 @@
           "fonte": "Armamenti §7.22.3",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-di-servizio-c200",
@@ -6556,7 +6814,10 @@
           "fonte": "Armamenti §7.22.3",
           "proprieta": "Isolante 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-del-novizio",
@@ -6606,7 +6867,10 @@
           "fonte": "Armamenti §7.22.3",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-territoriale-dei-clan",
@@ -6644,7 +6908,10 @@
           "nome": "Struttura robusta",
           "testo": "+2 PI massimi, già inclusi nella tabella del modello; nessun incremento della PS Integrità (§7.22.5)."
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corazza-ashigaru",
@@ -6694,7 +6961,10 @@
           "fonte": "Armamenti §7.22.3",
           "proprieta": "Manutenzione agevolata"
         }
-      ]
+      ],
+      "ing": 9,
+      "taglia": "Grande",
+      "aggancio": false
     }
   ]
 }

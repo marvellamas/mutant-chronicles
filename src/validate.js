@@ -1666,6 +1666,11 @@ function validaEquipaggiamento(eq, nomiAbilita, idSpec, err, coloriChroma = [], 
       else if (ids.has(o.id)) err(F, `${k}.id`, `id "${o.id}" ripetuto`);
       else { ids.add(o.id); rif.add(`${fileId}:${o.id}`); tipoDi.set(`${fileId}:${o.id}`, { tipo: o.tipo, modulo: o.modulo_di !== undefined }); }
       if (o.stesso_oggetto !== undefined) rimandi.push([F, `${k}.stesso_oggetto`, o.stesso_oggetto]);
+      // ingombri (lotto 281): campi facoltativi; un valore che il manuale non scrive resta assente, mai 0
+      if (o.ing !== undefined && !(Number.isInteger(o.ing) && o.ing > 0)) err(F, `${k}.ing`, 'intero maggiore di zero, oppure il campo non c’è');
+      // gli scudi usano «taglia» per la categoria del §7.4 (src/ingombri.js): non è la taglia da ingombro
+      if (o.tipo !== 'scudo' && o.taglia !== undefined && !ind.ingombri?.taglie?.includes(o.taglia)) err(F, `${k}.taglia`, `taglia "${o.taglia}" non ammessa (index.json → ingombri.taglie)`);
+      if (o.aggancio !== undefined && o.aggancio !== false && !ind.ingombri?.agganci?.includes(o.aggancio)) err(F, `${k}.aggancio`, 'un supporto di index.json → ingombri.agganci, oppure false');
       // proprietà attive di un Artefatto (Guanti, scheda di Lucas 1.0): Pugno mistico a durata e getti istantanei
       if (o.attivazione_artefatto !== undefined) {
         const at = o.attivazione_artefatto;
