@@ -113,7 +113,25 @@ La nota della Colt Hammershot nei dati parlava ancora di un tamburo da sei colpi
 
 **Che cosa tocca:** `data/equipaggiamento/*.json`, `data/regole.json`, `data/dotazioni.json`, `src/equipaggiamento.js`, un modulo puro nuovo (`src/ingombri.js`), la tab Inventario, il foglio 4 della stampa. Il server no.
 
-**Stima: 5 lotti piccoli.** 1) lettore e dati di armi e protezioni; 2) dati del resto dell’equipaggiamento; 3) contenitori, nomi nuovi di zaino e cintura, motore; 4) Inventario: dove sta ogni cosa, ING liberi, avvisi; 5) stampa e dotazione iniziale.
+**Stima: 5 lotti piccoli.** 1) **fatto (lotto 281, 13/12/2026)** lettore e dati di armi e protezioni; 2) dati del resto dell’equipaggiamento; 3) contenitori, nomi nuovi di zaino e cintura, motore; 4) Inventario: dove sta ogni cosa, ING liberi, avvisi; 5) stampa e dotazione iniziale.
+
+### Lotto 1, com’è andato
+
+Lettore in `tools/importa-ingombri.mjs` (`node tools/importa-ingombri.mjs` dice cosa legge e cosa no; `--scrivi` riscrive i soli `ing`, `taglia`, `aggancio`). Taglie e supporti ammessi in `data/equipaggiamento/index.json` → `ingombri`. `aggancio: false` = il manuale dice che non si aggancia; campo assente = il manuale non lo dice.
+
+| Famiglia | Voci del lotto | Con ING | Con taglia | Senza ingombro | Di lotti successivi |
+|---|---:|---:|---:|---:|---:|
+| Armi da mischia | 68 | 67 | 67 | 1 | 8 (CyberArmi) |
+| Armi a distanza | 150 | 128 | 94 | 22 | 1 (granata) |
+| Accessori d’arma | 14 | 13 | 13 | 1 | 2 (carichini) |
+| Protezioni | 125 | 125 | 125 | 0 | 3 (dotazione ASA) |
+
+- **Armi a distanza, senza:** 18 lanciagranate e lanciafiamme incorporati (il manuale li conta nell’arma), Bolter 09 e Lanciagranate Bolter 20 (archiviate, A.278), shuriken (1 ING ogni 5 pezzi: non è un valore per pezzo, lotto delle munizioni), Modulo al plasma Banshee (nessuna riga). Senza taglia, 34 fra pistole e revolver (A.336).
+- **Non trovate (8 righe del manuale senza voce):** Baionetta commerciale (A.338), mirino laser, modulo esterno di connessione neurale, i due treppiedi (A.337), Rainy Dayer, Howler, shuriken.
+- **«Colt Jamson 45»** del manuale è la «Colt Jemson 45» del catalogo (grafia approvata, A.278).
+- **Scudi:** avevano già un campo `taglia` (la categoria del §7.4, che si vede nella scheda). È rimasto com’è; l’app mostra «taglia» solo per gli scudi (`src/ingombri.js`). Al lotto degli scudi l’ingombro dovrà usare quella stessa categoria o un campo suo: da decidere lì.
+- **Fuori da questo lotto:** rinforzi, scudi, munizioni, caricatori, granate, CyberArmi, dotazione ASA, contenitori, equipaggiamento generico, artefatti e oggetti di campagna.
+- **Nei file dei PG non finisce niente:** le voci dell’inventario citano il catalogo (`rif`) e leggono i campi da lì.
 
 ## Domande nuove
 
