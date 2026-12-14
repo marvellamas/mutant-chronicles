@@ -1516,7 +1516,9 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing": 1,
+   "taglia": "Piccola"
   }
  ]
 }

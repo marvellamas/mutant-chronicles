@@ -653,7 +653,9 @@
       "paragrafo": "§7.20.2",
       "versione_manuale": "Armamenti 0.58",
       "costo": 50,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "caricatore-vuoto-per-arma-media",
@@ -666,7 +668,9 @@
       "paragrafo": "§7.20.2",
       "versione_manuale": "Armamenti 0.58",
       "costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "caricatore-vuoto-per-arma-pesante",
@@ -679,7 +683,9 @@
       "paragrafo": "§7.20.2",
       "versione_manuale": "Armamenti 0.58",
       "costo": 200,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "contenitore-di-alimentazione-vuoto",
@@ -692,7 +698,9 @@
       "paragrafo": "§7.20.2",
       "versione_manuale": "Armamenti 0.50",
       "costo": 200,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 6,
+      "taglia": "Media"
     },
     {
       "id": "contenitore-di-alimentazione-nimrod",
@@ -708,7 +716,9 @@
       "compatibile_con": [
         "armi_distanza_corporative:nimrod-autocannon"
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 12,
+      "taglia": "Media"
     },
     {
       "id": "granata-a-frammentazione-pesante",
@@ -742,7 +752,9 @@
         "quantita": 5,
         "costo": 900
       },
-      "fonte_munizione": "Armamenti §7.20.3 (Granate; Compatibilità del formato standard), §7.14.7; correzione di Davide del 02/10/2026; lotto tools/lotti/lotto_granate_0210.mjs"
+      "fonte_munizione": "Armamenti §7.20.3 (Granate; Compatibilità del formato standard), §7.14.7; correzione di Davide del 02/10/2026; lotto tools/lotti/lotto_granate_0210.mjs",
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "razzo-standard",
@@ -773,7 +785,9 @@
         "armi_distanza_corporative:lanciarazzi-daimyo"
       ],
       "proprieta": [],
-      "effetto_breve": "Danno 1d10+1, AC 1d3, RS 2 Q; Sbilanciante, Sbalzante 2."
+      "effetto_breve": "Danno 1d10+1, AC 1d3, RS 2 Q; Sbilanciante, Sbalzante 2.",
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "razzo-a-carica-maggiorata",
@@ -802,7 +816,9 @@
         "armi_distanza_corporative:lanciarazzi-southpaw"
       ],
       "proprieta": [],
-      "effetto_breve": "Danno 1d10+2, AC 1d3, RS 2 Q; Sbilanciante, Sbalzante 2."
+      "effetto_breve": "Danno 1d10+2, AC 1d3, RS 2 Q; Sbilanciante, Sbalzante 2.",
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "razzo-arg17",
@@ -831,7 +847,9 @@
         "armi_distanza_corporative:arg17"
       ],
       "proprieta": [],
-      "effetto_breve": "Danno 1d10+2, AC 1d3, RS 3 Q; Sbilanciante, Sbalzante 2."
+      "effetto_breve": "Danno 1d10+2, AC 1d3, RS 3 Q; Sbilanciante, Sbalzante 2.",
+      "ing": 6,
+      "taglia": "Grande"
     },
     {
       "id": "razzo-ssw5500",
@@ -860,7 +878,9 @@
         "armi_distanza_corporative:lanciarazzi-ssw5500"
       ],
       "proprieta": [],
-      "effetto_breve": "Danno 1d10+1, AC 1d3, RS 4 Q; Sbilanciante, Sbalzante 2."
+      "effetto_breve": "Danno 1d10+1, AC 1d3, RS 4 Q; Sbilanciante, Sbalzante 2.",
+      "ing": 6,
+      "taglia": "Grande"
     },
     {
       "id": "cella-ravvicinata-comune",
@@ -912,7 +932,9 @@
           "Blu"
         ],
         "ricarica_costo": 50
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "cella-del-fucile-al-plasma-commerciale",
@@ -946,7 +968,9 @@
           "Rosso"
         ],
         "ricarica_costo": 200
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "cella-hellblazer",
@@ -980,7 +1004,9 @@
           "Rosso"
         ],
         "ricarica_costo": 300
-      }
+      },
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "cella-kep-808",
@@ -1014,7 +1040,9 @@
           "Rosso"
         ],
         "ricarica_costo": 100
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "cella-intruder",
@@ -1048,7 +1076,9 @@
           "Rosso"
         ],
         "ricarica_costo": 300
-      }
+      },
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "pacco-nec-nemesis-214",
@@ -1083,7 +1113,9 @@
       "peso": 0.1,
       "pi": 2,
       "qualita": "Comune",
-      "ps_int": 10
+      "ps_int": 10,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "pacco-nec-lanciafiamme-commerciale",
@@ -1118,7 +1150,9 @@
       "peso": 0.15,
       "pi": 2,
       "qualita": "Comune",
-      "ps_int": 10
+      "ps_int": 10,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "pacco-nec-eruptor",
@@ -1153,7 +1187,9 @@
       "peso": 0.15,
       "pi": 2,
       "qualita": "Comune",
-      "ps_int": 10
+      "ps_int": 10,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "pacco-nec-purifier",
@@ -1188,7 +1224,9 @@
       "peso": 0.25,
       "pi": 2,
       "qualita": "Comune",
-      "ps_int": 10
+      "ps_int": 10,
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "proiettili-da-pistola-perforante-1",
@@ -1809,7 +1847,9 @@
       "peso": 0.75,
       "pi": 2,
       "qualita": "Comune",
-      "ps_int": 10
+      "ps_int": 10,
+      "ing": 5,
+      "taglia": "Media"
     }
   ]
 }

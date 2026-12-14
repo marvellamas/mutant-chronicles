@@ -460,7 +460,9 @@
         "colpi": 6
       },
       "proprieta": [],
-      "effetto_breve": "6 colpi in 1 AzP entro gli spazi liberi; si prepara fuori combattimento (1 minuto ogni 50 colpi)."
+      "effetto_breve": "6 colpi in 1 AzP entro gli spazi liberi; si prepara fuori combattimento (1 minuto ogni 50 colpi).",
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "ricarica-per-serbatoio",
@@ -485,7 +487,9 @@
         "colpi": 6
       },
       "proprieta": [],
-      "effetto_breve": "6 colpi in 1 AzP entro gli spazi liberi; si prepara fuori combattimento (1 minuto ogni 50 colpi)."
+      "effetto_breve": "6 colpi in 1 AzP entro gli spazi liberi; si prepara fuori combattimento (1 minuto ogni 50 colpi).",
+      "ing": 1,
+      "taglia": "Piccola"
     }
   ]
 }

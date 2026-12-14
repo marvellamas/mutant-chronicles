@@ -1,0 +1,3381 @@
+{
+ "base": "dda665db",
+ "file": {
+  "armi": {
+   "versione_manuale": "Armamenti 0.95",
+   "voci": {
+    "coltello": {
+     "h": "cb4d8c5f42d75871",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "pugnale": {
+     "h": "ab13796eb7befbfd",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "daga": {
+     "h": "43e0777886fdde9b",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "pugnale-da-combattimento": {
+     "h": "af7ea3e8193ecf75",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-leggera": {
+     "h": "f49fde724856a369",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "stocco": {
+     "h": "112092d007b5faa7",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-lunga": {
+     "h": "6491d1723adf2097",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-bastarda": {
+     "h": "ebaa653972a4beff",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spadone": {
+     "h": "7d6e911bff1bcd6c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ascia-leggera": {
+     "h": "58266009a23a018f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ascia-bipenne": {
+     "h": "8285015db0b166e8",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "martello": {
+     "h": "043ab804da64dee9",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "martello-da-guerra": {
+     "h": "1fb145a175c76a84",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "martello-a-due-mani": {
+     "h": "c5461380667741fd",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "randello": {
+     "h": "c024dde79d8d1e58",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mazza-ferrata": {
+     "h": "d1520fad6b722790",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tonfa": {
+     "h": "6f0c7022d20735f4",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "baionetta-montata": {
+     "h": "e902841fcb15616a",
+     "aveva": []
+    },
+    "lancia": {
+     "h": "5fe06daa814b2b3a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "picca": {
+     "h": "be5d61b946aeb05d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tridente": {
+     "h": "302d648804ed427f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "arma-inastata-pesante": {
+     "h": "28c3c5df2cd77bb8",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "frusta": {
+     "h": "ad2180e033eb0fa6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mazzafrusto": {
+     "h": "63bd24a78e7b2d54",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "artigli": {
+     "h": "956a735aeb86849b",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tirapugni": {
+     "h": "7342f201e1bbc762",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tirapugni-chiodato": {
+     "h": "c7c09d192807d0eb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tirapugni-concussivo": {
+     "h": "ea3115ae043d95d9",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "cyberarma": {
+     "h": "42b8992f48d8f82d",
+     "aveva": []
+    },
+    "cyberarma-batteria-verde": {
+     "h": "7783dbad7bf7ba25",
+     "aveva": []
+    },
+    "cyberarma-nec": {
+     "h": "5bd9c71e3bd38786",
+     "aveva": []
+    },
+    "cyberarma-bianca": {
+     "h": "a6cc3f669bb01ceb",
+     "aveva": []
+    },
+    "cyberarma-rossa": {
+     "h": "af4ab3525e7ed693",
+     "aveva": []
+    },
+    "cyberarma-blu": {
+     "h": "bd2e67d0eb9c779a",
+     "aveva": []
+    },
+    "cyberarma-verde": {
+     "h": "1dcd317168cfa859",
+     "aveva": []
+    },
+    "cyberarma-viola": {
+     "h": "40ea2e3108e4b0f4",
+     "aveva": []
+    }
+   }
+  },
+  "armi_corporative": {
+   "versione_manuale": "Armamenti 0.95",
+   "voci": {
+    "baionetta-ussara": {
+     "h": "f6a7cdccad99e94f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "bordone-templare": {
+     "h": "10c8e4c05bdfaddf",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sciabola-da-duello": {
+     "h": "fd22f893d6d6a154",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tonfa-stella-cadente": {
+     "h": "6b71471c80742b36",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-dell-onore": {
+     "h": "c4f267ef00865b6e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "artigli-elettrificati": {
+     "h": "456a2c46aa17300a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "baionetta-elettrificata": {
+     "h": "eb91fe51d3ced1b0",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elettrosega-csb600": {
+     "h": "8f4ad94de3784067",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "frusta-elettrificata": {
+     "h": "452c214ec07b5d23",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "manganello-elettrificato": {
+     "h": "55dc66d6c396ff11",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-elettrificata-csa-404": {
+     "h": "640e9f75070f47a0",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tirapugni-elettrificato": {
+     "h": "9bacfd7dc5d6254d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-avenger": {
+     "h": "a8c1e376c0e66d7f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-mortis": {
+     "h": "2a646808ec3a7fff",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-deathdealer": {
+     "h": "2205cb7bb02788d6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-vindicator": {
+     "h": "e8a6b6d147df7ef1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-deliverer": {
+     "h": "7ac4794f351cc678",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lancia-castigator": {
+     "h": "79796c51579eccd0",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sbudellatrice": {
+     "h": "01dfa7bce676dddc",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "artiglio-del-lupo": {
+     "h": "7b921696717de8ff",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ascia-tagliateste-a-una-mano": {
+     "h": "106ccdaafbed456f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ascia-tagliateste-a-due-mani": {
+     "h": "a05ff0f1dd8cfb61",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "baionetta-retrattile": {
+     "h": "b02b690a457b1fc5",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "catena-chiodata": {
+     "h": "019d0876fd4aea6c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "chainreaper": {
+     "h": "a5afb940aa999a6d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "martello-spaccateste-a-una-mano": {
+     "h": "b20be02b188f32da",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "martello-spaccateste-a-due-mani": {
+     "h": "be294cb97cf26758",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-violator": {
+     "h": "67610723ccf3e806",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spadone-claymore": {
+     "h": "affcb04b76664b65",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "kriss": {
+     "h": "91bddc55180c77ed",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "wakizashi": {
+     "h": "5f79d93b30b70687",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "katana": {
+     "h": "dded79497159b5eb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "katana-ryujin": {
+     "h": "4613e6cf44d69a4e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lama-mushashi": {
+     "h": "4e36c2e71d284f63",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lama-demontooth": {
+     "h": "370e9c8756941e0d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lancia-naginata": {
+     "h": "4f57ae9082e91f9c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lancia-duskdealer": {
+     "h": "07563474a4786e14",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "nunchaku": {
+     "h": "9df307e8e46eba48",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "nunchaku-elettrificato": {
+     "h": "e031b5d0b5c7212d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "spada-punisher": {
+     "h": "f0037ab4e154a891",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    }
+   }
+  },
+  "armi_distanza": {
+   "versione_manuale": "Armamenti 0.95",
+   "voci": {
+    "pistola-semiautomatica": {
+     "h": "b635474cc9b345b3",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "revolver": {
+     "h": "7995101ebba92d4a",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "pistola-pesante": {
+     "h": "8a2af0fdbe3723c0",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "pistola-mitragliatrice-compatta": {
+     "h": "6392820fcd90e55b",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "carabina": {
+     "h": "26ce60abe9b7c67f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "fucile-d-assalto": {
+     "h": "aa5462faa49c9825",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "fucile-di-precisione": {
+     "h": "470653dc89fc192f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "fucile-a-pompa": {
+     "h": "c0b8bdb89e0d908e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "doppietta": {
+     "h": "fbf52e13c141d7ca",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mitragliatore-leggero": {
+     "h": "a047ed07ed7dd401",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mitragliatore-pesante": {
+     "h": "010ddc2205dc9d1a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciagranate": {
+     "h": "4ebf53d020d963b9",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciarazzi": {
+     "h": "a9aa644eca37b348",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "pugnale": {
+     "h": "0424b6bfc943cb0c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ascia-leggera": {
+     "h": "bc199c40acb25640",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "shuriken": {
+     "h": "f913f1334be6fb8f",
+     "aveva": []
+    },
+    "arco-da-guerra": {
+     "h": "70494c78adccbbe1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "balestra-grande": {
+     "h": "32eca58e653a4de5",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "balestra-piccola": {
+     "h": "e393077ac1c72cb6",
+     "aveva": [
+      "ing",
+      "taglia"
+     ]
+    },
+    "fucile-al-plasma": {
+     "h": "7f8ed9ff1697ccc8",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciafiamme": {
+     "h": "a0bb75014e2c8c6e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "granata-a-frammentazione": {
+     "h": "1149a6945adf5810",
+     "aveva": []
+    }
+   }
+  },
+  "armi_distanza_corporative": {
+   "versione_manuale": "Armamenti 0.95",
+   "voci": {
+    "axis-227": {
+     "h": "cf280ec6b306092f",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "piranha": {
+     "h": "7448a4e2aaefab94",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "punisher": {
+     "h": "26c2ec2055d8c393",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "hellblazer": {
+     "h": "35da7b73c3740e10",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "kep-808": {
+     "h": "51783630d89a59bb",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "carabina-punisher": {
+     "h": "b6db137929eabf96",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "plasma-intruder": {
+     "h": "6b954aeead22d5ca",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciagranate-alleanza": {
+     "h": "dea85310d60deaaa",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciagranate-carabina-punisher": {
+     "h": "cf447a8af6d6beaa",
+     "aveva": []
+    },
+    "lanciagranate-deathlock-drum": {
+     "h": "3b52fe8f4611be0f",
+     "aveva": []
+    },
+    "deathlock-drum": {
+     "h": "344237cb990098f1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "nimrod-autocannon": {
+     "h": "13e711fdddbeb57d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "gehemmapuker": {
+     "h": "6fab9b63baf1d40a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "hg10": {
+     "h": "3c5a25ac870331c1",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "hg12": {
+     "h": "c2fde8db2bdcc440",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "equalizer": {
+     "h": "65836fb6d1292bf9",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "mp105": {
+     "h": "036ddfbf9551f9dd",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "sa30-a-dardi": {
+     "h": "543b95f72a32e243",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "hd14m": {
+     "h": "eb6d4907b9e4bda3",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "hg14": {
+     "h": "ba1d93f39141c434",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mp105gw": {
+     "h": "bc635339dcc80ba5",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "panzerknacker": {
+     "h": "6dc8ee3878ad11a8",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciagranate-mp105gw": {
+     "h": "879d8fd2613bc684",
+     "aveva": []
+    },
+    "lanciagranate-panzerknacker": {
+     "h": "4a7829d88c1d73c1",
+     "aveva": []
+    },
+    "psg99": {
+     "h": "18924b1f2bbca7d6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sa50f-a-dardi": {
+     "h": "fa3864591663ae53",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mg40": {
+     "h": "c8da5a9ddec36246",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mg80": {
+     "h": "03e916c9ec7f53e0",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "arg17": {
+     "h": "0f4ec80d7482a178",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "bolter-09": {
+     "h": "5c4ba7c7f5289e15",
+     "aveva": []
+    },
+    "enforcer": {
+     "h": "c9b1d4bd3fb1cb5f",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "colt-trooper": {
+     "h": "892762017790059a",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "colt-frontier": {
+     "h": "c132d208d807a83b",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "modulo-al-plasma-banshee": {
+     "h": "f72b810151e9f1f9",
+     "aveva": []
+    },
+    "jemson-45": {
+     "h": "d891eab0c3d37161",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "colt-hammershot": {
+     "h": "13134cecf1af7361",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "bolter-10": {
+     "h": "af21fe722d69acdd",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "bolter-13": {
+     "h": "98705119b00a0409",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "bolter-20": {
+     "h": "02ab3ab2ab9cbdb4",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "ironfist-15": {
+     "h": "53b69fa3440c14a1",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "lanciagranate-bolter-20": {
+     "h": "d4f228a09e3ce119",
+     "aveva": []
+    },
+    "lanciagranate-ironfist-15": {
+     "h": "ef0d7e50384225e5",
+     "aveva": []
+    },
+    "lanciagranate-car24": {
+     "h": "bb6e3465fd73134b",
+     "aveva": []
+    },
+    "lanciagranate-m50": {
+     "h": "0fad0b2f28baa61b",
+     "aveva": []
+    },
+    "m310": {
+     "h": "854cb59050130361",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "m510": {
+     "h": "593d6cc92f256b52",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "m516s": {
+     "h": "431b3c697c48b16d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "m516d": {
+     "h": "a93ba451c0c35b8a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "m410": {
+     "h": "8831f4b61e91e3ef",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "car24": {
+     "h": "b575788b7b0e9f0a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "m50": {
+     "h": "36777bebff36d7c5",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sr30": {
+     "h": "885ae91240f8fc9f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sr50": {
+     "h": "d3e2a08e18463e4d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "m606": {
+     "h": "544199fd7d18a03d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mitragliatore-leggero-punisher": {
+     "h": "456160e981a8471d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "improved-m89": {
+     "h": "3a3385f8f1a3b7f5",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciarazzi-deuce": {
+     "h": "9b77f12abe0566fe",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "p500": {
+     "h": "3546df98916ec4b2",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "p1000": {
+     "h": "f36c4aa2bc0d1f7d",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "sa-sg2001": {
+     "h": "7df6dadce39f18b1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "caw2000": {
+     "h": "921875c7c53a58fb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ar3000": {
+     "h": "a5a3f3e5b8117b58",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciagranate-caw2000": {
+     "h": "7e6fc95386b9c5c7",
+     "aveva": []
+    },
+    "lanciagranate-ar3000": {
+     "h": "99216c7a53144b57",
+     "aveva": []
+    },
+    "sr3500": {
+     "h": "7304aa38a6382803",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tsw4000": {
+     "h": "e959d2c953b0b43d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ssw4200p": {
+     "h": "495dfc8779b934f1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciarazzi-ssw5500": {
+     "h": "1e74da505dec5d26",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "eliminator": {
+     "h": "5844ce1d5a86afe4",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "nemesis-100": {
+     "h": "683474545621cacd",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "nemesis-210": {
+     "h": "afd29626b72cf25c",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "nemesis-214": {
+     "h": "4316e4cc498fe344",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "nemesis-221": {
+     "h": "76c11a03120d2032",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "nemesis-21": {
+     "h": "4ddfd310ce53f41b",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "volcano": {
+     "h": "38544a0238a98147",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "eruptor": {
+     "h": "3901c3f5ec0410ef",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mefisto": {
+     "h": "1bd1dbec0409e78c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "justifier": {
+     "h": "caff351bc9f7f11d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "purifier": {
+     "h": "060b207b5c581d5a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciafiamme-nemesis-214": {
+     "h": "98e57cf480c4323e",
+     "aveva": []
+    },
+    "lanciagranate-nemesis-221": {
+     "h": "7b9891df5467c583",
+     "aveva": []
+    },
+    "lanciagranate-volcano": {
+     "h": "d40f97fab2377220",
+     "aveva": []
+    },
+    "lanciafiamme-eruptor": {
+     "h": "78b58e1f9d1be6e0",
+     "aveva": []
+    },
+    "lanciafiamme-purifier": {
+     "h": "7ea1140901ec1cb6",
+     "aveva": []
+    },
+    "belliger": {
+     "h": "a2f580142218a53d",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "aggressor": {
+     "h": "8c683ed9d86dad92",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "mandible": {
+     "h": "625e6e733bce4f33",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "interceptor": {
+     "h": "001bd6b7d68c8ee9",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "invader": {
+     "h": "dbc02f58c7eda364",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "assailant": {
+     "h": "419f87f9e85fbd2c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "destroyer": {
+     "h": "4511d0c2d1f3ba31",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "charger": {
+     "h": "486306a3a2c0931d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciarazzi-southpaw": {
+     "h": "9626be098d671aa3",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciagranate-interceptor": {
+     "h": "4bd133759db2a959",
+     "aveva": []
+    },
+    "lanciagranate-invader": {
+     "h": "4c9ca5290260909d",
+     "aveva": []
+    },
+    "ronin-25ap": {
+     "h": "63a09e4d3e784a9f",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "ronin-45ap": {
+     "h": "0ec70933b65e9c55",
+     "aveva": [
+      "ing",
+      "aggancio"
+     ]
+    },
+    "airbrush": {
+     "h": "7c8bf5b01489ab81",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "windrider-n4": {
+     "h": "67ec46991ad52307",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "shogun": {
+     "h": "3aec2861a6d16f72",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "archer": {
+     "h": "a3bd4b5c8aabfcaf",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "kensai": {
+     "h": "15bf9139010ec4d5",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "dragonfire": {
+     "h": "10cb7ab4c99fd6bb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciarazzi-daimyo": {
+     "h": "77f3a19e93bd31c1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "lanciagranate-windrider-n4": {
+     "h": "b627c513cf3b3f55",
+     "aveva": []
+    },
+    "lanciagranate-shogun": {
+     "h": "c21fa56c3524372e",
+     "aveva": []
+    },
+    "kr10": {
+     "h": "7122ece61aa143fb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "car10": {
+     "h": "a8b2b4fd57582870",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "caw1000": {
+     "h": "bc20c4393a386d65",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "nemesis-11": {
+     "h": "d15b0873a3a31ed4",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "defender": {
+     "h": "b3260f5ac97244bb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ashigaru-r1": {
+     "h": "3370572ec1013b1b",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "stg10": {
+     "h": "1acb99a5328010c7",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "m40": {
+     "h": "0886483e6300b865",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ar2000": {
+     "h": "100beee7355a6a8d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "volcano-100": {
+     "h": "5e012ea73740728a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "conqueror-10": {
+     "h": "dcf11e92168ee8a5",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "shogun-10": {
+     "h": "f5bbc4b4ade0d6d2",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "psg50": {
+     "h": "afa1fc14db8bf6f9",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sr20": {
+     "h": "5d4950c3cc8236f2",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sr1500": {
+     "h": "875d7bbb321d1ab6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mefisto-100": {
+     "h": "9b3ec6d511e84c6f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "marksman": {
+     "h": "4c9e03ef9b46d5ce",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "archer-10": {
+     "h": "48b092df010788fd",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "hd10": {
+     "h": "6d0e9b7a4d2c1af2",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sa-sg1000": {
+     "h": "8f870152d638e96a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "judicator-100": {
+     "h": "33d30aaa68d15b5d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "breacher": {
+     "h": "295046efb2dff167",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "kaze-10": {
+     "h": "f92191bd904c1599",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    }
+   }
+  },
+  "accessori_armi": {
+   "versione_manuale": "Armamenti 0.74",
+   "voci": {
+    "mirino-reflex": {
+     "h": "b1cd43b928f3b611",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mirino-ottico": {
+     "h": "2ca35dfcfc01d24c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mirino-di-precisione": {
+     "h": "72cb13e6f56c1139",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "attenuatore": {
+     "h": "e7e8cde9c91cffe3",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "attenuatore-rinforzato": {
+     "h": "9000d0a6d410bc6b",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "smorzatore": {
+     "h": "d2d68cab0533ff92",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "smorzatore-rinforzato": {
+     "h": "41f1be0f0ddb411e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "silenziatore": {
+     "h": "e75937e825a5ecb6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "silenziatore-rinforzato": {
+     "h": "b6d5413df153257d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "bipiede": {
+     "h": "d07648cb4e9825e1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "treppiede": {
+     "h": "0ba2bc428257eb4a",
+     "aveva": []
+    },
+    "torcia-tattica": {
+     "h": "05438818f55d3003",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "modulo-di-visione-notturna": {
+     "h": "e4b5b31958255c31",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "modulo-di-visione-termica": {
+     "h": "ce590a954540f0ce",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ricarica-per-tamburo": {
+     "h": "fc62d1bd34e1c0d8",
+     "aveva": []
+    },
+    "ricarica-per-serbatoio": {
+     "h": "e248297a906766ef",
+     "aveva": []
+    }
+   }
+  },
+  "armature": {
+   "versione_manuale": "Armamenti 0.74",
+   "voci": {
+    "armatura-civile-leggera": {
+     "h": "ce45dd33ae73788d",
+     "aveva": [
+      "ing",
+      "taglia"
+     ]
+    },
+    "armatura-civile-media": {
+     "h": "000849fd9a003b23",
+     "aveva": [
+      "ing",
+      "taglia"
+     ]
+    },
+    "armatura-civile-pesante": {
+     "h": "4a6fb4fe792b5971",
+     "aveva": [
+      "ing",
+      "taglia"
+     ]
+    }
+   }
+  },
+  "armature_corporative": {
+   "versione_manuale": "Armamenti 0.74",
+   "voci": {
+    "armatura-della-milizia-ducale": {
+     "h": "0dd2f18628c874e8",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-ussara-hussar-mk-i": {
+     "h": "995a1e1d09f7bf0f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-dei-dragoni-wolfheads": {
+     "h": "eda26cf07a46b0e1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-dei-ranger-venusiani": {
+     "h": "00dc8215cbd0f6e1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-d-assalto-blitzer": {
+     "h": "1e058efdfbf1c8d4",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tuta-delle-etoiles-mortants": {
+     "h": "bdfb6c2e509a38bc",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-d-ordinanza-bleu": {
+     "h": "0818c062e20e2b51",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-dell-artillery-korps": {
+     "h": "289ef78a5daa3f4e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-da-cavalleria-vorreiter": {
+     "h": "b1d9a92f3830c424",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "abito-protettivo-dell-agente-bauhaus": {
+     "h": "c7bae3c0f26173fa",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-da-equipaggio-dei-dragoni": {
+     "h": "839705a9bdadea38",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-dei-jungle-kommandos": {
+     "h": "84b690a509c7d66a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-delle-guardie-ducali": {
+     "h": "cfe383890bf631c3",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "juggernaut-xo-102-steel-strider": {
+     "h": "567e2a6a80b15646",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "vulkan": {
+     "h": "e875246ed1225b73",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "divisa-d-ordinanza-asa": {
+     "h": "7134559a9998afe1",
+     "aveva": []
+    },
+    "divisa-d-ordinanza-sia": {
+     "h": "ffdb55352307c525",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "divisa-operativa-asa": {
+     "h": "6cb58543f305858d",
+     "aveva": []
+    },
+    "divisa-operativa-sia": {
+     "h": "7f43d3f245d81a16",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-marte": {
+     "h": "77001a01991f4114",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-vulcano": {
+     "h": "cfdac729262061e6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-mercurio": {
+     "h": "5ea9bcf0402daab2",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-freedom-brigades": {
+     "h": "ea9a221c524ff607",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-tortoise-mk-i": {
+     "h": "e8e2ce09d5ad5e57",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-tortoise-mk-ii": {
+     "h": "131733bc88ff580f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-rangers": {
+     "h": "4588072be253b9eb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-airborne-rangers": {
+     "h": "c1db034d19649203",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-free-marines": {
+     "h": "bba4f006ca34a448",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "predator-martian-banshees": {
+     "h": "c59cb5231642d405",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "panther-sea-lions": {
+     "h": "963e853cda3b8bc3",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "survivor-desert-scorpions": {
+     "h": "44ad24ba7f7fa5e2",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-sunset-strikers": {
+     "h": "59567bffa0922ed4",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sea-devil": {
+     "h": "25da9f77b27ff75e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "divisa-css": {
+     "h": "39ea735dc65b8865",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "abito-agente-capitol": {
+     "h": "c5a5562776ff44be",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "alpha-force": {
+     "h": "c7f6ec4ec4f23a89",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tuta-pilota-capitol": {
+     "h": "22b6f44cf0abb42e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "abito-protettivo-degli-agenti-isc": {
+     "h": "d1e769039ff72515",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-da-trincea-trencher": {
+     "h": "8f41939856fa2f0c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-d-assalto-stormtrencher": {
+     "h": "9d98b0e55dae1017",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tenuta-operativa-grey-ghost": {
+     "h": "ee91df590c0f4433",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-pesante-blood-beret": {
+     "h": "bfaf604208220012",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-degli-highland-clan-warriors": {
+     "h": "09965e9550558ffe",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "mk-iv-felis-pattern-dei-golden-lions": {
+     "h": "78d70a8167b4c700",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-da-incursione-wolfbane": {
+     "h": "26cf5b32977502cc",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-d-assalto-headhunter": {
+     "h": "fb8626d79efd29b6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tenuta-da-ricognizione-pathfinder": {
+     "h": "85c79adbbc945b80",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-da-cavalleria-fenris": {
+     "h": "4e8321bb7cfab0bb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-dei-life-dragoons": {
+     "h": "87beb99b8ddc8265",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tenuta-delle-mourning-wolves": {
+     "h": "9e0c266627f273cd",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "divisa-della-sicurezza": {
+     "h": "505bd7852c316995",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "abito-degli-agenti-ies": {
+     "h": "b7c65b8df0276a37",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-chasseur": {
+     "h": "3b95ad6bcd43a389",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ia3000-chasseur-corazzato": {
+     "h": "770dfeb6a70caf76",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ia3000-mirrorman": {
+     "h": "0ab8a7ed29ce4b04",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ia3000-shock-trooper": {
+     "h": "d79a46e1c7c0f70e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ia3000-silent": {
+     "h": "77ff0f4111098185",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "ia3000-reaver": {
+     "h": "5707f1a33963b36a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tuta-dr-diana": {
+     "h": "6797b27f6ef73ce9",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-ashigaru": {
+     "h": "49ea3098f2d5b9c5",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-samurai-bushido": {
+     "h": "7b06c3a3213141a8",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-samurai-ronin": {
+     "h": "85c589f20cbce600",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-hatamoto": {
+     "h": "788c76574c365b96",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-dei-draghi-tigre": {
+     "h": "6c2697d7909ee799",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-dei-diavoli-scarlatti": {
+     "h": "39f0383db96d2c8c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tuta-delle-ombre": {
+     "h": "c97625ff1d790f21",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-dei-portatori-di-morte": {
+     "h": "e417b3ca5b089c77",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-dei-droni": {
+     "h": "69712ae81e1f8d97",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "powersuit": {
+     "h": "217facce725cc496",
+     "aveva": [
+      "ing",
+      "taglia"
+     ]
+    },
+    "shoa-ace-custom": {
+     "h": "81b713fabe9840b1",
+     "aveva": [
+      "ing",
+      "taglia"
+     ]
+    },
+    "demonhunter": {
+     "h": "0a0acbf82d9b3ffc",
+     "aveva": [
+      "ing",
+      "taglia"
+     ]
+    },
+    "abito-protettivo-del-revisore": {
+     "h": "57d1071cd2f74f95",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-del-soldato": {
+     "h": "1c12e9ed850c7a48",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-del-soldato-d-elite": {
+     "h": "0b26d5befc7af2bc",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-del-pellegrino": {
+     "h": "552d071e36c54a82",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-dell-inquisitore": {
+     "h": "980bf2d4c76b7ccb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-del-mistico": {
+     "h": "0fa6a29bb427bb4f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-delle-furie": {
+     "h": "00c87b4e7b2e1512",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-dei-sacri-guerrieri": {
+     "h": "4dede5353db84115",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-delle-valchirie": {
+     "h": "d7db0157415bc966",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tuta-del-mortificator": {
+     "h": "34f3c7717481ec16",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-del-custode-dell-arte": {
+     "h": "158b79eeeecec6f2",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-degli-arcivescovi": {
+     "h": "d70ce735a3591932",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "armatura-della-sentinella": {
+     "h": "6a43527a23fcba52",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "tuta-da-volo-dell-arcangelo": {
+     "h": "41b5336620e7630e",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "giubba-di-servizio-c100": {
+     "h": "a8a178b2403be45d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "veste-protettiva-dell-accolito": {
+     "h": "e2170b441de0dbeb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "giubba-territoriale-dei-clan": {
+     "h": "876d7e64ce10204d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-ussara-r0": {
+     "h": "150641a4b0a0e434",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-di-servizio-c200": {
+     "h": "acdd38e49e8bb64c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-del-novizio": {
+     "h": "d4f395ec48eda752",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-territoriale-dei-clan": {
+     "h": "c1733031bec3c120",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "corazza-ashigaru": {
+     "h": "33b34912bc21cd73",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    }
+   }
+  },
+  "elmetti": {
+   "versione_manuale": "Armamenti 0.74",
+   "voci": {
+    "elmetto-standard": {
+     "h": "4e671dc68cc12259",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "visiera-antibagliore": {
+     "h": "1056f5f0e4b91200",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "protezione-acustica": {
+     "h": "7502682fb0bdd84a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "maschera-filtrante": {
+     "h": "8f66295d31d04586",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sensori-visivi-1": {
+     "h": "b40b8f0fa00d4431",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sensori-visivi-2": {
+     "h": "49bff8555033d038",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sensori-acustici-1": {
+     "h": "f1554339b5875960",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "sensori-acustici-2": {
+     "h": "f5a1cecc98e3783d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "interfaccia-di-pilotaggio": {
+     "h": "73545ce6b5358ad8",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "visore-notturno": {
+     "h": "16896568d1c310ac",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "visore-termico": {
+     "h": "9978502cfacba790",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "assistenza-offensiva": {
+     "h": "87b0737818ecbf60",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "assistenza-difensiva": {
+     "h": "16f7878041805215",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "allerta-tattica": {
+     "h": "f59a510941af41c1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "interfaccia-neurale-percettiva-1": {
+     "h": "47f66b1f313ba19c",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "interfaccia-neurale-percettiva-2": {
+     "h": "38996eb98417b1ed",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-wacht": {
+     "h": "68a8dd8c903e29ce",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-venus-scout": {
+     "h": "5b2d03b4b163bbc1",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-ranger-scout": {
+     "h": "c1820e8dd38e529d",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-airborne-hud": {
+     "h": "4afeef469834f847",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-cs-100": {
+     "h": "986b9618a6ff54e6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-cs-400": {
+     "h": "c9c124ed9dd4099f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-trencher-mk-ii": {
+     "h": "2736de4b98d50492",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-pathfinder-recon": {
+     "h": "a2e9cff76e5212bf",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-kabuto-senshi": {
+     "h": "6d8fc6f397dc6fc6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-maschera-kage": {
+     "h": "833ba21545524a1f",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-custode": {
+     "h": "d2954385046dedfb",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-scrutatore": {
+     "h": "e66eaf50053510d6",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-asa-recon": {
+     "h": "41f2ada16610993b",
+     "aveva": []
+    },
+    "elmetto-sia-recon": {
+     "h": "0cc4d062f7d0fa56",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-doomtrooper-assault": {
+     "h": "0b8d8cec5acb54f9",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    },
+    "elmetto-commando": {
+     "h": "1508b420c23ff84a",
+     "aveva": [
+      "ing",
+      "taglia",
+      "aggancio"
+     ]
+    }
+   }
+  },
+  "munizioni": {
+   "versione_manuale": "Armamenti 0.74",
+   "voci": {
+    "proiettili-da-pistola": {
+     "h": "ac556244d3d8d947",
+     "aveva": []
+    },
+    "proiettili-da-fucile": {
+     "h": "e621568ce5d86636",
+     "aveva": []
+    },
+    "proiettili-pesanti": {
+     "h": "daf61156aa9453bd",
+     "aveva": []
+    },
+    "cartucce-a-pallini": {
+     "h": "3c5baffa976ba562",
+     "aveva": []
+    },
+    "frecce": {
+     "h": "161c18cfc46cc568",
+     "aveva": []
+    },
+    "dardi-da-balestra-piccola": {
+     "h": "0db8b3fbde90dc0e",
+     "aveva": []
+    },
+    "dardi-da-balestra-grande": {
+     "h": "39c51ba8359181a3",
+     "aveva": []
+    },
+    "caricatore-vuoto-per-arma-leggera": {
+     "h": "e97ce0cd1a0af903",
+     "aveva": []
+    },
+    "caricatore-vuoto-per-arma-media": {
+     "h": "614e2999778b990b",
+     "aveva": []
+    },
+    "caricatore-vuoto-per-arma-pesante": {
+     "h": "964d79c85b51f1a2",
+     "aveva": []
+    },
+    "contenitore-di-alimentazione-vuoto": {
+     "h": "928860512c4c2466",
+     "aveva": []
+    },
+    "contenitore-di-alimentazione-nimrod": {
+     "h": "c18d305057ccf733",
+     "aveva": []
+    },
+    "granata-a-frammentazione-pesante": {
+     "h": "d07bad76b9feca1b",
+     "aveva": []
+    },
+    "razzo-standard": {
+     "h": "d66a279020ad3ae5",
+     "aveva": []
+    },
+    "razzo-a-carica-maggiorata": {
+     "h": "6710f623dde31038",
+     "aveva": []
+    },
+    "razzo-arg17": {
+     "h": "f80b3a26362e3052",
+     "aveva": []
+    },
+    "razzo-ssw5500": {
+     "h": "c4f5a335fca21879",
+     "aveva": []
+    },
+    "cella-ravvicinata-comune": {
+     "h": "a26ac75555bb6d4d",
+     "aveva": []
+    },
+    "cella-del-fucile-al-plasma-commerciale": {
+     "h": "21215f9b174ef91f",
+     "aveva": []
+    },
+    "cella-hellblazer": {
+     "h": "a3cc0c2d1fb90091",
+     "aveva": []
+    },
+    "cella-kep-808": {
+     "h": "4e514728e70ad1ea",
+     "aveva": []
+    },
+    "cella-intruder": {
+     "h": "58cace1bf3d34716",
+     "aveva": []
+    },
+    "pacco-nec-nemesis-214": {
+     "h": "ebfcd07af42eba3b",
+     "aveva": []
+    },
+    "pacco-nec-lanciafiamme-commerciale": {
+     "h": "7d6948a94871fc57",
+     "aveva": []
+    },
+    "pacco-nec-eruptor": {
+     "h": "0e1560325376c812",
+     "aveva": []
+    },
+    "pacco-nec-purifier": {
+     "h": "8d4fc3d4bba1e1eb",
+     "aveva": []
+    },
+    "proiettili-da-pistola-perforante-1": {
+     "h": "d6d5d7d0491ac3d2",
+     "aveva": []
+    },
+    "proiettili-da-pistola-perforante-2": {
+     "h": "676c32bdf640ee21",
+     "aveva": []
+    },
+    "proiettili-da-pistola-incendiaria": {
+     "h": "0e55add120a83b4e",
+     "aveva": []
+    },
+    "proiettili-da-pistola-concussiva": {
+     "h": "cb8de089e0fc872e",
+     "aveva": []
+    },
+    "proiettili-da-fucile-perforante-1": {
+     "h": "a6561d1de46b87fd",
+     "aveva": []
+    },
+    "proiettili-da-fucile-perforante-2": {
+     "h": "33fbc38cba08fece",
+     "aveva": []
+    },
+    "proiettili-da-fucile-incendiaria": {
+     "h": "1d88280994a2c57f",
+     "aveva": []
+    },
+    "proiettili-da-fucile-concussiva": {
+     "h": "6d4154141d1f2a2f",
+     "aveva": []
+    },
+    "proiettili-pesanti-perforante-1": {
+     "h": "a098af31c20bb163",
+     "aveva": []
+    },
+    "proiettili-pesanti-perforante-2": {
+     "h": "19170a62d7f28861",
+     "aveva": []
+    },
+    "proiettili-pesanti-incendiaria": {
+     "h": "88cf9a49a13b126a",
+     "aveva": []
+    },
+    "proiettili-pesanti-concussiva": {
+     "h": "44fe77eb44087edc",
+     "aveva": []
+    },
+    "cartucce-a-pallini-incendiaria": {
+     "h": "8b166d5ebf2245e7",
+     "aveva": []
+    },
+    "cartucce-a-pallini-concussiva": {
+     "h": "c2c5251fae71194a",
+     "aveva": []
+    },
+    "cartucce-nimrod": {
+     "h": "fbfb6c3d9d86a652",
+     "aveva": []
+    },
+    "cartucce-nimrod-perforante-1": {
+     "h": "bde533b2d17f2584",
+     "aveva": []
+    },
+    "cartucce-nimrod-perforante-2": {
+     "h": "1692814de41fb869",
+     "aveva": []
+    },
+    "cartucce-nimrod-incendiaria": {
+     "h": "cf246b5e3e5b2561",
+     "aveva": []
+    },
+    "cartucce-nimrod-concussiva": {
+     "h": "440f0e182200d301",
+     "aveva": []
+    },
+    "dardo-stordente": {
+     "h": "6ca1f98e0d170274",
+     "aveva": []
+    },
+    "dardo-sedativo": {
+     "h": "1284a95eaa063a3f",
+     "aveva": []
+    },
+    "pacco-nec-gehemmapuker": {
+     "h": "6e8610e191b65503",
+     "aveva": []
+    }
+   }
+  },
+  "rinforzi": {
+   "versione_manuale": "Armamenti 0.74",
+   "voci": {
+    "rinforzo-leggero": {
+     "h": "622ac68a8ca90074",
+     "aveva": []
+    },
+    "rinforzo-pesante": {
+     "h": "3f3b52154433e5d2",
+     "aveva": []
+    },
+    "soprabito-balistico": {
+     "h": "53fef6db9124374c",
+     "aveva": []
+    },
+    "mantello-balistico": {
+     "h": "60dc7e63aa35a702",
+     "aveva": []
+    },
+    "kit-di-piastre-supplementari-leggere": {
+     "h": "9c132a83f6b8233e",
+     "aveva": []
+    },
+    "kit-di-piastre-supplementari-pesanti": {
+     "h": "f542141ded18a0d5",
+     "aveva": []
+    },
+    "soprabito-blu-di-ordinanza": {
+     "h": "1e8cb5e639c1e08d",
+     "aveva": []
+    },
+    "soprabito-asa": {
+     "h": "cc4ebe0f49c64926",
+     "aveva": []
+    },
+    "soprabito-sia": {
+     "h": "f4462e682f3abbe8",
+     "aveva": []
+    },
+    "soprabito-feldmantel": {
+     "h": "55ab30511e467c13",
+     "aveva": []
+    },
+    "piastre-eisenwall": {
+     "h": "39bcbc597f96242d",
+     "aveva": []
+    },
+    "piastre-breacher": {
+     "h": "4ed13b324174d09b",
+     "aveva": []
+    },
+    "mantello-ranger": {
+     "h": "9d7d9f2efa3bdba1",
+     "aveva": []
+    },
+    "soprabito-trenchcoat": {
+     "h": "da78307558509183",
+     "aveva": []
+    },
+    "piastre-highland-guard": {
+     "h": "e487e858f7e08e1b",
+     "aveva": []
+    },
+    "rivestimento-cs-r10": {
+     "h": "9ae79e187c3ad045",
+     "aveva": []
+    },
+    "piastre-reattive-cs-r20": {
+     "h": "80ece6e29dde235d",
+     "aveva": []
+    },
+    "mantello-kasumi": {
+     "h": "e6a0975a5c074b11",
+     "aveva": []
+    },
+    "piastre-sode-d-assalto": {
+     "h": "4f6f5c03aa69ba91",
+     "aveva": []
+    },
+    "tabardo-consacrato": {
+     "h": "089b48c7781caea3",
+     "aveva": []
+    },
+    "mantello-del-pellegrino": {
+     "h": "f239ecc7808cd88a",
+     "aveva": []
+    },
+    "soprabito-asa-riservato": {
+     "h": "f62ddc47698cf48b",
+     "aveva": []
+    },
+    "piastre-missione": {
+     "h": "a4036d252eafd975",
+     "aveva": []
+    },
+    "piastre-flessibili-etoiles": {
+     "h": "3f8ca83a5855467d",
+     "aveva": []
+    },
+    "mantello-da-giungla-kommando": {
+     "h": "97fdb820f5b3518a",
+     "aveva": []
+    },
+    "piastre-aviotrasportate-airborne": {
+     "h": "c599f8eaeeb3ec07",
+     "aveva": []
+    },
+    "mantello-panther": {
+     "h": "b4bbd4190f98d0cc",
+     "aveva": []
+    },
+    "rivestimento-flessibile-ghost": {
+     "h": "2ac12bdab6444a17",
+     "aveva": []
+    },
+    "mantello-pathfinder": {
+     "h": "7cb461bc881fc8aa",
+     "aveva": []
+    },
+    "sottogiacca-protettiva-ies": {
+     "h": "cff445b096cd4365",
+     "aveva": []
+    },
+    "inserti-articolati-delle-ombre": {
+     "h": "c733a10df76d2727",
+     "aveva": []
+    },
+    "rinforzo-flessibile-mortificator": {
+     "h": "6b06516dfed5bce3",
+     "aveva": []
+    },
+    "mantello-venusiano": {
+     "h": "7b2035b334c1fc84",
+     "aveva": []
+    }
+   }
+  },
+  "scudi": {
+   "versione_manuale": "Armamenti 0.95",
+   "voci": {
+    "scudo-piccolo": {
+     "h": "65e5fbf2443e67fb",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-medio": {
+     "h": "dc2d3c1e4c60e9ee",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-enorme": {
+     "h": "87f614f2fc582974",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-d-ordinanza-bleu": {
+     "h": "dd5f16eb44a44a1a",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-d-assalto-blitzer": {
+     "h": "5c5371b394e350c1",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-da-breccia-dei-dragoni": {
+     "h": "d07fd61e0a91fc53",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-delle-guardie-ducali": {
+     "h": "b6481fc9f70e5679",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-compatto-asa": {
+     "h": "930d90dfea6be17c",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-punisher": {
+     "h": "46be6c585cb3de1a",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-da-sfondamento-bastion": {
+     "h": "0432cd6382dda97a",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-antisommossa-css": {
+     "h": "500b3db51294bad1",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-tattico-alpha": {
+     "h": "0ebe7313da46efa2",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-da-breccia-free-marines": {
+     "h": "6a6c246f7d7068b0",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-della-sicurezza": {
+     "h": "7507b731b8eb53e2",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-d-assalto-chasseur": {
+     "h": "501220338ec21888",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-pesante-reaver": {
+     "h": "fd5234d64e55572e",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-da-trincea-trencher": {
+     "h": "82de943e455681f3",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-d-assalto-dei-clan": {
+     "h": "534819f69e3fcacb",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-della-young-guard": {
+     "h": "3ae71290210b1bc6",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-da-campo-ashigaru": {
+     "h": "622760d9940946b5",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-da-duello-samurai": {
+     "h": "70695cfaa1c1c84b",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-pesante-hatamoto": {
+     "h": "30bf34e334c3dc4e",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-del-pellegrino": {
+     "h": "0b1d24be3d36cfd7",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-della-sentinella": {
+     "h": "9f119ae840628c20",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-dei-sacri-guerrieri": {
+     "h": "f65f6fd9ef782d6f",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-delle-guardie-sacre": {
+     "h": "350602291869363a",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-leggero-di-servizio-b10": {
+     "h": "4f1e27993dce4087",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-compatto-css": {
+     "h": "b5e6c26695d08b7a",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-di-servizio-s100": {
+     "h": "1e5c52556ac49174",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-dell-accolito": {
+     "h": "50fceb7bb7c6ba3f",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-leggero-territoriale-dei-clan": {
+     "h": "fdc2017833f899cd",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-leggero-ashigaru": {
+     "h": "c37437dba6405896",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-di-servizio-b20": {
+     "h": "2e1e88e34e3515f2",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-di-servizio-s200": {
+     "h": "3cb30c8615aef454",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-del-novizio": {
+     "h": "aa75079dcd173bce",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-medio-territoriale-dei-clan": {
+     "h": "3173b98919b74519",
+     "aveva": [
+      "taglia"
+     ]
+    },
+    "scudo-punisher-wachter": {
+     "h": "89f417d7db4e17fa",
+     "aveva": [
+      "taglia"
+     ]
+    }
+   }
+  }
+ }
+}

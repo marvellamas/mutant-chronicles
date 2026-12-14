@@ -1127,7 +1127,10 @@
           "fonte": "Armamenti §7.11.7",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "divisa-d-ordinanza-sia",
@@ -1252,7 +1255,10 @@
           "fonte": "Armamenti §7.11.7",
           "proprieta": "Imbottita 1"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "divisa-operativa-sia",

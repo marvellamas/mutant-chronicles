@@ -2340,7 +2340,9 @@
      "ps_int": "Armamenti 0.95"
     }
    },
-   "non_in_vendita": true
+   "non_in_vendita": true,
+   "ing": 3,
+   "taglia": "Media"
   },
   {
    "id": "jemson-45",

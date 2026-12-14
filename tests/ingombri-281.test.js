@@ -10,12 +10,12 @@ import { aggiungiCoseDeiSette } from './pg-come-i-sette.mjs';
 import { validaDati } from '../src/validate.js';
 import { testoTooltip } from '../src/descrizioni.js';
 import { testoManuale } from '../tools/manuali.mjs';
-import { abbina, catalogo, fuoriLotto, leggiIngombri, TAGLIE, FILE_DELLE_FAMIGLIE } from '../tools/importa-ingombri.mjs';
+import { abbina, catalogo, leggiIngombri, TAGLIE } from '../tools/importa-ingombri.mjs';
 
 const MANUALE = testoManuale('armamenti').split(/\r?\n/);
-const FILE = Object.values(FILE_DELLE_FAMIGLIE).flat();
 const CAMPI = ['ing', 'taglia', 'aggancio'];
-const voci = () => catalogo();
+// la `taglia` di uno scudo è la sua categoria, non un campo dell’ingombro (gli scudi: tests/ingombri-282.test.js)
+const voci = () => catalogo().filter((v) => v.tipo !== 'scudo');
 const voce = (rif) => voci().find((v) => v.rif === rif);
 const campi = (o) => Object.fromEntries(CAMPI.filter((k) => o?.[k] !== undefined).map((k) => [k, o[k]]));
 const attesi = (d) => campi(d);
@@ -31,7 +31,7 @@ test('il validatore non ha niente da dire, e ogni voce coperta ha un ING intero 
     if (v.taglia !== undefined) assert.ok(TAGLIE.includes(v.taglia), `${v.rif}: ${v.taglia}`);
     if (v.aggancio !== undefined) assert.ok([false, 'fodero', 'fondina', 'cinghia'].includes(v.aggancio), v.rif);
   }
-  assert.equal(coperte, 333, 'voci con ING: 67 + 128 + 13 + 125');
+  assert.equal(coperte, 399, 'voci con ING: 333 del lotto 281 e 66 del 282');
   // senza taglia restano solo le armi a distanza di cui il manuale non la scrive (la tabella di pistole e revolver)
   const senzaTaglia = voci().filter((v) => v.ing !== undefined && v.taglia === undefined);
   assert.equal(senzaTaglia.length, 34);
@@ -47,11 +47,12 @@ test('il validatore rifiuta un ING a zero, una taglia inventata e un supporto in
 });
 
 test('le voci del catalogo dicono quello che dice il lettore: né un valore in più né uno in meno', () => {
-  const { dati: letti, nonTrovate, senzaIngombro } = leggiIngombri();
+  const { dati: letti, nonTrovate, senzaIngombro, daRappresentare } = leggiIngombri();
   for (const v of voci()) assert.deepEqual(campi(v), attesi(letti.get(v.rif) ?? {}), v.rif);
-  assert.equal(nonTrovate.length, 8, nonTrovate.map((x) => x.nome).join(' · '));
-  assert.equal(senzaIngombro.filter((v) => !voce(v.rif).modulo_di && !voce(v.rif).archiviata).length, 4,
-    'oltre ai moduli incorporati e alle archiviate: baionetta montata, shuriken, modulo Banshee, treppiede');
+  assert.equal(nonTrovate.length, 16, nonTrovate.map((x) => x.nome).join(' · '));
+  const aGruppi = new Set(daRappresentare.map((g) => g.rif));
+  assert.deepEqual(senzaIngombro.filter((v) => !v.rif.startsWith('scudi:') && !voce(v.rif).modulo_di && !voce(v.rif).archiviata && !aGruppi.has(v.rif)).map((v) => v.rif).sort(),
+    ['accessori_armi:treppiede', 'armi:baionetta-montata', 'rinforzi:rinforzo-leggero', 'rinforzi:rinforzo-pesante']);
 });
 
 // [voce, ING, taglia, supporto, riga del manuale: quello che ci deve essere scritto]
@@ -102,7 +103,7 @@ test('campione di 32 voci contro la riga del manuale che le dà', () => {
 test('nessun campo di prima è cambiato', () => {
   const prima = JSON.parse(readFileSync(new URL('./fixtures/ingombri-281-prima.json', import.meta.url), 'utf8'));
   let confrontate = 0;
-  for (const f of FILE) {
+  for (const f of Object.keys(prima.file)) { // gli otto file del 281
     const d = JSON.parse(readFileSync(new URL(`../data/equipaggiamento/${f}.json`, import.meta.url), 'utf8'));
     if (d.versione_manuale !== prima.file[f].versione_manuale) continue; // edizione nuova: le voci cambiano apposta
     for (const o of d.oggetti) {
@@ -135,12 +136,6 @@ test('due valori diversi per la stessa voce non si scelgono; il supporto viene s
   assert.match(esito.nonTrovate[0].motivo, /due valori diversi/);
   const sola = leggiIngombri('#### **Ingombro di coltelli e pugnali**\n\n**3 ING**, taglia Media — Daga.', una);
   assert.deepEqual(sola.dati.get('armi:daga').aggancio, undefined, 'senza la frase dei supporti il campo manca');
-});
-
-test('le voci dei lotti successivi non hanno campi', () => {
-  const fuori = voci().filter((v) => fuoriLotto(v.rif));
-  assert.equal(fuori.length, 14);
-  for (const v of fuori) assert.deepEqual(campi(v), {}, v.rif);
 });
 
 // Niente di tutto questo si vede: le otto tab, rese con e senza i campi nuovi, dicono le stesse cose.
