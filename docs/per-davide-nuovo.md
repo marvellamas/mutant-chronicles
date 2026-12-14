@@ -1,6 +1,6 @@
 > > # **Per Davide — domande aperte ed errata dei manuali**
 
-*Aggiornato all’8 dicembre 2026\. **Le risposte già risolte non sono più in questo documento:** il loro testo è nel tuo Doc «E\&L – Risposte e correzioni approvate», e il conto per numero lo tiene l’app con un controllo automatico. Qui resta solo quello che devi decidere, correggere, aspettare o fare.*
+*Aggiornato al 14 dicembre 2026\. **Le risposte già risolte non sono più in questo documento:** il loro testo è nel tuo Doc «E\&L – Risposte e correzioni approvate», e il conto per numero lo tiene l’app con un controllo automatico. Qui resta solo quello che devi decidere, correggere, aspettare o fare.*
 
 **Istruzioni per Davide (e per l’AI che usi per rispondere)**
 
@@ -26,75 +26,85 @@
 
 > > ### **Fatto dall’ultimo aggiornamento**
 
-• **Mappa, Inventario, «Colpito».** Le categorie vuote dell’Inventario si leggono meglio; i suggerimenti dei sei strumenti della mappa non citano più tasti che non c’erano; in «Colpito» l’anteprima si aggiorna mentre scrivi; a 820 e 1024 px la barra della mappa va su due righe e non copre più «Mutant»; una scena nuova arriva con un nome libero già proposto.
+• **Colt Hammershot ed Equalizer:** applicate. La Colt di Michele ha **VA 14** sulla scheda (prima 13; istantanea del 30/11) e la sua nota dice quattro colpi; l’Equalizer fa 1d6+2 più i bonus di chi la usa.
 
-• **Il pulsante delle mappe** si chiama «Nuova scena di battaglia».
+• **Ingombri, primi due passi: dati caricati, non contati.** Per armi, accessori, protezioni, munizioni, rinforzi, CyberArmi e dotazione ASA il catalogo ha ora ING, taglia e aggancio, dove il manuale li dà. L’app non li mostra, non li somma e non avvisa: **a schermo non cambia niente**. Il conto nei vani arriva a lotti successivi, uno alla volta, da verificare.
 
-• **Licantropi.** I cinque in forma umanoide hanno **AR 0** (prima 2 lupo, orso e cinghiale, 1 ratto e tigre); in forma animale o ibrida l’AR è quella di prima. Lo **Sciacallo mannaro** ha tre forme (umanoide: pugnale; ibrida: morso e pugnale; sciacallo: morso), AR 1 scritta «provvisoria». La forma si cambia dal selettore «Configurazione» sulla carta. Vale per chi entra dal bestiario caricato con «Carica esempi»; una creatura già copiata nel tuo bestiario o già in uno scontro tiene i valori di prima.
-
-• **Quattro mezzi nuovi: Vigilant T4, Carrier T6, Carrier T8 e Pursuit T4** (quest’ultimo con la «Dotazione di squadra» sotto la scheda). Si trovano nella scheda di un PG, tab Veicoli → «Aggiungi veicolo». **Provali uno per volta** (sezione 8, prova 4).
+• **Già detto l’8/12:** Mappa, Inventario, «Colpito», «Nuova scena di battaglia», licantropi e quattro mezzi nuovi (prove in sezione 8).
 
 > > ### **Domande nuove (nessuna ferma il gioco)**
 
-**A.320 — Sciacallo mannaro: AR 1 vale in tutte e tre le forme?** *Nel frattempo:* 1 in tutte, scritta «provvisoria».
+**A.333 — Quanto costano e pesano cinture tattiche, bandoliere e zaini nuovi, e con che Reperibilità?** *Nel frattempo:* non sono in catalogo; si scrivono a mano in Inventario → «Oggetto personalizzato».
 
-**A.321 — Il cambio di forma costa 1 AzP e 1 PM: l’app deve scalare il PM?** *Nel frattempo:* non scala niente.
+**A.334 — Quali abiti e armature danno tasche in più, e quante?** *Nel frattempo:* l’app non conta tasche.
 
-**A.322 — Calendario: «i giocatori aggiornano la giornata» vuol dire che spostano data e fascia comuni, o che scrivono note nel giorno?** *Nel frattempo:* il calendario comune non c’è; ognuno muove il suo, facoltativo.
+**A.335 — Quanti ING contengono borsa a tracolla, sacca pieghevole e custodia impermeabile?** *Nel frattempo:* il catalogo ne ha peso, costo e funzione.
 
-**A.323 — Da che data parte il calendario unico?** *Nel frattempo:* solo Lucas ne ha uno acceso, a oggi 7 aprile 0504, mattina, con 36 note (istantanea del 30/11); proponiamo di partire da lì.
+**A.336 — Che taglia hanno pistole e revolver?** *Nel frattempo:* le 34 armi da fondina hanno ING e fondina nei dati, senza taglia.
 
-**A.324 — Le note restano di ciascun personaggio o diventano comuni?** *Nel frattempo:* sono di ciascuno; proponiamo che restino così.
+**A.337 — Il Treppiede è un oggetto o due** (armi medie 4 ING, pesanti 6 ING)? *Nel frattempo:* il catalogo ne ha uno, senza ingombro.
 
-**A.325 — Anche la fascia (mattina… notte) è comune, e chi la sposta?** *Nel frattempo:* ogni PG ha la sua.
+**A.338 — La «Baionetta commerciale» (2 ING, Piccola) è la «Baionetta montata» del catalogo?** *Nel frattempo:* quella voce non ha ingombro.
 
-**A.326 — L’ultimo contatto di una Pietra di Luna lo può registrare anche il giocatore?** *Nel frattempo:* solo il Direttore.
-
-**A.327 — «Giorno successivo» deve fare altro oltre a cambiare data** (giornata dei veicoli, i 5 giorni dell’Anello, i giorni dei progetti)? *Nel frattempo:* il pulsante non c’è ancora, e quei tre conti si segnano ognuno a parte.
-
-**A.328 — MAN −3 e −4:** sei mezzi dei capitoli 16–17 li hanno, ma il §1.4 va da +2 a −2: si estende la tabella (con quali nomi) o si correggono le schede? *Nel frattempo:* quei sei non sono nel catalogo; un mezzo «Scritto a mano» resta fra −2 e +2.
-
-**A.329 — Quanto costano i ricambi per PI e l’officina dei mezzi nuovi?** *Nel frattempo:* la riparazione si registra e il costo dei ricambi si legge «da definire».
-
-**A.330 — Bombole «dimensionate per l’impianto»: prezzo, peso, tempo e costo di ricarica?** *Nel frattempo:* «Ricarica le bombole» le riporta piene e scrive che costo e tempo sono da definire.
-
-**A.331 — Con due accumulatori, un ricambio è uno solo o l’insieme, e da quale si consuma?** *Nel frattempo:* le cariche sono un numero unico e «Aggiungi un ricambio pieno» aggiunge un insieme pieno.
-
-**A.332 — Il capitolo 18 non dà l’ingombro di trasporto del Pursuit T4: valgono le dimensioni dello scafo?** *Nel frattempo:* «Trasporto a bordo di una nave» confronta 5,4 × 2,1 × 2,1 m e 4.000 kg con la stiva della Neverlost.
+**A.339 — Quanti ING occupa uno scudo riposto, e di che taglia è?** *Nel frattempo:* i 37 scudi del catalogo non hanno ING.
 
 > > ### **Quelle ancora aperte**
 
-**Dal 1° dicembre non ci sono tue risposte** (hai pubblicato la correzione nell’E\&L e tre manuali: sezioni 3 e 5). **Le tre cose che ti chiediamo per prime sono la D2, la riprova del T10 e le A.317–A.319: senza non possiamo andare oltre la prima verifica.**
+**Dal 1° dicembre non abbiamo tue risposte sui punti del blocco 1.** Le prime tre cose che ti chiediamo sono la **D2**, la **riprova del T10** e le **A.317–A.319**.
 
-**D2 — Prepariamo l’adeguamento delle Abilità sui file veri dei sette, con «Salva sessione» prima?** *Al tavolo:* finché non rispondi le schede vere tengono il profilo di prima; sui file del 30/11 sono pronti 7 su 7, 21 punti a testa, 33 Abilità cambiano categoria e salgono, nessuna scende. *Nel frattempo:* nessun file vero è toccato.
+**D2 — Adeguiamo le Abilità sui file veri dei sette, con «Salva sessione» prima?** *Al tavolo:* finché non rispondi resta il profilo di prima; sui file del 30/11 sono pronti 7 su 7, 21 punti a testa, nessuna Abilità scende.
 
-**Blocco 1 del collaudo — riprovare il T10** (salita di Dimitri al passo Incantesimi) e dirci l’esito; il blocco 2 si apre dopo.
+**Blocco 1 del collaudo — riprova del T10** (salita di Dimitri, passo Incantesimi): il blocco 2 si apre dopo.
 
-**A.317 — Bipiede, Mirino Ottico e Torcia tattica: in Armi o altrove** (Lavoro, Comunicazioni e Sensori, Sopravvivenza)? *Al tavolo:* si cercano in «Altro». *Nel frattempo:* stanno lì, e il diario del Direttore lo dice.
+**A.317 — Bipiede, Mirino Ottico, Torcia tattica: in Armi o altrove?** *Al tavolo:* si cercano in «Altro», e il diario del Direttore lo dice.
 
-**A.318 — Dove vanno Accendino, Cintura attrezzata (nella 0.46 «Cintura da Lavoro»), Corredo personale, Sacco a pelo, cucina da campo e Corredo di orientamento** (Sopravvivenza, Lavoro, Contenitori, Viveri e Vestiario, Valori e Documenti)? *Al tavolo:* si cercano in «Altro». *Nel frattempo:* stanno lì, con l’avviso nel diario.
+**A.318 — Accendino, Cintura attrezzata, Corredo personale, Sacco a pelo, cucina da campo, Corredo di orientamento: quale categoria?** *Al tavolo:* stanno in «Altro».
 
-**A.319 — Impianti (l’Interfaccia neurale di Dimitri): Lavoro o Sanitari? Il Corno di drago di Lucas: Valori e Documenti o Lavoro? Le divise ASA: restano in Protezioni?** *Al tavolo:* cambia solo dove si trovano. *Nel frattempo:* impianti e Corno in «Altro», divise in Protezioni.
+**A.319 — Impianti (Lavoro o Sanitari), Corno di drago di Lucas, divise ASA: dove?** *Al tavolo:* impianti e Corno in «Altro», divise in Protezioni.
 
-**A.315 — Serve un NEC Rosso da 5 cariche?** La conversione a NeC della CyberArma ne ha 5, il catalogo ha Rossi da 1, 3 e 10. *Al tavolo:* conta solo se Dimitri la converte. *Nel frattempo:* la capacità è 5 e il NEC collegato resta il Rosso 10.
+**A.315 — Serve un NEC Rosso da 5 cariche?** *Al tavolo:* solo se Dimitri converte la CyberArma; capacità 5, NEC collegato il Rosso 10.
 
-**A.316 — Quanto costa la conversione a 10 CM?** *Al tavolo:* conta solo se si compra o si vende. *Nel frattempo:* restano i prezzi del manuale per le riserve da 5 e da 10 CM, nessun prezzo calcolato.
+**A.316 — Quanto costa la conversione a 10 CM?** *Al tavolo:* solo se si compra o si vende; nessun prezzo calcolato.
+
+**A.320 — Sciacallo mannaro: AR 1 in tutte e tre le forme?** *Al tavolo:* sì, scritta «provvisoria».
+
+**A.321 — Il cambio di forma (1 AzP e 1 PM) deve scalare il PM da solo?** *Al tavolo:* non scala niente.
+
+**A.322 — Calendario: i giocatori spostano data e fascia comuni, o scrivono note nel giorno?** *Al tavolo:* il calendario comune non c’è; ognuno muove il suo.
+
+**A.323 — Da che data parte il calendario unico?** *Al tavolo:* solo Lucas ne ha uno, al 7 aprile 0504 mattina (istantanea del 30/11): proponiamo quello.
+
+**A.324 — Le note restano di ciascuno o diventano comuni?** *Al tavolo:* sono di ciascuno, e proponiamo così.
+
+**A.325 — Anche la fascia è comune, e chi la sposta?** *Al tavolo:* ogni PG ha la sua.
+
+**A.326 — L’ultimo contatto di una Pietra di Luna lo registra anche il giocatore?** *Al tavolo:* solo il Direttore.
+
+**A.327 — «Giorno successivo» deve fare anche giornata dei veicoli, i 5 giorni dell’Anello e i progetti?** *Al tavolo:* il pulsante non c’è; si segnano a parte.
+
+**A.328 — MAN −3 e −4 di sei mezzi, fuori dalla scala del §1.4: si estende la tabella o si correggono le schede?** *Al tavolo:* quei sei non sono nel catalogo.
+
+**A.329 — Quanto costano ricambi per PI e officina dei mezzi nuovi?** *Al tavolo:* la riparazione si registra, il costo dice «da definire».
+
+**A.330 — Bombole «dimensionate per l’impianto»: prezzo, peso, tempo e costo di ricarica?** *Al tavolo:* «Ricarica le bombole» le riempie e scrive «da definire».
+
+**A.331 — Con due accumulatori, un ricambio è uno o l’insieme?** *Al tavolo:* cariche in un numero solo; «Aggiungi un ricambio pieno» aggiunge un insieme.
+
+**A.332 — Per trasportare il Pursuit T4 valgono le dimensioni dello scafo?** *Al tavolo:* «Trasporto a bordo di una nave» usa 5,4 × 2,1 × 2,1 m e 4.000 kg.
+
+**A.312 — Veleni e malattie:** *Al tavolo:* si gioca a matita col prontuario; aspetta il tuo playtest (sezione 3).
 
 > > ### **Come andiamo avanti**
 
-Piccoli gruppi: ne mandiamo uno, lo verifichi, poi il successivo; i mezzi nuovi uno per volta. Per ogni prova scrivi la versione (la riga in fondo all’app, «Versione del … ·»; la nostra ultima è del 05/12, codice cff5636850).
-
-> > ### **Licantropi e calendario (le tue decisioni del 29/11, A.299–A.301)**
-
-Approvate. **Fatto:** l’AR per forma dei licantropi e le tre forme dello Sciacallo (restano le A.320 e A.321). **In coda:** il calendario unico del gruppo e l’avviso delle Pietre per tutti, che aspettano le tue risposte alle A.322–A.327.
+Piccoli gruppi, da verificare prima del successivo; in ogni prova scrivi la versione in fondo all’app (la nostra: 14/12, codice e3d5c0d47c).
 
 > > ---
 
 > > ## **2\. Domande aperte (l’app ha già un’ipotesi ragionevole)**
 
-Sono tutte in sezione 1 (D2 e da A.315 ad A.332); la A.312 aspetta il tuo playtest ed è in sezione 3.
+Sono tutte in sezione 1 (D2 e da A.315 ad A.339); la A.312 aspetta il tuo playtest ed è in sezione 3.
 
-Primo numero libero: **A.333**.
+Primo numero libero: **A.340**.
 
 > > ---
 
@@ -102,11 +112,11 @@ Primo numero libero: **A.333**.
 
 Cose che hai già deciso e che l’app non ha ancora, con il perché e quando.
 
-**Pubblicate dopo il 1° dicembre, lette e non ancora nell’app.**
+**Pubblicate e non ancora nell’app.**
 
-• **Colt Hammershot ed Equalizer** (E\&L, 5/12; Armamenti 0.95). *Che cosa hai deciso:* Hammershot VA 0 (era −1), Equalizer danno 1d6+2 (era 1d6+3). *Nel frattempo:* l’app ha i valori di prima. **La Hammershot è di Michele** (istantanea del 30/11): al suo tiro aggiungi tu +1. Nessuno dei sette ha l’Equalizer.
+• **Ingombri** (Equipaggiamento 0.46, Armamenti 0.95, Giocatore 0.70). *Nel frattempo:* dati caricati, non contati: l’app conta solo il peso. Restano tre lotti: contenitori e conto, Inventario, stampa. Zaino da viaggio e Cintura attrezzata tengono il vecchio nome.
 
-• **Ingombri, taglie, tasche, vani e agganci** (Equipaggiamento 0.46, Armamenti 0.95, Giocatore 0.70). *Nel frattempo:* l’app conta solo il peso; ING e capienze non ci sono, e Zaino da viaggio e Cintura attrezzata tengono il vecchio nome (nei manuali: Zaino grande e Cintura da Lavoro).
+• **Veicoli 0.26** (13/12): masse delle navi, prezzi e rarità, e un valore stimato di **200.000 cr al FIAT LUX** e **10.000.000 cr alla Neverlost**. *Nel frattempo:* l’app non li ha. Il FIAT LUX dice «da stimare (Direttore)»: puoi scriverlo tu (tab Veicoli in «Modifica master», «Valore stimato»). La Neverlost resta «valore da definire».
 
 **Le tue decisioni del 29/11 ancora da fare.**
 
@@ -132,7 +142,7 @@ Cose che hai già deciso e che l’app non ha ancora, con il perché e quando.
 
 • **A.296 — Mappa: PG e PNG a bordo di veicoli e cavalcature** (requisito del 18/11; la tua risposta del 19/11 dà i posti del Turk). *Che cosa hai deciso:* con un veicolo o una cavalcatura sulla mappa si devono poter far salire e scendere PG e PNG; i posti sono quelli della scheda del mezzo; a posti esauriti non sale nessuno; spostando la pedina si spostano da sole tutte e sole quelle a bordo; chi scende libera il posto. *Nel frattempo:* **per i veicoli c’è già** (clic destro su un PG o un nemico accanto al veicolo → «Sali su … come conducente» (solo un PG) o «come passeggero»; per scendere, pannello «A bordo (n su N posti)», «Scendi»: un pulsante per persona e un clic su un quadretto accanto al mezzo; i posti sono quelli del profilo e chi è a bordo si muove con il mezzo). **Per le cavalcature c’è il dato e non la plancia:** il **Turk** ha nei dati i suoi 3 posti (conducente compreso) e ci sono le funzioni per salire e scendere, anche per i PNG fuori scontro, ma **nessuna schermata le usa**: non c’è nessun «Sali/Scendi» sulla pedina e gli occupanti non la seguono. Le altre cavalcature restano «da definire»: il Giocatore 0.65 §5.2.7 non scrive capienze, e la capienza non si ricava dalla taglia. **A.296: fatta per metà il 20/11.**
 
-**Il lavoro che resta** è nostro: la correzione delle due pistole e il recepimento dei tre manuali nuovi, gli ingombri, il bonus di Armatura Mistica, lo stato «Esausto neutro», la plancia delle cavalcature, il calendario del gruppo, i diciotto mezzi con l’artiglieria, l’arco a 360° del Punisher dello Scout T4, e la A.312 dopo il tuo playtest. Di questo lavoro, un numero dei sette lo cambia oggi solo il +1 della Hammershot di Michele (negli Armamenti 0.95 le armi che cambiano sono solo le due pistole).
+**Il lavoro che resta** è nostro: recepire Giocatore 0.70, Equipaggiamento 0.46 e Veicoli 0.26, finire gli ingombri, il bonus di Armatura Mistica, lo stato «Esausto neutro», la plancia delle cavalcature, il calendario del gruppo, i diciotto mezzi con l’artiglieria, l’arco a 360° del Punisher dello Scout T4, e la A.312 dopo il tuo playtest.
 
 **Il raccordo sanitario del 13 novembre** (16/11/2026). *In parole semplici:* la Cartuccia Stabilizzante c’è (2.000 cr, MR) la scheda ha il pulsante per stabilizzare e l’elenco di ciò che stabilizza. **Non ancora:** il protocollo automatico approvato (UMC a fine attacco, una somministrazione rapida per paziente e Round) esiste nel motore e nei test, ma nessuna schermata lo usa: è in coda per noi. Restano da ricontrollare gli altri dispositivi (kit, Curativa, Spray, iniettore, Pistola sanitaria, Postazione medica): recupero PV, arresto del Sanguinamento, cura delle Ferite e stabilizzazione devono essere quattro cose distinte. *Nel frattempo:* Curativa e Spray non stabilizzano.
 
@@ -169,7 +179,7 @@ Cose che hai già deciso e che l’app non ha ancora, con il perché e quando.
 | **Mostri** — regole comuni dei blocchi | alcune regole di cui le schede hanno bisogno stanno in una **pagina finale**, dopo le creature | prima delle schede (**A.277**); nelle pagine finali riepiloghi, esempi e note narrative. Sblocca la lettura di **158** schede «miste» su 203 |
 | **Armamenti §7.8** — catalogo Colt | «Colt **Jamson** 45» | «Colt **Jemson** 45» (**A.278**): la grafia canonica è con la E. È una parola |
 | **Magia §24 / Equipaggiamento §10** — due prezzi | **Pietra della Vigilanza 4.000 cr**, **Guanti da Combattimento Mistico 3.000 cr** | con la tua formula (**A.256**: costo × 3 × coefficiente, ai 50 cr) verrebbero **12.600** e **13.800**. L’app mostra la cifra scritta e il calcolo accanto, come hai deciso con la **A.261**: dicci se vale la cifra o la formula. Sono i due Artefatti di Lucas, e la differenza si vedrebbe se vendesse o assicurasse qualcosa |
-| **Doc «Per Davide», sezione 7** — riga di registro | per le pubblicazioni dal 23 novembre al 6 dicembre (Giocatore 0.66–0.70, Armamenti 0.91–0.95, Equipaggiamento 0.43–0.46, Veicoli 0.24–0.25, Direttore 0.52–0.53) non c’è la riga | una riga per pubblicazione, anche di tre parole: senza, il confronto resta «alla cieca» |
+| **Doc «Per Davide», sezione 7** — riga di registro | per le pubblicazioni dal 23 novembre al 14 dicembre (Giocatore 0.66–0.70, Armamenti 0.91–0.95, Equipaggiamento 0.43–0.46, Veicoli 0.24–0.26, Direttore 0.52–0.53) non c’è la riga | una riga per pubblicazione, anche di tre parole: senza, il confronto resta «alla cieca» |
 | **File SIMPLY\_RPG\_PNG\_Abilita\_v0.67.json** (cartella condivisa) | dichiara dentro di sé l’impronta del **Mostri 0.67**; su Drive il manuale è **0.69** | il file **rigenerato dall’edizione corrente**, con l’impronta del Word 0.69: è un’esportazione del foglio, non un lavoro di scrittura. Finché le due fonti non sono della stessa edizione i venticinque modelli PNG restano dichiarati alla 0.67 |
 
 **Le regole che l’app NON conta, e che al tavolo applichi a mano.** È il conto di quello che abbiamo dichiarato «non applicato», con il perché: il manuale non dà il numero (e non lo inventiamo), oppure lo dà ma dipende da una tua risposta, oppure è una procedura tua che deve restare tua, oppure non l’abbiamo ancora costruita.
@@ -198,7 +208,7 @@ Cose che hai già deciso e che l’app non ha ancora, con il perché e quando.
 | **Forme: PM del cambio di forma e presa dell’Ammantato** | **2** | il cambio di forma dello Sciacallo non scala il PM (A.321); i bersagli dell’Ammantato che avvolge una vittima sono una nota sull’attacco, non un controllo | a mano |
 | **Cavalcature: ordini, montare/smontare, scossone** | **1** | il Giocatore 0.65 §5.2.7: un ordine semplice senza Azioni, montare e smontare in 1 AzM, persuadere l’animale (1 AzP e Sopravvivenza), scossone con una PS di Riflessi, caduta; l’app ha solo i posti e il movimento del Turk | lo gestisci tu |
 | **Armi di bordo dei mezzi dell’Alleanza** | **1** | Armamenti §7.28.2–3: la raffica del cannone automatico con un tiro solo, il riarmo dell’autocaricatore, il dispiegamento e il tiro indiretto dell’obice, le due batterie lanciamissili indipendenti, l’intercettazione del Sentinel; il manuale stesso le dice «da definire» per la parte autonoma, e i mezzi che le montano non ci sono ancora (A.304). Solo il Mitragliatore Leggero Punisher è un’arma del catalogo | a mano |
-| **Ingombri e contenitori** (Equipaggiamento 0.46 §2.2) | **1** | regola pubblicata il 6/12: l’app conta il peso, non ING, taglie, vani e agganci | controlli tu che cosa ci sta |
+| **Ingombri e contenitori** (Equipaggiamento 0.46 §2.2) | **1** | dati caricati, non contati: l’app conta il peso, non ING, taglie, vani e agganci | controlli tu che cosa ci sta |
 
 **Il conto: 108 voci** (la somma della colonna «Quante»), più le **203 schede** del Bestiario con capacità non ancora lette del tutto. Quello che l’app calcola male senza che nessuno se ne accorga non è qui: per quello valgono le prove al tavolo.
 
@@ -208,19 +218,19 @@ Cose che hai già deciso e che l’app non ha ancora, con il perché e quando.
 
 > > ## **5\. Manuali che l’app aspetta**
 
-**Ricontrollati tutti e sette oggi, 8 dicembre. Tre sono nuovi: Giocatore 0.70, Armamenti 0.95, Equipaggiamento 0.46**, letti oggi e non ancora recepiti. Gli altri quattro non sono cambiati. «Recepire» vuol dire: il testo è nel nostro archivio e ogni differenza è stata guardata; non che i dati siano già rigenerati.
+**Ricontrollati tutti e sette oggi, 14 dicembre. Uno è nuovo: Veicoli 0.26**, letto e confrontato, non recepito. Restano letti e non recepiti **Giocatore 0.70** ed **Equipaggiamento 0.46**; **Armamenti 0.95** è recepita. «Recepire» vuol dire: testo in archivio e differenze guardate; non che i dati siano rigenerati.
 
 | Manuale | Su Drive (UTC) · impronta | Recepito da noi | Dati dell’app |
 | :---- | :---- | :---- | :---- |
 | **Giocatore** | **0.70** · 3/12 16:15 · 5dd0bf97e406 | **0.69** | Classi e profilo delle Abilità alla **0.69**; undici file alla **0.54** |
 | **Magia** | **1.20** · 20/11 10:52 · 4e926448e3ae | **1.20** | schede e Talenti Liberi alla **1.20**; Poteri e Chroma alla **1.11** |
-| **Armamenti** | **0.95** · 6/12 17:02 · 2a20c8f00a6d | **0.92** | armi, Scudi e manufatti lunari alla **0.92**; nove file alla **0.74** |
+| **Armamenti** | **0.95** · 6/12 17:02 · 6356735ffaa0 | **0.95** | armi, Scudi e manufatti lunari alla **0.95**; nove file alla **0.74** (gli ingombri dalla 0.95) |
 | **Equipaggiamento** | **0.46** · 6/12 18:49 · 1d7d165ac2f5 | **0.42** | otto file alla **0.42**; NEC ed energia alla **0.30** |
-| **Veicoli** | **0.25** · 28/11 11:46 · dea5140a87cd | **0.25** | i quattro mezzi nuovi alla **0.25**; il resto dichiarato alla **0.19** |
+| **Veicoli** | **0.26** · 14/12 00:35 · 4a3579085f1e | **0.25** | i quattro mezzi nuovi alla **0.25**; il resto dichiarato alla **0.19** |
 | **Mostri** | **0.69** · 15/11 13:25 · 48a832aa2bde | **0.69** | creature alla **0.69**; i venticinque modelli PNG alla **0.67** |
 | **Direttore** | **0.53** · 24/11 20:38 · e8faa0ebcaae | **0.53** | alla **0.53** |
 
-**Che cosa portano le tre edizioni nuove.** Il grosso sono gli **ingombri**: ING e taglia per ogni oggetto, capienze di tasche, cinture, bandoliere e zaini, foderi, fondine e cinghie compresi con le armi. Poi le due pistole (sezione 3), lo Zaino grande e la Cintura da Lavoro, e nel Giocatore la ripartizione dei Talenti a scelta del §3.5.2.
+**Che cosa porta la Veicoli 0.26** (§18.8): i dati tecnici mancanti dei mezzi (masse, prezzi, rarità, i due valori stimati della sezione 3), senza regole nuove di carico.
 
 **Mai viste, perché superate prima del nostro controllo:** Veicoli 0.20 e 0.22, Giocatore 0.67, Armamenti 0.93 e 0.94, Equipaggiamento 0.44 e 0.45. Non ti chiediamo niente. L’**Equipaggiamento 0.43** (veleni e malattie) aspetta il tuo playtest (A.312). Il testo che leggiamo **non porta le immagini**: se una regola sta solo in un’immagine, non la vediamo.
 
@@ -230,7 +240,7 @@ Cose che hai già deciso e che l’app non ha ancora, con il perché e quando.
 | :---- | :---- | :---- |
 | **Diciotto dei ventidue mezzi dei capitoli 16–18** | arrivano a gruppi: serve la tua prova dei primi quattro, e per sei la **A.328** | A.304 |
 | **Le armi di bordo dei mezzi** e i dieci sistemi d’artiglieria del §7.28.2–3 | il manuale stesso dice «da definire» acquisto, massa, Integrità e FOR; e i mezzi che le montano non ci sono | A.305 |
-| **Gli ingombri** | regola pubblicata il 6/12, da costruire | un lotto a sé |
+| **Gli ingombri** | dati caricati, non contati; mancano contenitori, conto, Inventario e stampa | tre lotti nostri |
 | **Veleni e malattie a fasi** (Giocatore 0.66, Equipaggiamento 0.43, Direttore 0.52) | hai scritto che il playtest si fa a matita e che l’app non è stata modificata; l’app ha le regole di prima (sezione 3) | la tua **A.312**, dopo il playtest |
 | **La lunghezza con il cannone rivolto in avanti** (il Bastion TC è 12 × 6 m di scafo e 13,5 m col cannone in avanti) | dipende da come è girata la torretta, e sulla mappa l’arma non ha un orientamento proprio: servirebbero un orientamento separato dallo scafo, una sagoma che cambia con lui e la geometria della mappa da rifare. Se il mezzo entra, la mostriamo come dato scritto e la giudichi tu | un lotto suo |
 | **Le quattro astronavi dei capitoli 14 e 15** | manca un modello (riserve per colore, Traiettoria, postazioni, tariffe), non un campo; il gruppo non ha nessuna di quelle quattro | un lotto suo, quando ne comprerete una |
@@ -251,7 +261,7 @@ Cose che hai già deciso e che l’app non ha ancora, con il perché e quando.
 
 **Il testo integrale di ogni risposta che ci hai dato è nel tuo Doc [*«E\&L – Risposte e correzioni approvate»*](https://docs.google.com/document/d/1VaqZaAe4NK5P8A956Eahua_ZT60eh3ohnR2xSqh-tVs/edit).** Non lo ricopiamo qui: ricopiarlo serviva a noi, non a te.
 
-**Sono 297 risposte risolte** (compresa la A.311, ritirata), più 67 voci senza numero. **Restano in corso 35 numeri**, nelle sezioni 1 e 3: A.111, A.124, A.127, A.128, A.208, A.209, A.210, A.212, A.282, A.283, A.284, A.285, A.296, A.301, A.304, A.305, A.312, A.315, A.316, A.317, A.318, A.319, A.320, A.321, A.322, A.323, A.324, A.325, A.326, A.327, A.328, A.329, A.330, A.331, A.332. Chiuse dal 2/12: A.299 e A.300.
+**Sono 297 risposte risolte** (compresa la A.311, ritirata), più 70 voci senza numero. **Restano in corso 42 numeri**, nelle sezioni 1 e 3: A.111, A.124, A.127, A.128, A.208, A.209, A.210, A.212, A.282, A.283, A.284, A.285, A.296, A.301, A.304, A.305, A.312 e da A.315 ad A.339.
 
 **Il conto per numero lo tiene un controllo automatico nostro, non una rilettura.** Ogni numero da A.1 all’ultimo ha la sua riga nel nostro registro (docs/registro-domande.md) oppure è una voce viva di questo documento, in sezione 1, 2 o 3; un controllo automatico fallisce se un numero manca da tutti e due i posti, o se sta in tutti e due.
 

@@ -6,7 +6,7 @@
 
 **Come si legge la colonna «Applicata».** Una data vuol dire che l’app fa quello che Davide ha deciso; «già così» che lo faceva già prima della risposta; «vedi A.n» che il numero è trattato dentro un’altra voce; «chiusa», «ritirata» o «mai usato» che non c’è niente da applicare. Dove la risposta ne supera un’altra, o dove resta una riserva, è scritto nella stessa riga.
 
-**I numeri che non sono qui sono nel Doc**, perché riguardano Davide o sono lavoro in corso: A.296, A.301, A.304, A.305, A.312 e da A.315 a A.332. (La A.311 è qui: l’abbiamo ritirata.)
+**I numeri che non sono qui sono nel Doc**, perché riguardano Davide o sono lavoro in corso: A.296, A.301, A.304, A.305, A.312 e da A.315 a A.339. (La A.311 è qui: l’abbiamo ritirata.)
 
 ## Decisioni ricevute per mail il 29/11/2026 — ricevute; A.306, A.313 e A.314 applicate (lotto 262), le altre in implementazione
 
