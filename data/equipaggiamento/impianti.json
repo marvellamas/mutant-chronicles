@@ -23,7 +23,10 @@
       "proprieta": [],
       "effetto_breve": "Collega i dispositivi con SIN: +1 o +2 VA alle Prove indicate dalla loro scheda.",
       "costo": 3500,
-      "decisione": "A.68 (E&L del 02/10/2026, decisione 21): impianto 3.500 cr, installazione 2.000 cr (5.500), 2 UMN; Non Comune, PS Integrità 12, 4 PI, REP Rara; bioenergetica, senza NEC. L’associazione a equipaggiamento CYBERTRONIC richiede 1 minuto e una Prova di Tecnologia, poi resta memorizzata."
+      "decisione": "A.68 (E&L del 02/10/2026, decisione 21): impianto 3.500 cr, installazione 2.000 cr (5.500), 2 UMN; Non Comune, PS Integrità 12, 4 PI, REP Rara; bioenergetica, senza NEC. L’associazione a equipaggiamento CYBERTRONIC richiede 1 minuto e una Prova di Tecnologia, poi resta memorizzata.",
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "interfaccia-neurale-cybertronic",
@@ -44,7 +47,10 @@
       "installazione_costo": 2000,
       "innesto": "interfaccia_neurale",
       "proprieta": [],
-      "effetto_breve": "Collega i dispositivi con SIN: +1 o +2 VA alle Prove indicate dalla loro scheda."
+      "effetto_breve": "Collega i dispositivi con SIN: +1 o +2 VA alle Prove indicate dalla loro scheda.",
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "potenziamento-visivo",
@@ -75,7 +81,10 @@
           "fonte": "Equipaggiamento §7.4",
           "se": "con la vista"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "potenziamento-visivo-cybertronic",
@@ -106,7 +115,10 @@
           "fonte": "Equipaggiamento §7.4",
           "se": "con la vista"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "visione-notturna",
@@ -135,7 +147,10 @@
           "Attivare, disattivare o cambiare una modalità di visione richiede 1 AzP; mantenerla non richiede Azioni."
         ],
         "decisione": "A.106 (E&L del 05/10/2026): penombra −2, luce molto scarsa −4; entro 80 Q la visione notturna le elimina (casella «la tua visione copre il bersaglio» accanto alla Luce), non nel buio assoluto (regole.json → illuminazione)."
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "visione-notturna-cybertronic",
@@ -164,7 +179,10 @@
           "Attivare, disattivare o cambiare una modalità di visione richiede 1 AzP; mantenerla non richiede Azioni."
         ],
         "decisione": "A.106 (E&L del 05/10/2026): penombra −2, luce molto scarsa −4; entro 80 Q la visione notturna le elimina (casella «la tua visione copre il bersaglio» accanto alla Luce), non nel buio assoluto (regole.json → illuminazione)."
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "visione-termica",
@@ -193,7 +211,10 @@
           "La termica ignora il −4 VA della Fumogena standard se distingue il bersaglio, ma non vede attraverso coperture solide e non identifica automaticamente persone o creature nascoste.",
           "Attivare, disattivare o cambiare una modalità di visione richiede 1 AzP; mantenerla non richiede Azioni."
         ]
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "visione-termica-cybertronic",
@@ -222,7 +243,10 @@
           "La termica ignora il −4 VA della Fumogena standard se distingue il bersaglio, ma non vede attraverso coperture solide e non identifica automaticamente persone o creature nascoste.",
           "Attivare, disattivare o cambiare una modalità di visione richiede 1 AzP; mantenerla non richiede Azioni."
         ]
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "potenziamento-uditivo",
@@ -253,7 +277,10 @@
           "fonte": "Equipaggiamento §7.4",
           "se": "con l’udito"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "potenziamento-uditivo-cybertronic",
@@ -284,7 +311,10 @@
           "fonte": "Equipaggiamento §7.4",
           "se": "con l’udito"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "braccio-sostitutivo",
@@ -304,7 +334,10 @@
       "umn": 2,
       "installazione_costo": 2000,
       "proprieta": [],
-      "effetto_breve": "Ripristina le funzioni di braccio e mano."
+      "effetto_breve": "Ripristina le funzioni di braccio e mano.",
+      "ing": 6,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "braccio-sostitutivo-cybertronic",
@@ -324,7 +357,10 @@
       "umn": 1,
       "installazione_costo": 2000,
       "proprieta": [],
-      "effetto_breve": "Ripristina le funzioni di braccio e mano."
+      "effetto_breve": "Ripristina le funzioni di braccio e mano.",
+      "ing": 6,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "braccio-potenziato",
@@ -377,7 +413,10 @@
           "fonte": "Equipaggiamento §7.5",
           "se": "con il braccio potenziato"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "braccio-potenziato-cybertronic",
@@ -430,7 +469,10 @@
           "fonte": "Equipaggiamento §7.5",
           "se": "con il braccio potenziato"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "gamba-sostitutiva",
@@ -450,7 +492,10 @@
       "umn": 2,
       "installazione_costo": 2000,
       "proprieta": [],
-      "effetto_breve": "Ripristina le funzioni di gamba e piede."
+      "effetto_breve": "Ripristina le funzioni di gamba e piede.",
+      "ing": 8,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "gamba-sostitutiva-cybertronic",
@@ -470,7 +515,10 @@
       "umn": 1,
       "installazione_costo": 2000,
       "proprieta": [],
-      "effetto_breve": "Ripristina le funzioni di gamba e piede."
+      "effetto_breve": "Ripristina le funzioni di gamba e piede.",
+      "ing": 8,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "gambe-potenziate-in-coppia",
@@ -592,7 +640,10 @@
           "beneficio": "filtro_respiratorio",
           "fonte": "Equipaggiamento §7.6"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "filtro-respiratorio-impiantato-cybertronic",
@@ -624,7 +675,10 @@
           "beneficio": "filtro_respiratorio",
           "fonte": "Equipaggiamento §7.6"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "filtro-ematico",
@@ -656,7 +710,10 @@
           "beneficio": "filtro_ematico",
           "fonte": "Equipaggiamento §7.6"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "filtro-ematico-cybertronic",
@@ -688,7 +745,10 @@
           "beneficio": "filtro_ematico",
           "fonte": "Equipaggiamento §7.6"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "termoregolatore-interno",
@@ -720,7 +780,10 @@
           "beneficio": "termoregolazione",
           "fonte": "Equipaggiamento §7.6"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "termoregolatore-interno-cybertronic",
@@ -752,7 +815,10 @@
           "beneficio": "termoregolazione",
           "fonte": "Equipaggiamento §7.6"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "rinforzo-sottocutaneo",
@@ -782,7 +848,10 @@
           "beneficio": "rinforzo_sottocutaneo",
           "fonte": "Equipaggiamento §7.6"
         }
-      ]
+      ],
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "rinforzo-sottocutaneo-cybertronic",
@@ -812,7 +881,10 @@
           "beneficio": "rinforzo_sottocutaneo",
           "fonte": "Equipaggiamento §7.6"
         }
-      ]
+      ],
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "acceleratore-dei-riflessi",
@@ -842,7 +914,10 @@
           "beneficio": "allerta_tattica",
           "fonte": "Equipaggiamento §7.7"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "acceleratore-dei-riflessi-cybertronic",
@@ -872,7 +947,10 @@
           "beneficio": "allerta_tattica",
           "fonte": "Equipaggiamento §7.7"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "coordinatore-offensivo",
@@ -903,7 +981,10 @@
           "beneficio": "assistenza_offensiva",
           "fonte": "Equipaggiamento §7.7"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "coordinatore-offensivo-cybertronic",
@@ -934,7 +1015,10 @@
           "beneficio": "assistenza_offensiva",
           "fonte": "Equipaggiamento §7.7"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "coordinatore-difensivo",
@@ -974,7 +1058,10 @@
           "beneficio": "assistenza_difensiva_elusione",
           "fonte": "Equipaggiamento §7.7"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "coordinatore-difensivo-cybertronic",
@@ -1014,7 +1101,10 @@
           "beneficio": "assistenza_difensiva_elusione",
           "fonte": "Equipaggiamento §7.7"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "comunicatore-impiantato",
@@ -1041,7 +1131,10 @@
         "frasi": [
           "Accendere, spegnere o cambiare canale richiede 1 AzP."
         ]
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "comunicatore-impiantato-cybertronic",
@@ -1068,7 +1161,10 @@
         "frasi": [
           "Accendere, spegnere o cambiare canale richiede 1 AzP."
         ]
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "registratore-audiovisivo-impiantato",
@@ -1095,7 +1191,10 @@
         "frasi": [
           "Avviare o interrompere una registrazione richiede 1 AzP."
         ]
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "registratore-audiovisivo-impiantato-cybertronic",
@@ -1122,7 +1221,10 @@
         "frasi": [
           "Avviare o interrompere una registrazione richiede 1 AzP."
         ]
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "microattrezzi-integrati",
@@ -1149,7 +1251,10 @@
         "frasi": [
           "Estrarli o riporli richiede 1 AzP. Durante il lavoro la mano è impegnata; Prove e tempi dell’intervento restano ordinari."
         ]
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "microattrezzi-integrati-cybertronic",
@@ -1176,7 +1281,10 @@
         "frasi": [
           "Estrarli o riporli richiede 1 AzP. Durante il lavoro la mano è impegnata; Prove e tempi dell’intervento restano ordinari."
         ]
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "iniettore-sanitario-impiantato",
@@ -1205,7 +1313,10 @@
           "Somministra al portatore una cartuccia scelta con 1 AzP, senza Prova e senza usare le mani. Richiede che il personaggio sia cosciente.",
           "Il caricatore contiene una combinazione libera fino a cinque cartucce. Rifornirlo richiede un minuto, con impianto disattivato e sportello accessibile, senza chirurgia."
         ]
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "iniettore-sanitario-impiantato-cybertronic",
@@ -1234,7 +1345,10 @@
           "Somministra al portatore una cartuccia scelta con 1 AzP, senza Prova e senza usare le mani. Richiede che il personaggio sia cosciente.",
           "Il caricatore contiene una combinazione libera fino a cinque cartucce. Rifornirlo richiede un minuto, con impianto disattivato e sportello accessibile, senza chirurgia."
         ]
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "iniettore-sanitario-d-emergenza",
@@ -1264,7 +1378,10 @@
           "Somministra al portatore una cartuccia scelta con 1 AzP, senza Prova e senza usare le mani. Richiede che il personaggio sia cosciente.",
           "Il caricatore contiene una combinazione libera fino a cinque cartucce. Rifornirlo richiede un minuto, con impianto disattivato e sportello accessibile, senza chirurgia."
         ]
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "iniettore-sanitario-d-emergenza-cybertronic",
@@ -1294,7 +1411,10 @@
           "Somministra al portatore una cartuccia scelta con 1 AzP, senza Prova e senza usare le mani. Richiede che il personaggio sia cosciente.",
           "Il caricatore contiene una combinazione libera fino a cinque cartucce. Rifornirlo richiede un minuto, con impianto disattivato e sportello accessibile, senza chirurgia."
         ]
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "processore-neurale-di-abilita",
@@ -1323,7 +1443,10 @@
           "Un solo chip attivo alla volta. Attivarlo richiede 1 AzP e il bonus dura 30 minuti consecutivi. Sostituirlo con un ricambio accessibile richiede 1 AzP; rimuoverlo interrompe l’effetto e fa perdere la durata restante.",
           "Il Processore consente una sola attivazione ogni 24 ore, conteggiate dal momento dell’attivazione precedente. Cambiare chip o interrompere anticipatamente l’effetto non azzera il conteggio. Trascorse le 24 ore torna utilizzabile, senza condizioni legate al riposo."
         ]
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "processore-neurale-di-abilita-cybertronic",
@@ -1352,7 +1475,10 @@
           "Un solo chip attivo alla volta. Attivarlo richiede 1 AzP e il bonus dura 30 minuti consecutivi. Sostituirlo con un ricambio accessibile richiede 1 AzP; rimuoverlo interrompe l’effetto e fa perdere la durata restante.",
           "Il Processore consente una sola attivazione ogni 24 ore, conteggiate dal momento dell’attivazione precedente. Cambiare chip o interrompere anticipatamente l’effetto non azzera il conteggio. Trascorse le 24 ore torna utilizzabile, senza condizioni legate al riposo."
         ]
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-atletica",
@@ -1379,7 +1505,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-atletica",
@@ -1406,7 +1539,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-furtivita",
@@ -1433,7 +1573,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-furtivita",
@@ -1460,7 +1607,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-percezione",
@@ -1487,7 +1641,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-percezione",
@@ -1514,7 +1675,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-pilotare",
@@ -1541,7 +1709,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-pilotare",
@@ -1568,7 +1743,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-cultura",
@@ -1595,7 +1777,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-cultura",
@@ -1622,7 +1811,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-intrattenere",
@@ -1649,7 +1845,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-intrattenere",
@@ -1676,7 +1879,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-medicina",
@@ -1703,7 +1913,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-medicina",
@@ -1730,7 +1947,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-oratoria",
@@ -1757,7 +1981,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-oratoria",
@@ -1784,7 +2015,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-raggirare",
@@ -1811,7 +2049,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-raggirare",
@@ -1838,7 +2083,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-scienza",
@@ -1865,7 +2117,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-scienza",
@@ -1892,7 +2151,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-sopravvivenza",
@@ -1919,7 +2185,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-sopravvivenza",
@@ -1946,7 +2219,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-assistenza-tecnologia",
@@ -1973,7 +2253,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "chip-competenza-avanzata-tecnologia",
@@ -2000,7 +2287,14 @@
           "fonte": "Equipaggiamento §7.10",
           "se": "con il chip attivo"
         }
-      ]
+      ],
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "chip"
+      },
+      "taglia": "Piccola",
+      "aggancio": false
     }
   ]
 }

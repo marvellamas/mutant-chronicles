@@ -113,7 +113,7 @@ La nota della Colt Hammershot nei dati parlava ancora di un tamburo da sei colpi
 
 **Che cosa tocca:** `data/equipaggiamento/*.json`, `data/regole.json`, `data/dotazioni.json`, `src/equipaggiamento.js`, un modulo puro nuovo (`src/ingombri.js`), la tab Inventario, il foglio 4 della stampa. Il server no.
 
-**Stima: 5 lotti piccoli.** 1) **fatto (lotto 281, 13/12/2026)** lettore e dati di armi e protezioni; 2) **fatto (lotto 282, 14/12/2026)** il resto dei dati degli Armamenti (quelli dell’Equipaggiamento 0.46 passano al 3); 3) dati dell’Equipaggiamento, contenitori, nomi nuovi di zaino e cintura, motore; 4) Inventario: dove sta ogni cosa, ING liberi, avvisi; 5) stampa e dotazione iniziale.
+**Stima: 5 lotti piccoli.** 1) **fatto (lotto 281, 13/12/2026)** lettore e dati di armi e protezioni; 2) **fatto (lotto 282, 14/12/2026)** il resto dei dati degli Armamenti (quelli dell’Equipaggiamento 0.46 passano al 3); 3) **fatto (lotto 284, 14/12/2026)** dati dell’Equipaggiamento 0.46 e dei corredi e robot degli Armamenti; restano contenitori, nomi nuovi di zaino e cintura e il motore del conto; 4) Inventario: dove sta ogni cosa, ING liberi, avvisi; 5) stampa e dotazione iniziale.
 
 ### Lotto 1, com’è andato
 
@@ -169,4 +169,46 @@ Stesso lettore, stessi campi. 66 voci in più con `ing` (da 333 a 399). Nessuna 
 
 **Per il lotto 3.** Alcune righe di ingombro di equipaggiamento stanno **solo negli Armamenti** e l’Equipaggiamento 0.46 non le sostituisce da sé: corredi SIA, dell’Alleanza, Capitol, Imperial e Mishima, moduli IAS e Smorzatore, jetpack e Jet-Chute, paracadute, APE, Iron Mastiff, Attila e i loro controller. Gli accumulatori di `nec.json` hanno le righe in §7.20.5.
 
-**Il Doc per Davide va rifatto con i pacchetti 280, 281 e 282.**
+**Il Doc per Davide va rifatto con i pacchetti 280, 281 e 282.** (Fatto dal lotto 283.)
+
+### Lotto 3, com’è andato
+
+Solo dati, stesso lettore (`tools/importa-ingombri.mjs`, ora con l’Equipaggiamento 0.46 e i dispositivi degli Armamenti). Contenitori, cinture, bandoliere, zaini, borse, sacche e custodie comuni non toccati (A.333–A.335). In tutto 796 voci lette, nessun conflitto fra i due manuali.
+
+**`ing_gruppo: { ing, pezzi, famiglia }`** per «1 ING ogni N pezzi»: **90 voci** (le 29 del lotto 282, shuriken compresi; 4 cartucce sanitarie e antidoto, farmaco e naniti; 23 schegge instabili; 6 pergamene; 24 chip; i quadrelli lunari). La regola è scritta in `index.json` → `ingombri.regola_gruppo`; il validatore rifiuta una voce con `ing` e `ing_gruppo` insieme, un gruppo senza famiglia o con meno di 2 pezzi, e due conti diversi nella stessa famiglia. Oggi nessuno li conta.
+
+Agganci: è entrato `cintura` («agganciabile alla cintura»).
+
+| File del catalogo | Voci | Con ING | A gruppi | Con taglia | Senza ingombro |
+|---|---:|---:|---:|---:|---:|
+| `accessori_armi` | 16 | 15 | 0 | 15 | 1 |
+| `armature` | 3 | 3 | 0 | 3 | 0 |
+| `armature_corporative` | 93 | 93 | 0 | 93 | 0 |
+| `armi` | 36 | 35 | 0 | 35 | 1 |
+| `armi_corporative` | 40 | 40 | 0 | 40 | 0 |
+| `armi_distanza` | 22 | 21 | 1 | 18 | 0 |
+| `armi_distanza_corporative` | 129 | 109 | 0 | 79 | 20 |
+| `artefatti` | 81 | 47 | 29 | 76 | 5 |
+| `comunicazione` | 13 | 13 | 0 | 13 | 0 |
+| `corredi_dispositivi` | 59 | 56 | 0 | 56 | 3 |
+| `dotazioni_personali` | 22 | 17 | 0 | 17 | 5 |
+| `elmetti` | 32 | 32 | 0 | 32 | 0 |
+| `esplorazione` | 38 | 38 | 0 | 38 | 0 |
+| `impianti` | 68 | 42 | 24 | 66 | 2 |
+| `manufatti_lunari` | 9 | 8 | 1 | 9 | 0 |
+| `munizioni` | 48 | 20 | 28 | 48 | 0 |
+| `nec` | 30 | 30 | 0 | 30 | 0 |
+| `rinforzi` | 33 | 31 | 0 | 31 | 2 |
+| `sanitario` | 34 | 25 | 7 | 32 | 2 |
+| `strumenti_professionali` | 32 | 29 | 0 | 29 | 3 |
+| `unita_robotiche` | 2 | 2 | 0 | 2 | 0 |
+
+**Senza ingombro, e perché:** `zaino-da-viaggio`, `borsa-a-tracolla`, `cintura-attrezzata`, `custodia-impermeabile`, `sacca-pieghevole` (contenitori); i tre corredi ASA, perché il manuale li chiama SIA (A.342); il corredo agricolo da allevamento e la confezione da cinque cartucce chirurgiche (nessuna riga); i due strumenti musicali (il manuale dà due misure, custodia compatta e lunga, e il catalogo una voce sola); il kit Improvvisato («secondo i materiali»); le gambe potenziate in coppia («8 per gamba, 16 la coppia», da rappresentare); i tre Warden TC, l’Anello con Rigenerazione e il frammento Viola (nessuna riga).
+
+**Righe del manuale senza voce** (dal referto del lettore): cristalli Esausti, catalizzante, compositi, strumenti da scasso per sole serrature meccaniche, test di ricambio, progetto e materiali d’infusione, Anello e Amuleto di Park, latte di Turk, dolci di datteri, Sigillo Spezzato, supporti e reagenti per pergamene, focalizzatore e modulatore di ricambio, Valigetta, Corredo d’intrusione e Kit di controsorveglianza SIA.
+
+**Nei file dei PG non finisce niente:** le voci dell’inventario citano il catalogo (`rif`). Sui sette (istantanea del 30/11) l’unica differenza nella scheda calcolata sono i campi nuovi dentro la definizione di catalogo (`def.ing`, `def.taglia`, `def.aggancio`, `def.ing_gruppo`), che si ricalcola a ogni apertura e non si salva.
+
+**Restano:** contenitori, dove sta ogni cosa, il conto nei vani, stampa e dotazione iniziale (lotti 4 e 5, e le risposte A.333–A.336, A.339).
+
+**Il Doc per Davide va rifatto con il pacchetto del 284.**

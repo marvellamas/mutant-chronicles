@@ -21,7 +21,10 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": "cintura"
     },
     {
       "id": "comunicatore-da-squadra",
@@ -41,7 +44,10 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": "cintura"
     },
     {
       "id": "stazione-radio-portatile",
@@ -61,7 +67,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "binocolo",
@@ -87,7 +95,9 @@
           "condizione": "+1 VA a Percezione per osservare dettagli a distanza attraverso lo strumento.",
           "fonte": "Equipaggiamento §4.2"
         }
-      ]
+      ],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "monocolo-periscopico",
@@ -102,7 +112,9 @@
       "peso": 0.3,
       "reperibilita": "CO",
       "costo": 200,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "visore-notturno",
@@ -122,7 +134,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "visore-termico",
@@ -142,7 +156,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "registratore-audiovisivo",
@@ -162,7 +178,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "kit-di-videosorveglianza",
@@ -182,7 +200,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "kit-di-allarme-perimetrale",
@@ -202,7 +222,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "rilevatore-ambientale",
@@ -222,7 +244,10 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": "cintura"
     },
     {
       "id": "modulo-di-cifratura",
@@ -241,7 +266,9 @@
       "reperibilita": "NC",
       "costo": 500,
       "effetto_breve": "Cifra voce e dati del comunicatore: chi non ha la chiave non comprende.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "rilevatore-di-sorveglianza",
@@ -275,7 +302,9 @@
           "fonte": "Equipaggiamento §4.4"
         }
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     }
   ]
 }

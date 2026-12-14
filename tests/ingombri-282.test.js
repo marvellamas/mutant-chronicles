@@ -11,10 +11,10 @@ import { dati } from './scheda-aiuti.js';
 import { testoTooltip } from '../src/descrizioni.js';
 import { testoManuale } from '../tools/manuali.mjs';
 import { cartellaTemporanea } from '../tools/cartelle-temporanee.mjs';
-import { catalogo, leggiIngombri, scrivi, NOMI_DI_PARAGRAFO, TAGLIE, FILE_DELLE_FAMIGLIE } from '../tools/importa-ingombri.mjs';
+import { catalogo, leggiIngombri, leggiTutto, scrivi, NOMI_DI_PARAGRAFO, TAGLIE, FILE_DELLE_FAMIGLIE } from '../tools/importa-ingombri.mjs';
 
 const MANUALE = testoManuale('armamenti').split(/\r?\n/).map((l) => l.replace(/\\/g, ''));
-const CAMPI = ['ing', 'taglia', 'aggancio'];
+const CAMPI = ['ing', 'ing_gruppo', 'taglia', 'aggancio']; // «ing_gruppo» dal lotto 284
 const PRIMA = JSON.parse(readFileSync(new URL('./fixtures/ingombri-282-prima.json', import.meta.url), 'utf8'));
 const CARTELLA = fileURLToPath(new URL('../data/equipaggiamento', import.meta.url));
 const leggi = (f, dir = CARTELLA) => JSON.parse(readFileSync(join(dir, `${f}.json`), 'utf8'));
@@ -78,7 +78,7 @@ test('coperte le voci che il manuale dà, con ING e taglia; le altre restano sen
     }
     return [f, `${tutte.filter((v) => v.ing !== undefined).length}/${tutte.length}`];
   }));
-  assert.deepEqual(quante, { mischia: '75/76', distanza: '130/151', accessori: '15/16', protezioni: '128/128', munizioni: '20/48', rinforzi: '31/33', scudi: '0/37' });
+  assert.deepEqual(quante, { mischia: '75/76', distanza: '130/151', accessori: '15/16', protezioni: '128/128', munizioni: '20/48', rinforzi: '31/33', scudi: '0/37', dispositivi: '58/61' });
   for (const rif of ['rinforzi:rinforzo-leggero', 'rinforzi:rinforzo-pesante', 'scudi:scudo-medio']) assert.equal(voce(rif).ing, undefined, rif);
 });
 
@@ -131,7 +131,7 @@ test('gli scudi non si toccano: stessa categoria in scheda, nessun campo nuovo, 
   const dir = cartellaTemporanea('ingombri-282-');
   cpSync(CARTELLA, dir, { recursive: true });
   const grezzo = readFileSync(join(dir, 'scudi.json'), 'utf8');
-  const esito = leggiIngombri();
+  const esito = leggiTutto();
   scrivi(esito, dir);
   assert.equal(readFileSync(join(dir, 'scudi.json'), 'utf8'), grezzo, 'senza ingombri il file resta byte per byte');
   esito.dati.set(`scudi:${scudi[0].id}`, { ing: 7, taglia: 'Media' });
@@ -143,7 +143,7 @@ test('gli scudi non si toccano: stessa categoria in scheda, nessun campo nuovo, 
 test('rifare la scrittura sui dati di oggi non cambia un byte', () => {
   const dir = cartellaTemporanea('ingombri-282-');
   cpSync(CARTELLA, dir, { recursive: true });
-  scrivi(leggiIngombri(), dir);
+  scrivi(leggiTutto(), dir);
   for (const f of Object.values(FILE_DELLE_FAMIGLIE).flat()) {
     assert.equal(readFileSync(join(dir, `${f}.json`), 'utf8'), readFileSync(join(CARTELLA, `${f}.json`), 'utf8'), f);
   }

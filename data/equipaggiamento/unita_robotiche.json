@@ -112,7 +112,9 @@
         "precedente": {
           "ore": 8
         }
-      }
+      },
+      "ing": 32,
+      "taglia": "Ingombrante"
     },
     {
       "id": "generatore-di-risonanza-rf366",
@@ -139,7 +141,9 @@
         "usi": 20,
         "unita_usi": "cariche (una per Round di campo)",
         "paragrafo": "§7.15.4"
-      }
+      },
+      "ing": 6,
+      "taglia": "Media"
     }
   ]
 }

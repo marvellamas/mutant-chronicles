@@ -55,7 +55,10 @@
         "magistrale": "Arresta il Sanguinamento e recupera 1d4 PV"
       },
       "proprieta": [],
-      "effetto_breve": "Arresta il Sanguinamento"
+      "effetto_breve": "Arresta il Sanguinamento",
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": "cintura"
     },
     {
       "id": "ricarica-kit-di-pronto-soccorso-standard",
@@ -68,7 +71,9 @@
       "paragrafo": "§6.1",
       "versione_manuale": "Equipaggiamento 0.3",
       "costo": 150,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "kit-di-pronto-soccorso-professionale",
@@ -111,7 +116,9 @@
           "condizione": "Il Kit trauma concede +2 VA alle Prove di Medicina per il pronto soccorso.",
           "fonte": "Giocatore §2.16.6"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "ricarica-kit-di-pronto-soccorso-professionale",
@@ -126,7 +133,9 @@
       "paragrafo": "§6.1",
       "versione_manuale": "Equipaggiamento 0.3",
       "costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "cartuccia-emostatica",
@@ -147,7 +156,13 @@
         "sanguinamento": "sospende",
         "round": 5,
         "fonte": "§6.2"
-      }
+      },
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "dosi sanitarie"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "cartuccia-coagulante",
@@ -167,7 +182,13 @@
       "cura": {
         "sanguinamento": "arresta",
         "fonte": "§6.2"
-      }
+      },
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "dosi sanitarie"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "cartuccia-stabilizzante",
@@ -190,7 +211,13 @@
       },
       "_nota_a159": "Monouso, occupa un alloggiamento per cartucce. Compatibile con UMC, iniettori sanitari, pistole sanitarie, iniettori impiantati e postazioni medicochirurgiche. UMC Passiva: 1 AzP e Prova di Medicina o Tecnologia–Strumentazione; UMC Attiva: 1 AzP senza Prova; UMC Automatica con protocollo Morente: da sé alla fine dell’intero attacco, senza Azioni né Prova e con la priorità fra i protocolli. Resta il limite di una sola somministrazione rapida per paziente per Round. Non agisce dopo la morte. PS Integrità e PI non sono indicati dalla risposta: restano da completare.",
       "peso": 0.1,
-      "_nota_peso": "Lotto 225 (A.292, Davide 19/11/2026): una Cartuccia Stabilizzante pesa 0,10 kg (100 g); il carico moltiplica 0,10 kg per il numero di cartucce (10 cartucce = 1 kg). Il valore riguarda soltanto questa cartuccia. Nel lotto 219 il peso era «da definire» e non si ricavava dalle altre cartucce: era giusto."
+      "_nota_peso": "Lotto 225 (A.292, Davide 19/11/2026): una Cartuccia Stabilizzante pesa 0,10 kg (100 g); il carico moltiplica 0,10 kg per il numero di cartucce (10 cartucce = 1 kg). Il valore riguarda soltanto questa cartuccia. Nel lotto 219 il peso era «da definire» e non si ricavava dalle altre cartucce: era giusto.",
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "dosi sanitarie"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "cartuccia-curativa",
@@ -211,7 +238,13 @@
         "pv": "1d6",
         "senza_sanguinamento": true,
         "fonte": "§6.2"
-      }
+      },
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "dosi sanitarie"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "umc-passiva",
@@ -257,7 +290,9 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "Il giocatore sceglie una cartuccia caricata e spende 1 AzP. Occorre una Prova di Medicina oppure Tecnologia–Strumentazione."
+      "effetto_breve": "Il giocatore sceglie una cartuccia caricata e spende 1 AzP. Occorre una Prova di Medicina oppure Tecnologia–Strumentazione.",
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "umc-attiva",
@@ -303,7 +338,9 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "Modalità Emergenza: dopo aver subito il Sanguinamento, somministra automaticamente una cartuccia emostatica caricata, senza Prova e senza Azione."
+      "effetto_breve": "Modalità Emergenza: dopo aver subito il Sanguinamento, somministra automaticamente una cartuccia emostatica caricata, senza Prova e senza Azione.",
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "umc-automatica",
@@ -349,7 +386,9 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "Dopo il Sanguinamento, il protocollo d’emergenza usa automaticamente una cartuccia emostatica oppure coagulante secondo la priorità impostata e la disponibilità delle cartucce."
+      "effetto_breve": "Dopo il Sanguinamento, il protocollo d’emergenza usa automaticamente una cartuccia emostatica oppure coagulante secondo la priorità impostata e la disponibilità delle cartucce.",
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "iniettore-sanitario-manuale",
@@ -368,7 +407,9 @@
       "costo": 600,
       "capacita_cartucce": 1,
       "proprieta": [],
-      "effetto_breve": "Somministrare richiede 1 AzP e una Prova di Medicina oppure Tecnologia–Strumentazione."
+      "effetto_breve": "Somministrare richiede 1 AzP e una Prova di Medicina oppure Tecnologia–Strumentazione.",
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "pistola-sanitaria",
@@ -387,7 +428,10 @@
       "costo": 3500,
       "capacita_cartucce": 5,
       "proprieta": [],
-      "effetto_breve": "Somministrare una delle cartucce caricate richiede 1 AzP, senza Prova."
+      "effetto_breve": "Somministrare una delle cartucce caricate richiede 1 AzP, senza Prova.",
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": "fondina"
     },
     {
       "id": "spray-rimarginante",
@@ -418,7 +462,9 @@
         "prova": false,
         "senza_sanguinamento": true,
         "fonte": "§6.4"
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "contenitore-di-ricambio-spray-rimarginante",
@@ -431,7 +477,9 @@
       "paragrafo": "§6.4",
       "versione_manuale": "Equipaggiamento 0.3",
       "costo": 1000,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "scanner-diagnostico-portatile",
@@ -468,7 +516,9 @@
         "nec": "nec:verde-standard",
         "ordinaria": true,
         "paragrafo": "§5.4.3"
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "scanner-diagnostico-cybertronic",
@@ -505,7 +555,9 @@
         "nec": "nec:verde-standard",
         "ordinaria": true,
         "paragrafo": "§5.4.3"
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "kit-chirurgico-da-campo",
@@ -544,7 +596,9 @@
           "fonte": "Armamenti §7.19.5",
           "beneficio": "strumenti_chirurgia"
         }
-      ]
+      ],
+      "ing": 8,
+      "taglia": "Media"
     },
     {
       "id": "postazione-medica-da-campo",
@@ -590,7 +644,9 @@
         "unita_usi": "cariche (sessioni da 5 ore)",
         "esterna": true,
         "paragrafo": "§5.4.8"
-      }
+      },
+      "ing": 40,
+      "taglia": "Ingombrante"
     },
     {
       "id": "farmaco-terapeutico-specifico",
@@ -621,7 +677,13 @@
         "azp": 1,
         "prova": false,
         "fonte": "§6.6"
-      }
+      },
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "dosi sanitarie"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "antidoto-specifico",
@@ -640,7 +702,13 @@
         "azp": 1,
         "prova": false,
         "fonte": "§6.6"
-      }
+      },
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "dosi sanitarie"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "naniti-medici",
@@ -728,7 +796,13 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "Una dose riduce la Ferita di uno stato in 10–50 minuti; una dose ogni 24 ore."
+      "effetto_breve": "Una dose riduce la Ferita di uno stato in 10–50 minuti; una dose ogni 24 ore.",
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "dosi sanitarie"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "postazione-semiautomatica-fissa",
@@ -821,7 +895,9 @@
           "fonte": "Equipaggiamento §6.8.1",
           "beneficio": "strumenti_chirurgia"
         }
-      ]
+      ],
+      "ing": 160,
+      "taglia": "Ingombrante"
     },
     {
       "id": "postazione-semiautomatica-mobile",
@@ -914,7 +990,9 @@
           "fonte": "Equipaggiamento §6.8.1",
           "beneficio": "strumenti_chirurgia"
         }
-      ]
+      ],
+      "ing": 160,
+      "taglia": "Ingombrante"
     },
     {
       "id": "postazione-automatica-standard-fissa",
@@ -996,7 +1074,9 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "IA con VA 12 per le procedure del programma; degenza come ricovero ospedaliero, stasi."
+      "effetto_breve": "IA con VA 12 per le procedure del programma; degenza come ricovero ospedaliero, stasi.",
+      "ing": 160,
+      "taglia": "Ingombrante"
     },
     {
       "id": "postazione-automatica-standard-mobile",
@@ -1078,7 +1158,9 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "IA con VA 12 per le procedure del programma; degenza come ricovero ospedaliero, stasi."
+      "effetto_breve": "IA con VA 12 per le procedure del programma; degenza come ricovero ospedaliero, stasi.",
+      "ing": 160,
+      "taglia": "Ingombrante"
     },
     {
       "id": "postazione-automatica-professionale-fissa",
@@ -1160,7 +1242,9 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "IA con VA 15 per le procedure del programma; degenza come ricovero ospedaliero, stasi."
+      "effetto_breve": "IA con VA 15 per le procedure del programma; degenza come ricovero ospedaliero, stasi.",
+      "ing": 192,
+      "taglia": "Ingombrante"
     },
     {
       "id": "postazione-automatica-professionale-mobile",
@@ -1242,7 +1326,9 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "IA con VA 15 per le procedure del programma; degenza come ricovero ospedaliero, stasi."
+      "effetto_breve": "IA con VA 15 per le procedure del programma; degenza come ricovero ospedaliero, stasi.",
+      "ing": 192,
+      "taglia": "Ingombrante"
     },
     {
       "id": "postazione-automatica-specializzata-fissa",
@@ -1324,7 +1410,9 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "IA con VA 18 per le procedure del programma; degenza come ricovero ospedaliero, stasi."
+      "effetto_breve": "IA con VA 18 per le procedure del programma; degenza come ricovero ospedaliero, stasi.",
+      "ing": 224,
+      "taglia": "Ingombrante"
     },
     {
       "id": "postazione-automatica-specializzata-mobile",
@@ -1406,7 +1494,9 @@
         }
       ],
       "proprieta": [],
-      "effetto_breve": "IA con VA 18 per le procedure del programma; degenza come ricovero ospedaliero, stasi."
+      "effetto_breve": "IA con VA 18 per le procedure del programma; degenza come ricovero ospedaliero, stasi.",
+      "ing": 224,
+      "taglia": "Ingombrante"
     },
     {
       "id": "cartuccia-chirurgica",
@@ -1427,7 +1517,9 @@
       "confezione": {
         "quantita": 5,
         "costo": 2500
-      }
+      },
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "confezione-da-cinque-cartucce-chirurgiche",
@@ -1457,7 +1549,9 @@
       "costo": 50,
       "peso": 2.5,
       "proprieta": [],
-      "effetto_breve": "Un paziente per un giorno di degenza."
+      "effetto_breve": "Un paziente per un giorno di degenza.",
+      "ing": 3,
+      "taglia": "Media"
     }
   ],
   "_nota_cura": "Campo «cura» (Equipaggiamento 0.5, cap. 6; Giocatore §5.16): i numeri delle cure per tooltip e promemoria, senza tiri automatici. pv: dado di PV recuperati; sanguinamento: «sospende» (per «round») o «arresta»; senza_sanguinamento: recupera PV solo senza Sanguinamento attivo; ferita_stati e durate (naniti); intervallo_ore; tentativo_settimanale (condiviso con Intervento Mirato e Terapia Intensiva); procedure e degenza_giorni_per_stato (postazioni); azp e prova (false = senza Prova)."

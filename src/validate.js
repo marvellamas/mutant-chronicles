@@ -1576,6 +1576,7 @@ function validaEquipaggiamento(eq, nomiAbilita, idSpec, err, coloriChroma = [], 
   // [file, chiave, riferimento, tipi ammessi] di «compatibile_con»: armature per gli accessori
   // (moduli IAS §7.15.4, soprabiti §7.11.2), armi per munizioni, celle e serbatoi (§7.20)
   const rimandiCompatibili = [];
+  const famiglie = new Map(); // famiglie di «ing_gruppo»: stessa famiglia, stesso conto
   const tipoDi = new Map(); // rif → { tipo, modulo }
   for (const { id: fileId, file: nomeFile } of ind.file) {
     if (!isTesto(nomeFile) || !nomeFile.endsWith('.json')) continue;
@@ -1668,6 +1669,16 @@ function validaEquipaggiamento(eq, nomiAbilita, idSpec, err, coloriChroma = [], 
       if (o.stesso_oggetto !== undefined) rimandi.push([F, `${k}.stesso_oggetto`, o.stesso_oggetto]);
       // ingombri (lotto 281): campi facoltativi; un valore che il manuale non scrive resta assente, mai 0
       if (o.ing !== undefined && !(Number.isInteger(o.ing) && o.ing > 0)) err(F, `${k}.ing`, 'intero maggiore di zero, oppure il campo non c’è');
+      if (o.ing_gruppo !== undefined) { // «1 ING ogni N pezzi» (lotto 284, index.json → ingombri.regola_gruppo)
+        const g = o.ing_gruppo;
+        if (!(isOggetto(g) && Number.isInteger(g.ing) && g.ing > 0 && Number.isInteger(g.pezzi) && g.pezzi > 1 && isTesto(g.famiglia))) err(F, `${k}.ing_gruppo`, 'servono ing (intero > 0), pezzi (intero > 1) e famiglia');
+        else {
+          if (o.ing !== undefined) err(F, `${k}.ing_gruppo`, 'la voce ha anche «ing» per pezzo: o l’uno o l’altro');
+          const prima = famiglie.get(g.famiglia);
+          if (prima && (prima.ing !== g.ing || prima.pezzi !== g.pezzi)) err(F, `${k}.ing_gruppo`, `la famiglia «${g.famiglia}» conta ${prima.ing} ogni ${prima.pezzi} in ${prima.dove}: qui ${g.ing} ogni ${g.pezzi}`);
+          else famiglie.set(g.famiglia, { ing: g.ing, pezzi: g.pezzi, dove: k });
+        }
+      }
       // gli scudi usano «taglia» per la categoria del §7.4 (src/ingombri.js): non è la taglia da ingombro
       if (o.tipo !== 'scudo' && o.taglia !== undefined && !ind.ingombri?.taglie?.includes(o.taglia)) err(F, `${k}.taglia`, `taglia "${o.taglia}" non ammessa (index.json → ingombri.taglie)`);
       if (o.aggancio !== undefined && o.aggancio !== false && !ind.ingombri?.agganci?.includes(o.aggancio)) err(F, `${k}.aggancio`, 'un supporto di index.json → ingombri.agganci, oppure false');

@@ -10,10 +10,10 @@ import { aggiungiCoseDeiSette } from './pg-come-i-sette.mjs';
 import { validaDati } from '../src/validate.js';
 import { testoTooltip } from '../src/descrizioni.js';
 import { testoManuale } from '../tools/manuali.mjs';
-import { abbina, catalogo, leggiIngombri, TAGLIE } from '../tools/importa-ingombri.mjs';
+import { abbina, catalogo, leggiIngombri, leggiTutto, TAGLIE } from '../tools/importa-ingombri.mjs';
 
 const MANUALE = testoManuale('armamenti').split(/\r?\n/);
-const CAMPI = ['ing', 'taglia', 'aggancio'];
+const CAMPI = ['ing', 'ing_gruppo', 'taglia', 'aggancio']; // «ing_gruppo» dal lotto 284
 // la `taglia` di uno scudo è la sua categoria, non un campo dell’ingombro (gli scudi: tests/ingombri-282.test.js)
 const voci = () => catalogo().filter((v) => v.tipo !== 'scudo');
 const voce = (rif) => voci().find((v) => v.rif === rif);
@@ -25,13 +25,14 @@ test('il validatore non ha niente da dire, e ogni voce coperta ha un ING intero 
   assert.deepEqual(TAGLIE, ['Piccola', 'Media', 'Grande', 'Ingombrante']);
   let coperte = 0;
   for (const v of voci()) {
+    if (v.ing === undefined && v.ing_gruppo !== undefined) continue; // a gruppi (lotto 284)
     if (v.ing === undefined) { assert.equal(v.taglia, undefined, v.rif); assert.equal(v.aggancio, undefined, v.rif); continue; }
     coperte += 1;
     assert.ok(Number.isInteger(v.ing) && v.ing > 0, v.rif);
     if (v.taglia !== undefined) assert.ok(TAGLIE.includes(v.taglia), `${v.rif}: ${v.taglia}`);
-    if (v.aggancio !== undefined) assert.ok([false, 'fodero', 'fondina', 'cinghia'].includes(v.aggancio), v.rif);
+    if (v.aggancio !== undefined) assert.ok([false, 'fodero', 'fondina', 'cinghia', 'cintura'].includes(v.aggancio), v.rif);
   }
-  assert.equal(coperte, 399, 'voci con ING: 333 del lotto 281 e 66 del 282');
+  assert.equal(coperte, 457, 'voci con ING: 333 del lotto 281, 66 del 282 e 58 dispositivi del 284');
   // senza taglia restano solo le armi a distanza di cui il manuale non la scrive (la tabella di pistole e revolver)
   const senzaTaglia = voci().filter((v) => v.ing !== undefined && v.taglia === undefined);
   assert.equal(senzaTaglia.length, 34);
@@ -47,12 +48,15 @@ test('il validatore rifiuta un ING a zero, una taglia inventata e un supporto in
 });
 
 test('le voci del catalogo dicono quello che dice il lettore: né un valore in più né uno in meno', () => {
-  const { dati: letti, nonTrovate, senzaIngombro, daRappresentare } = leggiIngombri();
+  const { dati: letti, armamenti: { nonTrovate, senzaIngombro, daRappresentare } } = leggiTutto();
   for (const v of voci()) assert.deepEqual(campi(v), attesi(letti.get(v.rif) ?? {}), v.rif);
-  assert.equal(nonTrovate.length, 16, nonTrovate.map((x) => x.nome).join(' · '));
+  assert.equal(nonTrovate.length, 15, nonTrovate.map((x) => x.nome).join(' · '));
   const aGruppi = new Set(daRappresentare.map((g) => g.rif));
   assert.deepEqual(senzaIngombro.filter((v) => !v.rif.startsWith('scudi:') && !voce(v.rif).modulo_di && !voce(v.rif).archiviata && !aGruppi.has(v.rif)).map((v) => v.rif).sort(),
-    ['accessori_armi:treppiede', 'armi:baionetta-montata', 'rinforzi:rinforzo-leggero', 'rinforzi:rinforzo-pesante']);
+    ['accessori_armi:treppiede', 'armi:baionetta-montata',
+      // lotto 284: il manuale scrive «SIA», il catalogo «ASA» (A.342)
+      'corredi_dispositivi:corredo-d-intrusione-asa', 'corredi_dispositivi:kit-di-controsorveglianza-asa', 'corredi_dispositivi:valigetta-investigativa-asa',
+      'rinforzi:rinforzo-leggero', 'rinforzi:rinforzo-pesante']);
 });
 
 // [voce, ING, taglia, supporto, riga del manuale: quello che ci deve essere scritto]
@@ -148,7 +152,7 @@ test('a schermo non cambia niente: tab dei PG di prova e suggerimenti, con e sen
   const conS = suggerimenti();
   assert.ok(conS.at(-1).includes('Medio'), 'la taglia dello scudo si legge come prima');
   for (const f of Object.values(dati.equipaggiamento.file)) for (const o of f.oggetti) {
-    delete o.ing; delete o.aggancio;
+    delete o.ing; delete o.ing_gruppo; delete o.aggancio;
     if (o.tipo !== 'scudo') delete o.taglia;
   }
   assert.deepEqual(rendi(), conT);

@@ -1068,7 +1068,13 @@
      "reperibilita": "Armamenti 0.95",
      "costo": "Armamenti 0.95"
     }
-   }
+   },
+   "ing_gruppo": {
+    "ing": 1,
+    "pezzi": 5,
+    "famiglia": "shuriken"
+   },
+   "taglia": "Piccola"
   },
   {
    "id": "arco-da-guerra",

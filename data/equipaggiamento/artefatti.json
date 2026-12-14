@@ -393,7 +393,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 650
+      "creazione_cr": 650,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-5-pm-chroma-blu",
@@ -424,7 +426,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 650
+      "creazione_cr": 650,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-5-pm-chroma-verde",
@@ -455,7 +459,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 650
+      "creazione_cr": 650,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-5-pm-chroma-bianco",
@@ -486,7 +492,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 2200
+      "creazione_cr": 2200,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-10-pm-chroma-rosso",
@@ -517,7 +525,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 1200
+      "creazione_cr": 1200,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-15-pm-chroma-rosso",
@@ -548,7 +558,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 1750
+      "creazione_cr": 1750,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-20-pm-chroma-rosso",
@@ -579,7 +591,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 2300
+      "creazione_cr": 2300,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-25-pm-chroma-rosso",
@@ -610,7 +624,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 2850
+      "creazione_cr": 2850,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-30-pm-chroma-rosso",
@@ -641,7 +657,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 3400
+      "creazione_cr": 3400,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-10-pm-chroma-blu",
@@ -672,7 +690,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 1200
+      "creazione_cr": 1200,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-15-pm-chroma-blu",
@@ -703,7 +723,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 1750
+      "creazione_cr": 1750,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-20-pm-chroma-blu",
@@ -734,7 +756,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 2300
+      "creazione_cr": 2300,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-25-pm-chroma-blu",
@@ -765,7 +789,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 2850
+      "creazione_cr": 2850,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-30-pm-chroma-blu",
@@ -796,7 +822,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 3400
+      "creazione_cr": 3400,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-10-pm-chroma-verde",
@@ -827,7 +855,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 1200
+      "creazione_cr": 1200,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-15-pm-chroma-verde",
@@ -858,7 +888,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 1750
+      "creazione_cr": 1750,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-20-pm-chroma-verde",
@@ -889,7 +921,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 2300
+      "creazione_cr": 2300,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-25-pm-chroma-verde",
@@ -920,7 +954,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 2850
+      "creazione_cr": 2850,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-30-pm-chroma-verde",
@@ -951,7 +987,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 3400
+      "creazione_cr": 3400,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-10-pm-chroma-bianco",
@@ -982,7 +1020,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 4250
+      "creazione_cr": 4250,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-15-pm-chroma-bianco",
@@ -1013,7 +1053,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 6300
+      "creazione_cr": 6300,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-20-pm-chroma-bianco",
@@ -1044,7 +1086,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 8350
+      "creazione_cr": 8350,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-da-25-pm-chroma-bianco",
@@ -1075,7 +1119,9 @@
       "ps_int": 10,
       "pi": 3,
       "peso": 0.2,
-      "creazione_cr": 10400
+      "creazione_cr": 10400,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "chroma-viola-frammento",
@@ -1123,7 +1169,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-10-pm-chroma-rosso",
@@ -1155,7 +1203,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-15-pm-chroma-rosso",
@@ -1187,7 +1237,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-20-pm-chroma-rosso",
@@ -1219,7 +1271,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-25-pm-chroma-rosso",
@@ -1251,7 +1305,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-5-pm-chroma-blu",
@@ -1283,7 +1339,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-10-pm-chroma-blu",
@@ -1315,7 +1373,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-15-pm-chroma-blu",
@@ -1347,7 +1407,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-20-pm-chroma-blu",
@@ -1379,7 +1441,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-25-pm-chroma-blu",
@@ -1411,7 +1475,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-5-pm-chroma-verde",
@@ -1443,7 +1509,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-10-pm-chroma-verde",
@@ -1475,7 +1543,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-15-pm-chroma-verde",
@@ -1507,7 +1577,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-20-pm-chroma-verde",
@@ -1539,7 +1611,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-25-pm-chroma-verde",
@@ -1571,7 +1645,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-5-pm-chroma-bianco",
@@ -1604,7 +1680,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-10-pm-chroma-bianco",
@@ -1637,7 +1715,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-15-pm-chroma-bianco",
@@ -1670,7 +1750,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "batteria-matrice-da-20-pm-chroma-bianco",
@@ -1703,7 +1785,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 3,
-      "peso": 0.2
+      "peso": 0.2,
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-5-pm-chroma-rosso",
@@ -1732,7 +1816,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-10-pm-chroma-rosso",
@@ -1761,7 +1851,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-15-pm-chroma-rosso",
@@ -1790,7 +1886,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-20-pm-chroma-rosso",
@@ -1819,7 +1921,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-25-pm-chroma-rosso",
@@ -1848,7 +1956,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-30-pm-chroma-rosso",
@@ -1877,7 +1991,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-5-pm-chroma-blu",
@@ -1906,7 +2026,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-10-pm-chroma-blu",
@@ -1935,7 +2061,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-15-pm-chroma-blu",
@@ -1964,7 +2096,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-20-pm-chroma-blu",
@@ -1993,7 +2131,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-25-pm-chroma-blu",
@@ -2022,7 +2166,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-30-pm-chroma-blu",
@@ -2051,7 +2201,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-5-pm-chroma-verde",
@@ -2080,7 +2236,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-10-pm-chroma-verde",
@@ -2109,7 +2271,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-15-pm-chroma-verde",
@@ -2138,7 +2306,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-20-pm-chroma-verde",
@@ -2167,7 +2341,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-25-pm-chroma-verde",
@@ -2196,7 +2376,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-30-pm-chroma-verde",
@@ -2225,7 +2411,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-5-pm-chroma-bianco",
@@ -2254,7 +2446,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-10-pm-chroma-bianco",
@@ -2283,7 +2481,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-15-pm-chroma-bianco",
@@ -2312,7 +2516,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-20-pm-chroma-bianco",
@@ -2341,7 +2551,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scheggia-instabile-da-25-pm-chroma-bianco",
@@ -2370,7 +2586,13 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 1,
-      "peso": 0.05
+      "peso": 0.05,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 4,
+        "famiglia": "schegge instabili"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "pietra-della-vigilanza",
@@ -2414,7 +2636,10 @@
       "pi": 4,
       "peso": 0.2,
       "creazione_cr": 2100,
-      "_nota_creazione": "Magia 1.11 §26.6.1: supporto 100 + Chroma Verde da 10 PM 1.000 + reagenti di Grado III 1.000 = 2.100 cr con progetto posseduto. Serve al prezzo di vendita della A.256."
+      "_nota_creazione": "Magia 1.11 §26.6.1: supporto 100 + Chroma Verde da 10 PM 1.000 + reagenti di Grado III 1.000 = 2.100 cr con progetto posseduto. Serve al prezzo di vendita della A.256.",
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "guanti-da-combattimento-mistico",
@@ -2542,7 +2767,10 @@
       ],
       "_nota_lucas": "Scheda 1.0, revisione «Cariche Mistiche» del 02/11/2026: le CM attuali dipendono dallo stato di campagna, nessuna ricarica automatica. Ricarica: CM mancanti × 2 × rapporto (Guanti vuoti a 3:1: 36 PM). A piena riserva: sei Pugni mistici, due Getti singoli oppure un Doppio getto; un Getto e due Pugni lasciano 1 CM.",
       "creazione_cr": 2300,
-      "_nota_creazione": "Magia 1.11 §26.6.2 ed Equipaggiamento §10.7: supporto 100 + adattamento 200 + riserva Rossa da 6 CM 1.000 + reagenti di Grado III 1.000 = 2.300 cr con progetto posseduto. Serve al prezzo di vendita della A.256."
+      "_nota_creazione": "Magia 1.11 §26.6.2 ed Equipaggiamento §10.7: supporto 100 + adattamento 200 + riserva Rossa da 6 CM 1.000 + reagenti di Grado III 1.000 = 2.300 cr con progetto posseduto. Serve al prezzo di vendita della A.256.",
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "pergamena-di-cura-ferite-3",
@@ -2580,7 +2808,13 @@
       "creazione_cr": 75,
       "qualita": "Comune",
       "ps_int": 10,
-      "pi": 1
+      "pi": 1,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 3,
+        "famiglia": "pergamene"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "pergamena-di-arma-mistica-3",
@@ -2618,7 +2852,13 @@
       "creazione_cr": 75,
       "qualita": "Comune",
       "ps_int": 10,
-      "pi": 1
+      "pi": 1,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 3,
+        "famiglia": "pergamene"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "pergamena-di-armatura-mistica-3",
@@ -2656,7 +2896,13 @@
       "creazione_cr": 75,
       "qualita": "Comune",
       "ps_int": 10,
-      "pi": 1
+      "pi": 1,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 3,
+        "famiglia": "pergamene"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "pergamena-di-individuare-6",
@@ -2694,7 +2940,13 @@
       "creazione_cr": 125,
       "qualita": "Comune",
       "ps_int": 10,
-      "pi": 1
+      "pi": 1,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 3,
+        "famiglia": "pergamene"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "pergamena-di-esorcizzare-corruzione-6",
@@ -2733,7 +2985,13 @@
       "creazione_cr": 125,
       "qualita": "Comune",
       "ps_int": 10,
-      "pi": 1
+      "pi": 1,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 3,
+        "famiglia": "pergamene"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "pergamena-di-rigenerazione-9",
@@ -2771,7 +3029,13 @@
       "creazione_cr": 225,
       "qualita": "Comune",
       "ps_int": 10,
-      "pi": 1
+      "pi": 1,
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 3,
+        "famiglia": "pergamene"
+      },
+      "taglia": "Piccola"
     },
     {
       "id": "scrigno-del-primo-giuramento",
@@ -2790,7 +3054,10 @@
       "proprieta": [],
       "_nota": "Artefatto di campagna del Manuale della Magia §28.2. Peso, prezzo e Reperibilità non sono indicati dai manuali: restano da completare. La schermatura dei Contenitori del Silenzio è un’altra cosa (A.163, §10.13).",
       "unico": true,
-      "_nota_unico": "Equipaggiamento §10.12: «reliquia di campagna, priva di prezzo ordinario di catalogo»; Magia §28.2: «Non è prevista una normale ricetta commerciale per riprodurre questa reliquia». Rarità «Unico o reliquia» della A.256: senza prezzo di catalogo."
+      "_nota_unico": "Equipaggiamento §10.12: «reliquia di campagna, priva di prezzo ordinario di catalogo»; Magia §28.2: «Non è prevista una normale ricetta commerciale per riprodurre questa reliquia». Rarità «Unico o reliquia» della A.256: senza prezzo di catalogo.",
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "hachimaki-della-disciplina-interiore",
@@ -2832,7 +3099,10 @@
       "pi": 2,
       "peso": 0.05,
       "creazione_cr": 800,
-      "_nota_creazione": "Magia 1.11 §28.1.1: supporto 50 + adattamento e ricamo 150 + Chroma Verde lavorato 100 + reagenti 500 = 800 cr con progetto disponibile. Serve al prezzo di vendita della A.256."
+      "_nota_creazione": "Magia 1.11 §28.1.1: supporto 50 + adattamento e ricamo 150 + Chroma Verde lavorato 100 + reagenti 500 = 800 cr con progetto disponibile. Serve al prezzo di vendita della A.256.",
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "tomo-dei-guardiani",
@@ -2851,7 +3121,10 @@
       "TODO(Davide)": "Dimensioni, peso, Integrità, SnT e profilo commerciale del Tomo non sono ancora fissati (Equipaggiamento §10.11, Magia §28.4): il peso resta «da definire» e il carico totale parziale (§1.6); per l’Integrità, se necessaria, vale il §1.7. Eventuali funzioni richiedono una scheda specifica.",
       "_nota": "Reliquia di Nathaniel legata al primo rituale e ai cinque Sigilli Spezzati; la descrizione delle visioni (copertina di metallo scuro incisa, albero e clessidra, pagine di lamine metalliche con scrittura runica) non attribuisce effetti meccanici. Il vincolo di apertura dello Scrigno del Primo Giuramento non si trasferisce al Tomo.",
       "unico": true,
-      "_nota_unico": "Equipaggiamento §10.11 e Magia §28.4: reliquia di Nathaniel, senza profilo commerciale. Rarità «Unico o reliquia» della A.256: senza prezzo di catalogo."
+      "_nota_unico": "Equipaggiamento §10.11 e Magia §28.4: reliquia di Nathaniel, senza profilo commerciale. Rarità «Unico o reliquia» della A.256: senza prezzo di catalogo.",
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "anello-di-rigenerazione-9",

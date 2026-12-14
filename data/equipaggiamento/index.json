@@ -275,8 +275,9 @@
     "_nota": "Lotto 206: ogni voce d’arma porta in `_edizione.campi` l’edizione da cui viene ciascun suo campo (`src/provenienza-catalogo.js`). «miste» sono le voci che tengono almeno un campo di un’edizione precedente e lo dicono nella scheda; «non_nel_manuale» le voci che col loro nome non si trovano nel manuale corrente, e il cui rimando lo decide una persona. Specializzazione, Manovre e i testi delle proprietà non vengono dalle tabelle del manuale e non portano una provenienza per voce (`CAMPI_NOSTRI`): si confrontano col manuale e si dichiarano. Il validatore pretende che i conti tornino coi file."
   },
   "ingombri": {
-    "_nota": "Ingombri delle voci del catalogo (campi «ing», «taglia», «aggancio»), scritti da tools/importa-ingombri.mjs (lotto 281: armi, accessori e protezioni). L’app non li usa ancora. Un campo che manca è un valore che il manuale non scrive, non zero. «aggancio»: il supporto su cui la voce si porta, false se il manuale dice che non si aggancia.",
-    "fonte": "Armamenti 0.95, blocchi «Ingombro…» (§7.1.1, §7.3, §7.7, §7.11, §7.11.3, §7.16.3, §7.21.1) e «Dotazione per il trasporto»",
+    "_nota": "Ingombri delle voci del catalogo (campi «ing», «ing_gruppo», «taglia», «aggancio»), scritti da tools/importa-ingombri.mjs (lotti 281, 282 e 284; contenitori esclusi). L’app non li usa ancora. Un campo che manca è un valore che il manuale non scrive, non zero. «aggancio»: il supporto su cui la voce si porta, false se il manuale dice che non si aggancia.",
+    "regola_gruppo": "«ing_gruppo { ing, pezzi, famiglia }»: ogni «pezzi» pezzi della stessa famiglia (o frazione) occupano «ing»; le voci di una famiglia si sommano prima di arrotondare. Una voce ha «ing» per pezzo oppure «ing_gruppo», mai tutti e due. Oggi è solo un dato: nessuno lo conta.",
+    "fonte": "Armamenti 0.95, blocchi «Ingombro…» (§7.1.1, §7.3, §7.7, §7.11, §7.11.3, §7.16.3, §7.21.1) e «Dotazione per il trasporto»; corredi, moduli e robot (§§7.12–7.17); Equipaggiamento 0.46, tabelle «ING» e cap. 2",
     "taglie": [
       "Piccola",
       "Media",
@@ -286,7 +287,8 @@
     "agganci": [
       "fodero",
       "fondina",
-      "cinghia"
+      "cinghia",
+      "cintura"
     ]
   }
 }

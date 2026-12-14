@@ -20,7 +20,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 4,
-      "decisione_integrita": "Qualità, PS Integrità e PI: E&L del 05/10/2026 (A.34)."
+      "decisione_integrita": "Qualità, PS Integrità e PI: E&L del 05/10/2026 (A.34).",
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "corredo-artigianale-professionale",
@@ -50,7 +52,9 @@
       "qualita": "Non comune",
       "ps_int": 12,
       "pi": 4,
-      "decisione_integrita": "Qualità, PS Integrità e PI: E&L del 05/10/2026 (A.34)."
+      "decisione_integrita": "Qualità, PS Integrità e PI: E&L del 05/10/2026 (A.34).",
+      "ing": 6,
+      "taglia": "Media"
     },
     {
       "id": "postazione-di-lavoro-specializzata",
@@ -83,7 +87,9 @@
           "condizione": "+3 VA a Tecnologia per una specifica attività scelta all’acquisto, eseguibile con l’attrezzatura installata.",
           "fonte": "Equipaggiamento §5.1"
         }
-      ]
+      ],
+      "ing": 32,
+      "taglia": "Ingombrante"
     },
     {
       "id": "kit-di-campionamento",
@@ -98,7 +104,9 @@
       "peso": 1,
       "reperibilita": "CO",
       "costo": 200,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "corredo-di-analisi-da-campo",
@@ -133,7 +141,9 @@
       "qualita": "Non comune",
       "ps_int": 12,
       "pi": 4,
-      "decisione_integrita": "Qualità, PS Integrità e PI: E&L del 05/10/2026 (A.34)."
+      "decisione_integrita": "Qualità, PS Integrità e PI: E&L del 05/10/2026 (A.34).",
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "laboratorio-da-campo-specializzato",
@@ -166,7 +176,9 @@
           "condizione": "+3 VA a Scienza per analisi nel campo scelto; permette anche esami che richiedono una postazione attrezzata, se compatibili con i suoi strumenti.",
           "fonte": "Equipaggiamento §5.2"
         }
-      ]
+      ],
+      "ing": 40,
+      "taglia": "Ingombrante"
     },
     {
       "id": "attrezzi-agricoli-di-base",
@@ -185,7 +197,9 @@
       "qualita": "Comune",
       "ps_int": 10,
       "pi": 4,
-      "decisione_integrita": "Qualità, PS Integrità e PI: E&L del 05/10/2026 (A.34)."
+      "decisione_integrita": "Qualità, PS Integrità e PI: E&L del 05/10/2026 (A.34).",
+      "ing": 8,
+      "taglia": "Grande"
     },
     {
       "id": "corredo-agricolo-standard-allevamento",
@@ -238,7 +252,9 @@
           "condizione": "+2 VA a Sopravvivenza per coltivare, trattare e raccogliere prodotti agricoli; +2 VA a Scienza per controlli semplici su terreno e colture eseguibili con gli strumenti compresi.",
           "fonte": "Equipaggiamento §5.3"
         }
-      ]
+      ],
+      "ing": 10,
+      "taglia": "Grande"
     },
     {
       "id": "corredo-dell-allevatore",
@@ -264,7 +280,9 @@
           "condizione": "+2 VA a Sopravvivenza per accudire, alimentare e condurre animali domestici quando vengono impiegati gli strumenti del corredo.",
           "fonte": "Equipaggiamento §5.3"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "piede-di-porco",
@@ -296,7 +314,9 @@
           "condizione": "+2 alle Prove di Forza per fare leva, con un punto di appoggio adatto.",
           "fonte": "Equipaggiamento §5.5"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Grande"
     },
     {
       "id": "corredo-da-scasso-standard",
@@ -319,7 +339,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "corredo-da-scasso-professionale",
@@ -361,7 +383,9 @@
           "condizione": "Come lo Standard, con +2 alla Prova pertinente.",
           "fonte": "Equipaggiamento §5.5"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "sonda-ottica-flessibile",
@@ -384,7 +408,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "corredo-da-camuffamento-standard",
@@ -402,7 +428,9 @@
       "ps_int": 10,
       "reperibilita": "CO",
       "costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "corredo-da-camuffamento-professionale",
@@ -431,7 +459,9 @@
           "condizione": "+2 a Raggirare quando l’aspetto realizzato contribuisce al travestimento.",
           "fonte": "Equipaggiamento §5.6"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "telo-mimetico-personale",
@@ -460,7 +490,9 @@
           "beneficio": "mimetismo_strumenti",
           "fonte": "Equipaggiamento §5.6"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Media"
     },
     {
       "id": "rete-mimetica-da-campo",
@@ -489,7 +521,9 @@
           "condizione": "+2 a Furtività per occultare una postazione, materiali o un veicolo fermo interamente coperto; copre 4 × 4 Q.",
           "fonte": "Equipaggiamento §5.6"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media"
     },
     {
       "id": "terminale-palmare",
@@ -512,7 +546,10 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": "cintura"
     },
     {
       "id": "corredo-elettronico-e-informatico-standard",
@@ -535,7 +572,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "corredo-elettronico-e-informatico-professionale",
@@ -569,7 +608,9 @@
           "condizione": "Come lo Standard; +2 a Tecnologia per lavori adeguati all’attrezzatura.",
           "fonte": "Equipaggiamento §5.7"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "corredo-di-ricerca-documentale-standard",
@@ -592,7 +633,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "corredo-amministrativo-standard",
@@ -615,7 +658,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "strumento-musicale-portatile-acustico",
@@ -674,7 +719,9 @@
       "ps_int": 10,
       "reperibilita": "CO",
       "costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "terminale-per-produzione-multimediale",
@@ -697,7 +744,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "corredo-rituale-standard",
@@ -715,7 +764,9 @@
       "ps_int": 10,
       "reperibilita": "CO",
       "costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "materiale-della-tradizione",
@@ -733,7 +784,9 @@
       "ps_int": 10,
       "reperibilita": "CO",
       "costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "focus-personale-semplice",
@@ -751,7 +804,9 @@
       "ps_int": 10,
       "reperibilita": "CO",
       "costo": 50,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "utensile-laser-da-taglio-e-saldatura",
@@ -780,7 +835,9 @@
         }
       },
       "effetto_breve": "Taglia metalli fino a 1 cm (10 minuti per 1 Q) e salda: strumento Standard, senza bonus.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "analizzatore-alimentare-portatile",
@@ -820,7 +877,9 @@
           "fonte": "Equipaggiamento §5.10"
         }
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     }
   ]
 }

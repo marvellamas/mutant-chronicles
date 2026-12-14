@@ -206,3 +206,7 @@ Il 28/10 mattina la ricerca restituì 5 file e un `nextPageToken`: non fu seguit
 ## Registro delle ricognizioni, aggiunta del 02/12/2026 (lotto 271)
 - Controllo di inizio sessione del 02/12: i sette manuali con la data identica al secondo (Giocatore 0.69, Magia 1.20, Armamenti 0.92, Equipaggiamento 0.43, Veicoli 0.25, Mostri 0.69, Direttore 0.53), nessuno nuovo e nessuno cambiato a numero fermo; la Veicoli 0.25 (28/11 11:46:06 UTC) resta letta e non recepita (`recepimento_in_attesa`).
 - Doc «Per Davide»: **01/12 17:50:07 UTC**, impronta `6e3f980b6e77` (cambiato dal 27/11: due modifiche di Marcello su Drive, il titolo della sezione 7 come titolo vero e la sua risposta al blocco 1 del collaudo, più il blocco del collaudo di Davide del 1° dicembre). E&L: **30/11 11:42:09 UTC**, impronta `b39a7519d64c` (letto per intero, blocchi non numerati compresi: la novità è il blocco del 30/11 sull’Inventario, già applicato nei lotti 268–270). Copie salvate in `docs/per-davide.md` e `docs/risposte-master-2026-09-26.md`.
+
+## Registro delle ricognizioni, aggiunta del 14/12/2026 (lotto 284)
+
+- Veicoli **0.26** (Drive 14/12 00:35:23 UTC) recepita nel testo, confronto in `docs/diff-veicoli-0-25-0-26.md`; nessun dato applicato.

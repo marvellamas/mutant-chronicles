@@ -18,7 +18,9 @@
       "peso": 3,
       "reperibilita": "CO",
       "costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "tenda-da-4-persone",
@@ -33,7 +35,9 @@
       "peso": 5,
       "reperibilita": "CO",
       "costo": 500,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 8,
+      "taglia": "Grande"
     },
     {
       "id": "telo-da-campo",
@@ -48,7 +52,9 @@
       "peso": 1,
       "reperibilita": "CO",
       "costo": 80,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Media"
     },
     {
       "id": "sacco-a-pelo",
@@ -63,7 +69,9 @@
       "peso": 1,
       "reperibilita": "CO",
       "costo": 80,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "sacco-a-pelo-invernale",
@@ -91,7 +99,9 @@
           "beneficio": "freddo_ambientale",
           "fonte": "Equipaggiamento §3.1"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "materassino-isolante",
@@ -106,7 +116,9 @@
       "peso": 0.5,
       "reperibilita": "CO",
       "costo": 50,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "razione-da-viaggio",
@@ -121,7 +133,9 @@
       "peso": 0.5,
       "reperibilita": "CO",
       "costo": 20,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Media"
     },
     {
       "id": "razione-concentrata",
@@ -136,7 +150,9 @@
       "peso": 0.25,
       "reperibilita": "CO",
       "costo": 40,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "tanica-da-10-litri",
@@ -151,7 +167,9 @@
       "peso": 0.5,
       "reperibilita": "CO",
       "costo": 40,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 8,
+      "taglia": "Grande"
     },
     {
       "id": "corredo-da-cucina-da-campo",
@@ -173,7 +191,9 @@
         "paragrafo": "§3.2"
       },
       "proprieta": [],
-      "decisione": "A.66 (E&L del 02/10/2026, decisione 19): un pasto semplice per fino a quattro persone in 30 minuti, senza Prova; dieci preparazioni con il NEC Rosso dedicato (Equipaggiamento 0.13, §3.2); cambio del NEC 1 AzP; ricarica 1 ora, 5 cr. La sostituzione del filtro del depuratore resta un’operazione distinta da 1 minuto."
+      "decisione": "A.66 (E&L del 02/10/2026, decisione 19): un pasto semplice per fino a quattro persone in 30 minuti, senza Prova; dieci preparazioni con il NEC Rosso dedicato (Equipaggiamento 0.13, §3.2); cambio del NEC 1 AzP; ricarica 1 ora, 5 cr. La sostituzione del filtro del depuratore resta un’operazione distinta da 1 minuto.",
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "depuratore-portatile",
@@ -188,7 +208,9 @@
       "peso": 0.5,
       "reperibilita": "NC",
       "costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "filtro-di-ricambio",
@@ -203,7 +225,9 @@
       "peso": 0.1,
       "reperibilita": "NC",
       "costo": 50,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "corredo-di-orientamento",
@@ -229,7 +253,9 @@
           "condizione": "+1 VA a Sopravvivenza per orientarsi con riferimenti utilizzabili.",
           "fonte": "Equipaggiamento §3.3"
         }
-      ]
+      ],
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "corda-da-20-q",
@@ -244,7 +270,9 @@
       "peso": 2,
       "reperibilita": "CO",
       "costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "corredo-da-assalto-verticale",
@@ -273,7 +301,9 @@
           "condizione": "+2 VA ad Atletica per arrampicarsi o calarsi usando il corredo.",
           "fonte": "Equipaggiamento §3.3"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media"
     },
     {
       "id": "corredo-di-sopravvivenza-ambientale",
@@ -301,7 +331,9 @@
           "condizione": "Nell’ambiente scelto concede +2 VA a Sopravvivenza per orientarsi con riferimenti disponibili, reperire e raccogliere risorse utilizzabili, scegliere un luogo adatto e allestire un riparo.",
           "fonte": "Equipaggiamento §3.4"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media"
     },
     {
       "id": "maschera-filtrante",
@@ -329,7 +361,9 @@
           "beneficio": "filtro_respiratorio",
           "fonte": "Equipaggiamento §3.5"
         }
-      ]
+      ],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "respiratore-autonomo",
@@ -344,7 +378,9 @@
       "peso": 4,
       "reperibilita": "NC",
       "costo": 2500,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 5,
+      "taglia": "Media"
     },
     {
       "id": "bombola-di-ricambio",
@@ -359,7 +395,9 @@
       "peso": 2,
       "reperibilita": "NC",
       "costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "tuta-anticontaminazione",
@@ -386,7 +424,9 @@
           "condizione": "Cappuccio, guanti e sovrastivali: +2 alle PS di Tempra contro veleni e agenti patogeni trasmessi attraverso il contatto cutaneo.",
           "fonte": "Equipaggiamento §3.5"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "scala-telescopica",
@@ -404,7 +444,9 @@
       "ps_int": 10,
       "reperibilita": "CO",
       "costo": 400,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 8,
+      "taglia": "Grande"
     },
     {
       "id": "passerella-pieghevole",
@@ -422,7 +464,9 @@
       "ps_int": 10,
       "reperibilita": "NC",
       "costo": 600,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 12,
+      "taglia": "Ingombrante"
     },
     {
       "id": "verricello-portatile-chroma",
@@ -450,7 +494,9 @@
           "ore": 5
         }
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 6,
+      "taglia": "Media"
     },
     {
       "id": "barella-pieghevole",
@@ -468,7 +514,9 @@
       "ps_int": 10,
       "reperibilita": "CO",
       "costo": 200,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 6,
+      "taglia": "Grande"
     },
     {
       "id": "navigatore-inerziale",
@@ -492,7 +540,9 @@
         "paragrafo": "§5.4.3"
       },
       "effetto_breve": "Ritrova un punto registrato e ripercorre un itinerario senza Prova di orientamento.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "decontaminante-personale",
@@ -513,7 +563,9 @@
       "applicazioni": 1,
       "nome_applicazioni": "dosi",
       "effetto_breve": "Decontamina l’esterno di tuta ed equipaggiamento di una persona: un minuto, due mani.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "erogatore-decontaminante-ricaricabile",
@@ -538,7 +590,9 @@
         "costo": 500
       },
       "effetto_breve": "5 dosi; ognuna decontamina l’esterno di tuta ed equipaggiamento di una persona.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "cartuccia-di-decontaminante",
@@ -557,7 +611,9 @@
       "nome_applicazioni": "dosi",
       "effetto_breve": "Ricambio da 5 dosi per l’erogatore di decontaminante.",
       "proprieta": [],
-      "_nota_a154": "A.154 (risposta di Davide del 10/10/2026): la cartuccia di ricambio pesa 0,5 kg da piena; nella tabella del §3.5.1 il trattino del peso va sostituito con 0,5 kg. Per semplicità il peso resta 0,5 kg finché la cartuccia è nell’inventario, senza ricalcolarlo a ogni dose usata, e conta nel carico."
+      "_nota_a154": "A.154 (risposta di Davide del 10/10/2026): la cartuccia di ricambio pesa 0,5 kg da piena; nella tabella del §3.5.1 il trattino del peso va sostituito con 0,5 kg. Per semplicità il peso resta 0,5 kg finché la cartuccia è nell’inventario, senza ricalcolarlo a ogni dose usata, e conta nel carico.",
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "estintore-personale",
@@ -578,7 +634,9 @@
       "applicazioni": 1,
       "nome_applicazioni": "dosi",
       "effetto_breve": "1 AzP, una mano: termina Incendiato (su di sé o una persona entro 2 Q) o spegne un piccolo focolaio.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "estintore-ricaricabile",
@@ -603,7 +661,9 @@
         "costo": 100
       },
       "effetto_breve": "5 dosi; 1 AzP, una mano: termina Incendiato o spegne un piccolo focolaio.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "ricambio-estintore",
@@ -621,7 +681,9 @@
       "applicazioni": 5,
       "nome_applicazioni": "dosi",
       "effetto_breve": "Ricambio da 5 dosi per l’estintore ricaricabile.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "nastro-tecnico",
@@ -642,7 +704,9 @@
       "applicazioni": 5,
       "nome_applicazioni": "applicazioni",
       "effetto_breve": "5 applicazioni da un minuto: fissa, riunisce, richiude, tampona; non recupera PI.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "toppe-pressurizzate",
@@ -663,7 +727,9 @@
       "applicazioni": 5,
       "nome_applicazioni": "toppe",
       "effetto_breve": "5 toppe; 1 AzP, due mani: chiude un foro fino a 20 cm e ripristina la tenuta.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "applicatore-di-schiuma",
@@ -688,7 +754,9 @@
         "costo": 200
       },
       "effetto_breve": "5 dosi; una dose e un minuto chiudono un’apertura di 1 Q × 1 Q (ostacolo da 4 PI).",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "ricambio-schiuma",
@@ -706,7 +774,9 @@
       "applicazioni": 5,
       "nome_applicazioni": "dosi",
       "effetto_breve": "Ricambio da 5 dosi per l’applicatore di schiuma.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "tuta-extraveicolare",
@@ -753,7 +823,9 @@
           "fonte": "Equipaggiamento §3.8.1"
         }
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 12,
+      "taglia": "Grande"
     },
     {
       "id": "riparo-pressurizzato",
@@ -800,7 +872,9 @@
           "fonte": "Equipaggiamento §3.8.2"
         }
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 24,
+      "taglia": "Ingombrante"
     },
     {
       "id": "calzature-magnetiche",
@@ -819,7 +893,9 @@
       "reperibilita": "NC",
       "costo": 600,
       "effetto_breve": "In assenza di gravità si cammina su superfici ferromagnetiche: ogni Q costa 2 Q.",
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     }
   ]
 }

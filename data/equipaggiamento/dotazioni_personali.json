@@ -76,7 +76,10 @@
       "peso": 0.2,
       "reperibilita": "CO",
       "costo": 20,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Media",
+      "aggancio": "cintura"
     },
     {
       "id": "sacca-pieghevole",
@@ -111,7 +114,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "lampada-frontale",
@@ -131,7 +136,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "lanterna-elettrica",
@@ -151,7 +158,9 @@
         "ordinaria": true,
         "paragrafo": "§5.4.3"
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "bastoncino-luminoso",
@@ -166,7 +175,9 @@
       "peso": 0.05,
       "reperibilita": "CO",
       "costo": 10,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "abiti-comuni",
@@ -181,7 +192,9 @@
       "peso": 1,
       "reperibilita": "CO",
       "costo": 50,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "abiti-da-viaggio",
@@ -215,7 +228,9 @@
           "condizione": "+1 VA ad Atletica per arrampicarsi e mantenere l’equilibrio su terreno accidentato.",
           "fonte": "Equipaggiamento §2.4"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "abiti-eleganti",
@@ -240,7 +255,9 @@
           "condizione": "+1 VA a Oratoria in ambienti formali, cerimonie e incontri professionali nei quali conta la presentazione personale.",
           "fonte": "Equipaggiamento §2.4"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "completo-invernale",
@@ -268,7 +285,9 @@
           "beneficio": "freddo_ambientale",
           "fonte": "Equipaggiamento §2.4"
         }
-      ]
+      ],
+      "ing": 5,
+      "taglia": "Media"
     },
     {
       "id": "completo-per-caldo-estremo",
@@ -296,7 +315,9 @@
           "beneficio": "caldo_ambientale",
           "fonte": "Equipaggiamento §2.4"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "poncho-impermeabile",
@@ -311,7 +332,9 @@
       "peso": 0.5,
       "reperibilita": "CO",
       "costo": 80,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Media"
     },
     {
       "id": "corredo-personale",
@@ -326,7 +349,9 @@
       "peso": 0.5,
       "reperibilita": "CO",
       "costo": 40,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Media"
     },
     {
       "id": "accendino",
@@ -341,7 +366,9 @@
       "peso": 0.05,
       "reperibilita": "CO",
       "costo": 10,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "utensile-multiuso",
@@ -367,7 +394,9 @@
           "condizione": "Per lavori specialistici l’utensile multiuso vale come strumento Improvvisato (−2 VA) solo se concretamente adeguato.",
           "fonte": "Equipaggiamento §2.5"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "tipo": "altro",
@@ -389,7 +418,10 @@
       "paragrafo": "Armamenti §7.25.1; Equipaggiamento §10.13.1; Magia §28.3",
       "peso": 0.3,
       "effetto_breve": "Cilindro di cuoio, 30 × 6 cm: chiuso e integro scherma qualunque contenuto interamente riposto (Corruzione 1). SnT 0, nessun costo in PM.",
-      "_nota": "Cuoio semplice marrone scuro, cilindro lungo 30 cm e di 6 cm di diametro, con cappuccio a linguetta e passante per la cintura; imbottitura per impugnatura e condensatore (l’alloggiamento è pensato per la CyberArma disattivata, ma la schermatura vale per qualsiasi contenuto: A.163). Non è indistruttibile: cuoio e legno seguono le normali regole di Integrità. Qualità, PI, PS Integrità, costo e Reperibilità restano da definire (§10.13)."
+      "_nota": "Cuoio semplice marrone scuro, cilindro lungo 30 cm e di 6 cm di diametro, con cappuccio a linguetta e passante per la cintura; imbottitura per impugnatura e condensatore (l’alloggiamento è pensato per la CyberArma disattivata, ma la schermatura vale per qualsiasi contenuto: A.163). Non è indistruttibile: cuoio e legno seguono le normali regole di Integrità. Qualità, PI, PS Integrità, costo e Reperibilità restano da definire (§10.13).",
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": "cintura"
     },
     {
       "tipo": "altro",
@@ -411,7 +443,9 @@
       "paragrafo": "Equipaggiamento §10.13.2; Magia §28.3",
       "peso": 2,
       "effetto_breve": "Zaino di cuoio, 60 × 40 × 25 cm: chiuso e integro scherma qualunque contenuto interamente riposto (Corruzione 1).",
-      "_nota": "Cuoio marrone scuro, due spallacci regolabili e maniglia superiore, apertura a cordoncino con patta e due fibbie; fodera imbottita e cinghie interne (l’alloggiamento è pensato per un’armatura ripiegata, ma la schermatura vale per qualsiasi contenuto che entri interamente e permetta la chiusura completa: A.163). Qualità, PI, PS Integrità, costo e Reperibilità restano da definire (§10.13)."
+      "_nota": "Cuoio marrone scuro, due spallacci regolabili e maniglia superiore, apertura a cordoncino con patta e due fibbie; fodera imbottita e cinghie interne (l’alloggiamento è pensato per un’armatura ripiegata, ma la schermatura vale per qualsiasi contenuto che entri interamente e permetta la chiusura completa: A.163). Qualità, PI, PS Integrità, costo e Reperibilità restano da definire (§10.13).",
+      "ing": 4,
+      "taglia": "Grande"
     },
     {
       "tipo": "altro",
@@ -433,7 +467,10 @@
       "paragrafo": "Equipaggiamento §10.13.3; Magia §28.3",
       "peso": 0.4,
       "effetto_breve": "Cofanetto di legno, 20 × 14 × 8 cm, due alloggiamenti: chiuso e integro scherma qualunque contenuto interamente riposto (Corruzione 1 ciascuno).",
-      "_nota": "Legno scuro opaco con coperchio incernierato e fermaglio metallico, rivestimento interno in cuoio con due alloggiamenti imbottiti (pensati per anello e amuleto, ma la schermatura vale per qualsiasi contenuto: A.163); scherma contemporaneamente entrambi gli alloggiamenti. Qualità, PI, PS Integrità, costo e Reperibilità restano da definire (§10.13)."
+      "_nota": "Legno scuro opaco con coperchio incernierato e fermaglio metallico, rivestimento interno in cuoio con due alloggiamenti imbottiti (pensati per anello e amuleto, ma la schermatura vale per qualsiasi contenuto: A.163); scherma contemporaneamente entrambi gli alloggiamenti. Qualità, PI, PS Integrità, costo e Reperibilità restano da definire (§10.13).",
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     }
   ]
 }

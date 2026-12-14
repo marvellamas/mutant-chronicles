@@ -47,7 +47,10 @@
         "sintonizzabile": false,
         "proprieta_attive": false,
         "grado": "I"
-      }
+      },
+      "ing": 2,
+      "taglia": "Piccola",
+      "aggancio": "fodero"
     },
     {
       "id": "spada-lunare-d-osso",
@@ -91,7 +94,10 @@
         "sintonizzabile": false,
         "proprieta_attive": false,
         "grado": "I"
-      }
+      },
+      "ing": 6,
+      "taglia": "Grande",
+      "aggancio": "fodero"
     },
     {
       "id": "spada-dei-tre-riflessi",
@@ -184,7 +190,10 @@
           }
         ],
         "note": "Plasma ed Elettricità non aggiungono altri dadi oltre al +1d4. Una sola PS per bersaglio e attacco; contromisure, cumuli e durate del Giocatore §5.24. Si aggiungono i normali modificatori personali."
-      }
+      },
+      "ing": 6,
+      "taglia": "Grande",
+      "aggancio": "fodero"
     },
     {
       "id": "collana-di-papiro-dei-mutanti",
@@ -238,7 +247,10 @@
           "condizione": "Verde +1 alla PS Magia",
           "fonte": "Magia 1.20 §26.8 e Equipaggiamento 0.42 §10.14 (scheggia Verde)"
         }
-      ]
+      ],
+      "ing": 1,
+      "taglia": "Piccola",
+      "aggancio": false
     },
     {
       "id": "balestra-d-osso",
@@ -290,7 +302,10 @@
         "testo": "I Mutanti le costruiscono per necessità e uso personale, non per venderle. Hanno un valore elevato e difficilmente ne cederebbero più di 3–4 al gruppo; le 3–4 valgono solo per le balestre e non sono una quota garantita né un limite assoluto (A.290). Valore 700 crediti: normalmente tramite baratto con i Mutanti.",
         "disponibilita_campagna": 16,
         "disponibilita_nota": "Esistenti nella campagna al 19/11/2026: la disponibilità di oggi, non un limite alla produzione futura e non una scorta dell’app."
-      }
+      },
+      "ing": 8,
+      "taglia": "Grande",
+      "aggancio": "cinghia"
     },
     {
       "id": "quadrelli-lunari-d-osso",
@@ -340,7 +355,13 @@
         "valore_non_e_prezzo": true,
         "disponibilita_campagna": 30,
         "disponibilita_nota": "Esistenti nella campagna al 19/11/2026 e solo lo sciamano dei Mutanti sa costruirli: la disponibilità di oggi, non un limite alla produzione futura e non una scorta dell’app."
-      }
+      },
+      "ing_gruppo": {
+        "ing": 1,
+        "pezzi": 5,
+        "famiglia": "quadrelli lunari d’osso"
+      },
+      "taglia": "Media"
     },
     {
       "id": "pietra-di-luna-5-pm",
@@ -385,7 +406,9 @@
         "proprieta_attive": true,
         "grado": "I"
       },
-      "_nota_a291": "A.291 (Davide, 19/11/2026): tre voci distinte (5, 10 e 15 PM); alla sintonizzazione si registra il colore scelto (voce.pietra.colore); la scheda mostra il promemoria dei 7 giorni; la scadenza la conferma il Direttore e l’app non la applica da sola (src/pietre-di-luna.js). Il manuale non dà prezzo né peso: «da definire», nessun numero inventato. L’artefatto qui sotto è quello della pietra col colore di SnT più bassa; il colore scelto lo sostituisce (infoPietra)."
+      "_nota_a291": "A.291 (Davide, 19/11/2026): tre voci distinte (5, 10 e 15 PM); alla sintonizzazione si registra il colore scelto (voce.pietra.colore); la scheda mostra il promemoria dei 7 giorni; la scadenza la conferma il Direttore e l’app non la applica da sola (src/pietre-di-luna.js). Il manuale non dà prezzo né peso: «da definire», nessun numero inventato. L’artefatto qui sotto è quello della pietra col colore di SnT più bassa; il colore scelto lo sostituisce (infoPietra).",
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "pietra-di-luna-10-pm",
@@ -430,7 +453,9 @@
         "proprieta_attive": true,
         "grado": "II"
       },
-      "_nota_a291": "A.291 (Davide, 19/11/2026): tre voci distinte (5, 10 e 15 PM); alla sintonizzazione si registra il colore scelto (voce.pietra.colore); la scheda mostra il promemoria dei 7 giorni; la scadenza la conferma il Direttore e l’app non la applica da sola (src/pietre-di-luna.js). Il manuale non dà prezzo né peso: «da definire», nessun numero inventato. L’artefatto qui sotto è quello della pietra col colore di SnT più bassa; il colore scelto lo sostituisce (infoPietra)."
+      "_nota_a291": "A.291 (Davide, 19/11/2026): tre voci distinte (5, 10 e 15 PM); alla sintonizzazione si registra il colore scelto (voce.pietra.colore); la scheda mostra il promemoria dei 7 giorni; la scadenza la conferma il Direttore e l’app non la applica da sola (src/pietre-di-luna.js). Il manuale non dà prezzo né peso: «da definire», nessun numero inventato. L’artefatto qui sotto è quello della pietra col colore di SnT più bassa; il colore scelto lo sostituisce (infoPietra).",
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "pietra-di-luna-15-pm",
@@ -475,7 +500,9 @@
         "proprieta_attive": true,
         "grado": "III"
       },
-      "_nota_a291": "A.291 (Davide, 19/11/2026): tre voci distinte (5, 10 e 15 PM); alla sintonizzazione si registra il colore scelto (voce.pietra.colore); la scheda mostra il promemoria dei 7 giorni; la scadenza la conferma il Direttore e l’app non la applica da sola (src/pietre-di-luna.js). Il manuale non dà prezzo né peso: «da definire», nessun numero inventato. L’artefatto qui sotto è quello della pietra col colore di SnT più bassa; il colore scelto lo sostituisce (infoPietra)."
+      "_nota_a291": "A.291 (Davide, 19/11/2026): tre voci distinte (5, 10 e 15 PM); alla sintonizzazione si registra il colore scelto (voce.pietra.colore); la scheda mostra il promemoria dei 7 giorni; la scadenza la conferma il Direttore e l’app non la applica da sola (src/pietre-di-luna.js). Il manuale non dà prezzo né peso: «da definire», nessun numero inventato. L’artefatto qui sotto è quello della pietra col colore di SnT più bassa; il colore scelto lo sostituisce (infoPietra).",
+      "ing": 1,
+      "taglia": "Piccola"
     }
   ],
   "disponibilita_campagna": {

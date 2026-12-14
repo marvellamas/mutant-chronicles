@@ -397,3 +397,4 @@ Davide ha risposto a Marcello **per mail**, non nel Doc né nell'E&L: il testo i
 | Colt Hammershot ed Equalizer (E&L del 05/12) e ricognizione di Giocatore 0.70, Armamenti 0.95, Equipaggiamento 0.46; domande A.333–A.335 nel pacchetto | 08/12 | 280 |
 | Ingombri, lotto 1 di 5: dati di armi, accessori e protezioni (l’app non li usa ancora); domande A.336–A.338 nel pacchetto | 13/12 | 281 |
 | Ingombri, lotto 2 di 5: munizioni, caricatori, granate, razzi, rinforzi, CyberArmi, dotazione ASA; domanda A.339 nel pacchetto | 14/12 | 282 |
+| Veicoli 0.26 recepita nel testo (nessun dato cambiato) e ingombri, lotto 3 di 5: Equipaggiamento 0.46, corredi e robot, «a gruppi»; domande A.340–A.342 nel pacchetto | 14/12 | 284 |

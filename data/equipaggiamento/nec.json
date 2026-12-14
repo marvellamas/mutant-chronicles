@@ -26,7 +26,9 @@
         "capacita_cariche": 1
       },
       "ricarica_costo": 10,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "nec-blu-1",
@@ -51,7 +53,9 @@
         "capacita_cariche": 1
       },
       "ricarica_costo": 10,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "verde-compatto",
@@ -82,7 +86,9 @@
         }
       },
       "ricarica_costo": 10,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "nec-rosso-3",
@@ -107,7 +113,9 @@
         "capacita_cariche": 3
       },
       "ricarica_costo": 30,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "nec-blu-3",
@@ -132,7 +140,9 @@
         "capacita_cariche": 3
       },
       "ricarica_costo": 30,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "verde-standard",
@@ -163,7 +173,9 @@
         }
       },
       "ricarica_costo": 30,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "rosso-standard",
@@ -194,7 +206,9 @@
         }
       },
       "ricarica_costo": 50,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "blu-standard",
@@ -224,7 +238,9 @@
         }
       },
       "ricarica_costo": 50,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "nec-verde-5",
@@ -249,7 +265,9 @@
         "capacita_cariche": 5
       },
       "ricarica_costo": 50,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "nec-rosso-10",
@@ -274,7 +292,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "nec-blu-10",
@@ -299,7 +319,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "nec-verde-10",
@@ -324,7 +346,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "pacco-20-rosso",
@@ -349,7 +373,9 @@
         "capacita_cariche": 20
       },
       "ricarica_costo": 200,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "pacco-20-blu",
@@ -374,7 +400,9 @@
         "capacita_cariche": 20
       },
       "ricarica_costo": 200,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "pacco-20-verde",
@@ -399,7 +427,9 @@
         "capacita_cariche": 20
       },
       "ricarica_costo": 200,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 2,
+      "taglia": "Piccola"
     },
     {
       "id": "pacco-30-rosso",
@@ -424,7 +454,9 @@
         "capacita_cariche": 30
       },
       "ricarica_costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "pacco-30-blu",
@@ -449,7 +481,9 @@
         "capacita_cariche": 30
       },
       "ricarica_costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "pacco-30-verde",
@@ -474,7 +508,9 @@
         "capacita_cariche": 30
       },
       "ricarica_costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "cec-rosso",
@@ -499,7 +535,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "cec-blu",
@@ -524,7 +562,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "cec-verde",
@@ -549,7 +589,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 100,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "mec-rosso",
@@ -574,7 +616,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 64,
+      "taglia": "Ingombrante"
     },
     {
       "id": "mec-blu",
@@ -599,7 +643,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 64,
+      "taglia": "Ingombrante"
     },
     {
       "id": "mec-verde",
@@ -624,7 +670,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 300,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 64,
+      "taglia": "Ingombrante"
     },
     {
       "id": "bec-rosso",
@@ -649,7 +697,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 500,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 256,
+      "taglia": "Ingombrante"
     },
     {
       "id": "bec-blu",
@@ -674,7 +724,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 500,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 256,
+      "taglia": "Ingombrante"
     },
     {
       "id": "bec-verde",
@@ -699,7 +751,9 @@
         "capacita_cariche": 10
       },
       "ricarica_costo": 500,
-      "proprieta": []
+      "proprieta": [],
+      "ing": 256,
+      "taglia": "Ingombrante"
     },
     {
       "id": "trasformatore-portatile-monocromatico",
@@ -725,7 +779,9 @@
         "impianto": "portatile",
         "prelievo_ue": 10
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 3,
+      "taglia": "Media"
     },
     {
       "id": "trasformatore-portatile-multicromatico",
@@ -751,7 +807,9 @@
         "impianto": "portatile",
         "prelievo_ue": 10
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "stazione-industriale-multicromatica",
@@ -777,7 +835,9 @@
         "impianto": "industriale",
         "prelievo_ue": 10
       },
-      "proprieta": []
+      "proprieta": [],
+      "ing": 32,
+      "taglia": "Ingombrante"
     }
   ]
 }

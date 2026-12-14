@@ -227,7 +227,10 @@
           "condizione": "+2 VA a Tecnologia per preparare, collocare o disinnescare esplosivi compatibili.",
           "fonte": "Armamenti §7.12"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "kit-trauma-dell-alleanza",
@@ -265,7 +268,10 @@
           "condizione": "Concede +2 VA a Medicina e comprende cinque applicazioni; costo 3.000, ricarica da cinque applicazioni 300.",
           "fonte": "Armamenti §7.12"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-da-ricognizione-rangers",
@@ -299,7 +305,10 @@
           "condizione": "Concede +2 VA a Percezione per osservazioni visive effettuate attraverso le ottiche: individuare postazioni, esaminare passaggi o distinguere movimenti lontani.",
           "fonte": "Armamenti §7.13.7"
         }
-      ]
+      ],
+      "ing": 5,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-di-sopravvivenza-ambientale-capitol",
@@ -333,7 +342,10 @@
           "condizione": "Concede +2 VA a Sopravvivenza nell’ambiente scelto per orientarsi con strumenti e riferimenti disponibili, reperire e raccogliere risorse utilizzabili, individuare un luogo adatto e allestire un riparo.",
           "fonte": "Armamenti §7.13.7"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-da-assalto-verticale-capitol",
@@ -368,7 +380,10 @@
           "condizione": "Concede +2 VA ad Atletica per arrampicarsi o calarsi utilizzando effettivamente il corredo.",
           "fonte": "Armamenti §7.13.7"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-per-operazioni-subacquee",
@@ -411,7 +426,10 @@
           "condizione": "Concede +2 VA ad Atletica nelle Prove di Nuoto quando si utilizzano le pinne e +2 VA a Sopravvivenza per orientarsi sott’acqua utilizzando bussola, riferimenti e sagola.",
           "fonte": "Armamenti §7.13.7"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "corredo-di-manutenzione-da-campo",
@@ -451,7 +469,10 @@
         "nec": "nec:verde-standard",
         "ordinaria": true,
         "paragrafo": "§5.4.3"
-      }
+      },
+      "ing": 8,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "valigetta-investigativa-capitol",
@@ -497,7 +518,10 @@
         "nec": "nec:verde-standard",
         "ordinaria": true,
         "paragrafo": "§5.4.3"
-      }
+      },
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-d-intrusione-capitol",
@@ -530,7 +554,10 @@
           "condizione": "+2 VA a Tecnologia per intervenire su serrature, allarmi e sistemi di accesso raggiungibili e compatibili.",
           "fonte": "Armamenti §7.13.8"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "kit-di-controsorveglianza-capitol",
@@ -563,7 +590,10 @@
           "condizione": "+2 VA a Tecnologia per cercare dispositivi di sorveglianza o manomissioni durante un’ispezione fisica di locali e apparecchi accessibili.",
           "fonte": "Armamenti §7.13.8"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-da-artificiere-capitol",
@@ -596,7 +626,10 @@
           "condizione": "+2 VA a Tecnologia per preparare, collocare o disinnescare esplosivi compatibili.",
           "fonte": "Armamenti §7.13.8"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "kit-trauma-capitol",
@@ -634,7 +667,10 @@
           "condizione": "Concede +2 VA a Medicina e comprende cinque applicazioni; costo 3.000, ricarica da cinque applicazioni 300.",
           "fonte": "Armamenti §7.13.8"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "valigetta-investigativa-isc",
@@ -675,7 +711,10 @@
           "condizione": "Concede +2 VA a Percezione per esaminare tali tracce mediante gli strumenti e a Scienza per analisi preliminari eseguibili con la dotazione portatile.",
           "fonte": "Armamenti §7.14.8"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-d-intrusione-isc",
@@ -708,7 +747,10 @@
           "condizione": "Concede +2 VA a Tecnologia per intervenire su serrature elettroniche, allarmi e sistemi di accesso raggiungibili e compatibili.",
           "fonte": "Armamenti §7.14.8"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "kit-di-controsorveglianza-isc",
@@ -741,7 +783,10 @@
           "condizione": "Concede +2 VA a Tecnologia per cercare dispositivi di sorveglianza o manomissioni durante un’ispezione fisica di locali e apparecchi accessibili.",
           "fonte": "Armamenti §7.14.8"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-da-artificiere-imperial",
@@ -774,7 +819,10 @@
           "condizione": "Concede +2 VA a Tecnologia per preparare, collocare o disinnescare esplosivi compatibili.",
           "fonte": "Armamenti §7.14.8"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-da-ricognizione-imperial",
@@ -806,7 +854,10 @@
           "condizione": "Concede +2 VA a Percezione per osservazioni effettuate attraverso le ottiche, con visuale e illuminazione sufficienti.",
           "fonte": "Armamenti §7.14.8"
         }
-      ]
+      ],
+      "ing": 5,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-di-sopravvivenza-ambientale-imperial",
@@ -838,7 +889,10 @@
           "condizione": "Concede +2 VA a Sopravvivenza nell’ambiente scelto per orientarsi con i riferimenti disponibili, reperire risorse utilizzabili e predisporre un riparo.",
           "fonte": "Armamenti §7.14.8"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-da-assalto-verticale-imperial",
@@ -871,7 +925,10 @@
           "condizione": "Concede +2 VA ad Atletica per arrampicarsi o calarsi utilizzando effettivamente il corredo.",
           "fonte": "Armamenti §7.14.8"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-di-manutenzione-imperial",
@@ -904,7 +961,10 @@
           "condizione": "Concede +2 VA a Tecnologia per diagnosi, manutenzione e riparazioni eseguibili sul campo.",
           "fonte": "Armamenti §7.14.8"
         }
-      ]
+      ],
+      "ing": 8,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "kit-trauma-imperial",
@@ -942,7 +1002,10 @@
           "condizione": "Concede +2 VA a Medicina e comprende cinque applicazioni; costo 3.000, ricarica da cinque applicazioni 300.",
           "fonte": "Armamenti §7.14.8"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "investigazione-mishima",
@@ -983,7 +1046,10 @@
           "condizione": "+2 VA a Percezione per esaminare tracce materiali attraverso gli strumenti e a Scienza per analisi preliminari realizzabili con una dotazione portatile.",
           "fonte": "Armamenti §7.16.5"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "intrusione-mishima",
@@ -1016,7 +1082,10 @@
           "condizione": "+2 VA a Tecnologia per intervenire su serrature elettroniche, allarmi e sistemi di accesso materialmente raggiungibili e compatibili.",
           "fonte": "Armamenti §7.16.5"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "controsorveglianza-mishima",
@@ -1049,7 +1118,10 @@
           "condizione": "+2 VA a Tecnologia per cercare dispositivi di sorveglianza o manomissioni durante un’ispezione fisica di locali e apparecchi accessibili.",
           "fonte": "Armamenti §7.16.5"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "ricognizione-mishima",
@@ -1081,7 +1153,10 @@
           "condizione": "+2 VA a Percezione per osservazioni attraverso le ottiche, con visuale e luce sufficienti; nessuna visione notturna o bonus all’ascolto.",
           "fonte": "Armamenti §7.16.5"
         }
-      ]
+      ],
+      "ing": 5,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "sopravvivenza-ambientale-mishima",
@@ -1113,7 +1188,10 @@
           "condizione": "+2 VA a Sopravvivenza per orientarsi con riferimenti disponibili, reperire risorse e preparare ripari nell’ambiente scelto.",
           "fonte": "Armamenti §7.16.5"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "assalto-verticale-mishima",
@@ -1146,7 +1224,10 @@
           "condizione": "+2 VA ad Atletica per arrampicarsi o calarsi usando il corredo.",
           "fonte": "Armamenti §7.16.5"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "artificiere-mishima",
@@ -1179,7 +1260,10 @@
           "condizione": "+2 VA a Tecnologia per preparare, collocare o disinnescare esplosivi compatibili.",
           "fonte": "Armamenti §7.16.5"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "manutenzione-mishima",
@@ -1212,7 +1296,10 @@
           "condizione": "+2 VA a Tecnologia per diagnosi, manutenzione e riparazioni sul campo di armi, armature, propulsori ed esoscheletri compatibili.",
           "fonte": "Armamenti §7.16.5"
         }
-      ]
+      ],
+      "ing": 8,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "kit-trauma-mishima",
@@ -1250,7 +1337,10 @@
           "condizione": "È il Kit di pronto soccorso Professionale del §7.19: +2 VA a Medicina, cinque applicazioni comprese, ricarica da cinque applicazioni 300.",
           "fonte": "Armamenti §7.16.5"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "investigazione-fratellanza",
@@ -1291,7 +1381,10 @@
           "condizione": "+2 VA a Percezione per esaminare tracce materiali attraverso gli strumenti e a Scienza per analisi preliminari realizzabili con una dotazione portatile.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "intrusione-fratellanza",
@@ -1324,7 +1417,10 @@
           "condizione": "+2 VA a Tecnologia per intervenire su serrature elettroniche, allarmi e sistemi di accesso materialmente raggiungibili e compatibili.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "controsorveglianza-fratellanza",
@@ -1357,7 +1453,10 @@
           "condizione": "+2 VA a Tecnologia per cercare dispositivi di sorveglianza o manomissioni durante un’ispezione fisica di locali e apparecchi accessibili.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "ricognizione-fratellanza",
@@ -1389,7 +1488,10 @@
           "condizione": "+2 VA a Percezione per osservazioni attraverso le ottiche, con visuale e luce sufficienti; nessuna visione notturna o bonus all’ascolto.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 5,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "sopravvivenza-ambientale-fratellanza",
@@ -1421,7 +1523,10 @@
           "condizione": "+2 VA a Sopravvivenza per orientarsi con riferimenti disponibili, reperire risorse e preparare ripari nell’ambiente scelto.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "assalto-verticale-fratellanza",
@@ -1454,7 +1559,10 @@
           "condizione": "+2 VA ad Atletica per arrampicarsi o calarsi usando il corredo.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "artificiere-fratellanza",
@@ -1487,7 +1595,10 @@
           "condizione": "+2 VA a Tecnologia per preparare, collocare o disinnescare esplosivi compatibili.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "manutenzione-fratellanza",
@@ -1520,7 +1631,10 @@
           "condizione": "+2 VA a Tecnologia per diagnosi, manutenzione e riparazioni sul campo di armi, armature, propulsori ed esoscheletri compatibili.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 8,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "kit-trauma-fratellanza",
@@ -1558,7 +1672,10 @@
           "condizione": "È il Kit di pronto soccorso Professionale del §7.19: +2 VA a Medicina, cinque applicazioni comprese, ricarica da cinque applicazioni 300.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "consultazione-occultistica",
@@ -1591,7 +1708,10 @@
           "condizione": "+2 VA a Occultismo per consultare e confrontare testi, simboli e pratiche documentate, disponendo del tempo e delle condizioni per la consultazione.",
           "fonte": "Armamenti §7.17.6"
         }
-      ]
+      ],
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "propulsore-d-assalto-banshee",
@@ -1670,7 +1790,9 @@
         "usi": 20,
         "unita_usi": "cariche (Round di volo o sospensione)",
         "paragrafo": "§7.13.4; Equipaggiamento §5.4.8"
-      }
+      },
+      "ing": 12,
+      "taglia": "Grande"
     },
     {
       "id": "paracadute-di-emergenza-capitol",
@@ -1719,7 +1841,9 @@
           ]
         }
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "paracadute-tattico-airborne",
@@ -1768,7 +1892,9 @@
           ]
         }
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 6,
+      "taglia": "Grande"
     },
     {
       "id": "jet-chute-pile-driver",
@@ -1815,7 +1941,9 @@
         "usi": 1,
         "unita_usi": "cariche (discese)",
         "paragrafo": "§7.14.4; Equipaggiamento §5.4.8"
-      }
+      },
+      "ing": 8,
+      "taglia": "Grande"
     },
     {
       "id": "ape-capitol",
@@ -1882,7 +2010,10 @@
           "condizione": "Schivare usa Pilotare −1 VA.",
           "fonte": "Armamenti §7.13.6"
         }
-      ]
+      ],
+      "ing": 20,
+      "taglia": "Ingombrante",
+      "aggancio": false
     },
     {
       "id": "iron-mastiff",
@@ -1982,7 +2113,9 @@
         "usi": 10,
         "unita_usi": "cariche (impieghi fino a un’ora)",
         "paragrafo": "§7.20.5; Equipaggiamento §5.4.8"
-      }
+      },
+      "ing": 16,
+      "taglia": "Ingombrante"
     },
     {
       "id": "howler",
@@ -2073,7 +2206,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "ing": 4,
+      "taglia": "Media"
     },
     {
       "id": "rainy-dayer",
@@ -2158,7 +2293,10 @@
           ]
         }
       ],
-      "proprieta": []
+      "proprieta": [],
+      "ing": 8,
+      "taglia": "Grande",
+      "aggancio": "cinghia"
     },
     {
       "id": "granata-fumogena",
@@ -2285,7 +2423,9 @@
         "quantita": 5,
         "costo": 600
       },
-      "fonte_munizione": "Armamenti §7.20.3 (Granate; Compatibilità del formato standard), §7.14.7; correzione di Davide del 02/10/2026; lotto tools/lotti/lotto_granate_0210.mjs"
+      "fonte_munizione": "Armamenti §7.20.3 (Granate; Compatibilità del formato standard), §7.14.7; correzione di Davide del 02/10/2026; lotto tools/lotti/lotto_granate_0210.mjs",
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "granata-elettroshock",
@@ -2421,7 +2561,9 @@
         "quantita": 5,
         "costo": 1000
       },
-      "fonte_munizione": "Armamenti §7.20.3 (Granate; Compatibilità del formato standard), §7.14.7; correzione di Davide del 02/10/2026; lotto tools/lotti/lotto_granate_0210.mjs"
+      "fonte_munizione": "Armamenti §7.20.3 (Granate; Compatibilità del formato standard), §7.14.7; correzione di Davide del 02/10/2026; lotto tools/lotti/lotto_granate_0210.mjs",
+      "ing": 1,
+      "taglia": "Piccola"
     },
     {
       "id": "ias3100-generatore-blink",
@@ -2488,7 +2630,10 @@
           "condizione": "SIN 2 concede +2 VA alle Prove di Pilotare del dispositivo, compensando la penalità di Power Blink; non aumenta il Blink ordinario, che è automatico.",
           "fonte": "Armamenti §7.15.4; Equipaggiamento §7.3"
         }
-      ]
+      ],
+      "ing": 8,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "ias3200-imbracatura-antigravita",
@@ -2536,7 +2681,10 @@
           "condizione": "Pilotare sostituisce Atletica: automatico al Passo in condizioni ordinarie, −2 VA in Corsa, −4 VA in Scatto.",
           "fonte": "Armamenti §7.15.4"
         }
-      ]
+      ],
+      "ing": 12,
+      "taglia": "Grande",
+      "aggancio": false
     },
     {
       "id": "ias3300-mirrorshard",
@@ -2572,7 +2720,10 @@
         "unita_usi": "minuti",
         "paragrafo": "§7.15.4",
         "descrizione": "Pacco da due NEC Blu 10 in successione: 20 cariche, un solo contatore, 300 g; ricambio carico 800 cr (il Pacco Blu 20 cariche del catalogo). Ricarica 10 cr per carica, 200 cr da vuoto: venti ore con trasformatore personale o tre ore e venti minuti con stazione industriale. Sostituzione 1 AzP a dispositivo spento (Armamenti 0.74, §7.15.4)."
-      }
+      },
+      "ing": 3,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "ias3400-disturbatore-metafisico",
@@ -2599,7 +2750,10 @@
         "unita_usi": "Round",
         "paragrafo": "§7.15.4",
         "descrizione": "Pacco da due NEC Blu 10 in successione: 20 cariche, un solo contatore, 300 g; ricambio carico 800 cr (il Pacco Blu 20 cariche del catalogo). Ricarica 10 cr per carica, 200 cr da vuoto: venti ore con trasformatore personale o tre ore e venti minuti con stazione industriale. Sostituzione 1 AzP a dispositivo spento (Armamenti 0.74, §7.15.4)."
-      }
+      },
+      "ing": 6,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "smorzatore-acustico-silent",
@@ -2626,7 +2780,10 @@
         "unita_usi": "minuti",
         "paragrafo": "§7.15.4",
         "descrizione": "Pacco da due NEC Blu 10 in successione: 20 cariche, un solo contatore, 300 g; ricambio carico 800 cr (il Pacco Blu 20 cariche del catalogo). Ricarica 10 cr per carica, 200 cr da vuoto: venti ore con trasformatore personale o tre ore e venti minuti con stazione industriale. Sostituzione 1 AzP a dispositivo spento (Armamenti 0.74, §7.15.4)."
-      }
+      },
+      "ing": 2,
+      "taglia": "Media",
+      "aggancio": false
     },
     {
       "id": "corredo-di-assistenza-dr-diana",
@@ -2667,7 +2824,10 @@
           "condizione": "Corredo Professionale: +2 VA a Medicina per pronto soccorso e trattamenti traumatici portatili, oppure +2 VA a Tecnologia per diagnosi e riparazione cibernetica.",
           "fonte": "Armamenti §7.15.5"
         }
-      ]
+      ],
+      "ing": 5,
+      "taglia": "Media",
+      "aggancio": false
     }
   ]
 }
