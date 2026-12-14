@@ -3,7 +3,7 @@
  "_protocollo": "docs/manuali-drive.md e la sezione «Protocollo dei manuali» di CLAUDE.md",
  "cartella_lavoro": "1p4jh2tKIN9kRimD4ifzth_YjWUZTH6-6",
  "cartella_archivio": "1tVAzASERKxCEZPCrAf-LFHiYLqhey9Rc",
- "controllato": "2026-12-08",
+ "controllato": "2026-12-14",
  "manuali": [
   {
    "id": "giocatore",
@@ -102,15 +102,15 @@
    "nome": "Manuale dei Veicoli",
    "drive": "1lo_c3KLK7kntJwv195v5aD2ieuMfRuaThsDhPJCX3T4",
    "formato": "doc",
-   "versione": "0.25",
-   "testo": "veicoli-0.25.md",
-   "modificato": "2026-11-28T11:46:06Z",
+   "versione": "0.26",
+   "testo": "veicoli-0.26.md",
+   "modificato": "2026-12-14T00:35:23Z",
    "recepita": {
-    "versione": "0.25",
-    "quando": "2026-12-04",
-    "lotto": 276,
-    "cosa": "Recepita insieme al primo gruppo dei mezzi dei capitoli 16–18 (A.304). Dalla 0.24 cambiano due cose (lotto 260): i 120° del FIAT LUX diventano 180° frontali (A.302 chiusa) e «Rapida» diventa «Veloce». Riscaricata oggi: stessa impronta.",
-    "documento": "docs/diff-lotto276-2026-12-04.md",
+    "versione": "0.26",
+    "quando": "2026-12-14",
+    "lotto": 284,
+    "cosa": "Confrontata riga per riga e in ordine con la 0.25: 36 modifiche, tutte nel §18.8 e nelle schede che richiama (masse delle navi, prezzi e reperibilità, MAN, Qualità, supporto del monocaccia, valore stimato di FIAT LUX e Neverlost). Nessun dato applicato: quelle sui mezzi del catalogo toccano il FIAT LUX e le Neverlost dei sette (docs/diff-veicoli-0-25-0-26.md).",
+    "documento": "docs/diff-veicoli-0-25-0-26.md",
     "forma": "testo semplice (text/plain): nel testo non ci sono le immagini, il grassetto né i livelli dei titoli; un titolo si riconosce dalla sua numerazione",
     "capitoli": {
      "dentro": "capitoli 1–13, §16.1 e i §§16.3, 16.5, 16.6 (Vigilant T4, Carrier T6, Carrier T8).",
@@ -125,7 +125,7 @@
     "perché": "Il Doc ha una sola revisione (list_file_revisions ne torna una, e il connettore non sa scaricare una revisione: «Attempting to download a file at a given revision is not yet supported»), quindi le edizioni intermedie non sono recuperabili. Quello che contenevano lo dice il manuale stesso nei suoi registri delle modifiche: la **0.20** ha aggiunto il capitolo 16 con le dodici categorie d’impiego e i profili dei mezzi terrestri militari, ha uniformato il modello corrente in «Scout T4» e ne ha aggiornato l’armamento standard col Mitragliatore Leggero Punisher; la **0.22** aveva già il capitolo 17, e la 0.23 del 20/11 ha aggiunto il capitolo 18 (Pursuit T4 e allestimento SIA, dotazione di squadra, prezzi 218.000 e 258.000 cr) e sostituito la tavola del FIAT LUX con la livrea antracite. È una ricostruzione dichiarata, letta nei §18.5 e nei registri che li precedono, non una nostra ipotesi: fra la 0.21 e la 0.23 resta una versione che non abbiamo mai letto."
    },
    "confronto": "non alla cieca, ma non dal Doc: il Manuale dei Veicoli porta dentro di sé un «Registro delle modifiche» per ogni versione (§18.5 per la 0.22 → 0.23, e i precedenti per la 0.19 → 0.20 e la 0.20 → 0.21), quindi si sa che cosa è cambiato anche senza la riga in sezione 7. Resta fuori la 0.22, il cui registro non è nel testo corrente (vedi versioni_mai_viste).",
-   "nota": "Lotto 276: recepita la 0.25. data/veicoli.json resta dichiarato alla 0.19 per i profili di prima; i tre mezzi nuovi dichiarano fonte_edizione 0.25."
+   "nota": "Lotto 284: recepito il testo della 0.26. data/veicoli.json resta dichiarato alla 0.19 (profili di prima) e i quattro mezzi nuovi alla 0.25; non applicati: valore stimato, reperibilità e masse di FIAT LUX e Neverlost (mezzi registrati dei sette), e i mezzi del §18.8 che il catalogo non ha."
   },
   {
    "id": "mostri",
@@ -476,7 +476,8 @@
   "magia-1.17.md": "l’edizione da cui vengono le etichette «Magia 1.17 §…» di tre voci del catalogo degli Artefatti (lotto 195: Anello §25.4, Consumabili §27, configurazione di Dimitri); la 1.19 ha le stesse pagine, parola per parola (lotto 211)",
   "equipaggiamento-0.41.md": "l’edizione da cui viene il blocco `prezzi_artefatti` di `regole.json` (lotto 195, etichetta «Equipaggiamento 0.41»); la 0.42 ha le stesse pagine (lotto 212)",
   "veicoli-0.10.md": "l’edizione da cui vengono i dati di `data/veicoli.json` prima del lotto 213 (rete del lettore `tools/importa-veicoli.mjs`: la 0.10 e la 0.19 hanno gli stessi numeri di scheda)",
-  "armamenti-0.90.md": "la rete all’indietro del lettore degli scudi (lotto 255): «node tools/importa-scudi.mjs --edizione=0.90» rilegge il §7.4 dell’edizione da cui venivano i valori di prima e deve trovare le differenze inverse (MOV −1 → 0, −2 → −1). Senza il testo, la rete non c’è."
+  "armamenti-0.90.md": "la rete all’indietro del lettore degli scudi (lotto 255): «node tools/importa-scudi.mjs --edizione=0.90» rilegge il §7.4 dell’edizione da cui venivano i valori di prima e deve trovare le differenze inverse (MOV −1 → 0, −2 → −1). Senza il testo, la rete non c’è.",
+  "veicoli-0.25.md": "l’edizione da cui vengono i quattro mezzi dei capitoli 16–18 in data/veicoli.json (`fonte_edizione`: Vigilant T4, Carrier T6, Carrier T8, Pursuit T4); la 0.26 non ne cambia un valore (lotto 284)"
  },
  "_testi_archiviati": "Lotto 191: le edizioni superate che nessun dato e nessuno strumento cita più, spostate in `docs/manuali-txt/archivio/` e non cancellate. Un archiviato non è un doppione (regola 5 del protocollo, applicata qui alla cartella del repo come su Drive).",
  "testi_archiviati": [
