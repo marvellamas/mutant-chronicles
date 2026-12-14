@@ -113,7 +113,7 @@ La nota della Colt Hammershot nei dati parlava ancora di un tamburo da sei colpi
 
 **Che cosa tocca:** `data/equipaggiamento/*.json`, `data/regole.json`, `data/dotazioni.json`, `src/equipaggiamento.js`, un modulo puro nuovo (`src/ingombri.js`), la tab Inventario, il foglio 4 della stampa. Il server no.
 
-**Stima: 5 lotti piccoli.** 1) **fatto (lotto 281, 13/12/2026)** lettore e dati di armi e protezioni; 2) dati del resto dell’equipaggiamento; 3) contenitori, nomi nuovi di zaino e cintura, motore; 4) Inventario: dove sta ogni cosa, ING liberi, avvisi; 5) stampa e dotazione iniziale.
+**Stima: 5 lotti piccoli.** 1) **fatto (lotto 281, 13/12/2026)** lettore e dati di armi e protezioni; 2) **fatto (lotto 282, 14/12/2026)** il resto dei dati degli Armamenti (quelli dell’Equipaggiamento 0.46 passano al 3); 3) dati dell’Equipaggiamento, contenitori, nomi nuovi di zaino e cintura, motore; 4) Inventario: dove sta ogni cosa, ING liberi, avvisi; 5) stampa e dotazione iniziale.
 
 ### Lotto 1, com’è andato
 
@@ -126,7 +126,7 @@ Lettore in `tools/importa-ingombri.mjs` (`node tools/importa-ingombri.mjs` dice 
 | Accessori d’arma | 14 | 13 | 13 | 1 | 2 (carichini) |
 | Protezioni | 125 | 125 | 125 | 0 | 3 (dotazione ASA) |
 
-- **Armi a distanza, senza:** 18 lanciagranate e lanciafiamme incorporati (il manuale li conta nell’arma), Bolter 09 e Lanciagranate Bolter 20 (archiviate, A.278), shuriken (1 ING ogni 5 pezzi: non è un valore per pezzo, lotto delle munizioni), Modulo al plasma Banshee (nessuna riga). Senza taglia, 34 fra pistole e revolver (A.336).
+- **Armi a distanza, senza:** 18 lanciagranate e lanciafiamme incorporati (il manuale li conta nell’arma), Bolter 09 e Lanciagranate Bolter 20 (archiviate, A.278), shuriken (1 ING ogni 5 pezzi: non è un valore per pezzo, lotto delle munizioni), Modulo al plasma Banshee (la riga c’era, fuori dai blocchi: letta nel lotto 282). Senza taglia, 34 fra pistole e revolver (A.336).
 - **Non trovate (8 righe del manuale senza voce):** Baionetta commerciale (A.338), mirino laser, modulo esterno di connessione neurale, i due treppiedi (A.337), Rainy Dayer, Howler, shuriken.
 - **«Colt Jamson 45»** del manuale è la «Colt Jemson 45» del catalogo (grafia approvata, A.278).
 - **Scudi:** avevano già un campo `taglia` (la categoria del §7.4, che si vede nella scheda). È rimasto com’è; l’app mostra «taglia» solo per gli scudi (`src/ingombri.js`). Al lotto degli scudi l’ingombro dovrà usare quella stessa categoria o un campo suo: da decidere lì.
@@ -138,3 +138,35 @@ Lettore in `tools/importa-ingombri.mjs` (`node tools/importa-ingombri.mjs` dice 
 - **A.333 — Prezzo, peso e Reperibilità dei contenitori nuovi?** Il §2.2 dà capienza e agganci di cinture tattiche, bandoliere e zaini piccolo, medio, Tattico e Tattico grande, ma non quanto costano e pesano. *Nel frattempo:* in catalogo non ci sono; si possono scrivere a mano in Inventario → «Oggetto personalizzato».
 - **A.334 — Quali abiti e armature danno tasche in più, e quante?** Il testo dice «dipendono dall’abito indossato» e non c’è un elenco. *Nel frattempo:* l’app non conta tasche.
 - **A.335 — Quanti ING contengono borsa a tracolla, sacca pieghevole e custodia impermeabile?** C’è quanto occupano da vuote, non quanto ci sta. *Nel frattempo:* in catalogo hanno solo peso, costo e funzione.
+
+### Lotto 2, com’è andato
+
+Stesso lettore, stessi campi. 66 voci in più con `ing` (da 333 a 399). Nessuna taglia e nessun supporto nuovo in `index.json`.
+
+| Famiglia (Armamenti 0.95) | Voci di catalogo | Con ING | Con taglia | Senza ingombro | Non trovate (riga) | Da rappresentare |
+|---|---:|---:|---:|---:|---|---:|
+| Munizioni sciolte (§7.20.1) | 4 | 0 | 0 | 4 | — | 4 (riga 4956) |
+| Frecce, dardi da balestra e chimici | 5 | 0 | 0 | 5 | — | 5 (righe 4962, 4964) |
+| Munizioni speciali (§7.20.7) | 14 | 0 | 0 | 14 | — | 14 (seguono la famiglia) |
+| Cartucce Nimrod (§7.20.9) | 5 | 0 | 0 | 5 | — | 5 (riga 5308) |
+| Caricatori e carichini (§7.20.2) | 5 | 5 | 5 | 0 | pistola mitragliatrice, 20 e 30 colpi (4992) | — |
+| Contenitori per nastri | 2 | 2 | 2 | 0 | — | — |
+| Nastri di riserva | 0 | — | — | — | — | 3, senza voce (5008) |
+| Granate (§7.20.3) | 2 | 2 | 2 | 0 | fumogena, elettroshock, incendiaria (5038) | — |
+| Razzi (§7.20.4) | 4 | 4 | 4 | 0 | — | — |
+| Caricatori energetici e pacchi (§7.20.5–6) | 10 | 10 | 10 | 0 | ricambi NEC (5125), Blu 20 e Rosso 20 (5127), CEC Rossa (5129) | — |
+| Rinforzi (§7.23–7.24) | 33 | 31 | 31 | 2 | — | — |
+| Scudi (§7.4) | 37 | 0 | 0 | 37 | il manuale non ha righe | — |
+| CyberArmi (§7.25.6) | 8 | 8 | 8 | 0 | — | — |
+| Dotazione ASA (§7.26; il soprabito è fra i rinforzi) | 3 | 3 | 3 | 0 | — | — |
+| Modulo al plasma Banshee (saltato dal lotto 1) | 1 | 1 | 1 | 0 | — | — |
+
+- **Senza ingombro:** i due rinforzi generici (Leggero e Pesante) e tutti gli scudi, di cui il manuale scrive solo che comprendono una cinghia: nessun campo è stato scritto in `scudi.json` (A.339).
+- **Aggancio:** `false` dove il manuale lo dice; assente per munizioni, granate, razzi, carichini, CyberArmi e Soprabito ASA.
+- **Nomi:** dove il paragrafo chiama la voce in un altro modo («Ravvicinato comune», «contenitore ordinario di riserva per nastri», «ARG-17») la corrispondenza è scritta in `NOMI_DI_PARAGRAFO`, una per una.
+- **«1 ING ogni N pezzi»** (29 voci, shuriken compresi, più quadrelli lunari e tre nastri senza voce): non si scrive niente. **Proposta per il lotto 3, non fatta:** un campo `ing_gruppo: { ing: 1, pezzi: 30, famiglia: "fucile" }` più `taglia`, distinto da `ing` perché nessuno lo moltiplichi per la quantità; `famiglia` serve a sommare ordinarie e speciali nello stesso vano prima di arrotondare. Il nastro non ha una taglia nel manuale.
+- **Nei file dei PG non finisce niente.**
+
+**Per il lotto 3.** Alcune righe di ingombro di equipaggiamento stanno **solo negli Armamenti** e l’Equipaggiamento 0.46 non le sostituisce da sé: corredi SIA, dell’Alleanza, Capitol, Imperial e Mishima, moduli IAS e Smorzatore, jetpack e Jet-Chute, paracadute, APE, Iron Mastiff, Attila e i loro controller. Gli accumulatori di `nec.json` hanno le righe in §7.20.5.
+
+**Il Doc per Davide va rifatto con i pacchetti 280, 281 e 282.**
