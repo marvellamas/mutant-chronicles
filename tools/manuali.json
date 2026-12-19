@@ -249,9 +249,9 @@
    "drive": "1Jg5rqbBtcHGE1E10xYElO_qCDCwh8K87LAInovtpF6A",
    "formato": "doc",
    "testo": "../per-davide.md",
-   "modificato": "2026-12-08T17:46:29Z",
-   "impronta": "bb341939aff1",
-   "nota": "Fonte unica delle domande; lo scrive solo Davide (e Cowork per il pacchetto). docs/protocollo-davide.md. Lotto 255: il cambio del 26/11 13:38 è nostro (Cowork ha applicato i pacchetti dei lotti 253 e 254: il Doc si intitola «Aggiornato al 26 novembre 2026»). Lotto 260: il cambio del 27/11 08:47 è il pacchetto del lotto 257 applicato (copia salvata ora in testo semplice, nessuna riga di Davide in coda). Riletta per intero la coda: in sezione 7 non ci sono risposte nuove — le ultime sono del 19/11, e quelle del 24/11 (Scudi, Salti, A.307–A.312) stanno nell’E&L. Lotto 276: il cambio del 02/12 17:58 è nostro (pacchetto applicato); nessuna risposta nuova di Davide in coda."
+   "modificato": "2026-12-14T18:32:11Z",
+   "impronta": "57ef47e33e84",
+   "nota": "Fonte unica delle domande; lo scrive solo Davide (e Cowork per il pacchetto). docs/protocollo-davide.md. Lotto 255: il cambio del 26/11 13:38 è nostro (Cowork ha applicato i pacchetti dei lotti 253 e 254: il Doc si intitola «Aggiornato al 26 novembre 2026»). Lotto 260: il cambio del 27/11 08:47 è il pacchetto del lotto 257 applicato (copia salvata ora in testo semplice, nessuna riga di Davide in coda). Riletta per intero la coda: in sezione 7 non ci sono risposte nuove — le ultime sono del 19/11, e quelle del 24/11 (Scudi, Salti, A.307–A.312) stanno nell’E&L. Lotto 276: il cambio del 02/12 17:58 è nostro (pacchetto applicato); nessuna risposta nuova di Davide in coda. Lotto 286: riscaricata il 19/12 (testo semplice); il cambio del 14/12 18:32 è nostro (pacchetti dei lotti 280–282), nessuna riga di Davide in coda. Le sue risposte del 17–18/12 stanno nel Doc «Test e nuove Features per Davide» (id 1NlQOEm4KM3IwhraMwZAwGIQlUr7xAi4YeWg_dZ1w6kk), registrate in docs/risposte-master.md."
   },
   {
    "id": "e-l",
@@ -259,9 +259,9 @@
    "drive": "1VaqZaAe4NK5P8A956Eahua_ZT60eh3ohnR2xSqh-tVs",
    "formato": "doc",
    "testo": "../risposte-master-2026-09-26.md",
-   "modificato": "2026-12-05T19:57:25Z",
-   "impronta": "171178ffe9bf",
-   "nota": "Lotto 248: riscaricato per intero (regola 10). Blocchi nuovi del 24/11: risposte A.307, A.308, A.309, A.310, A.312 e le due revisioni approvate — «Scudi: protezione, penalità e Assalto Armato» e «Salti ordinari a fasce di Atletica». Registrate in docs/risposte-master.md; da applicare in un lotto a parte, perché toccano valori di combattimento e di movimento."
+   "modificato": "2026-12-15T21:03:52Z",
+   "impronta": "0bba7dc5c5f5",
+   "nota": "Lotto 248: riscaricato per intero (regola 10). Blocchi nuovi del 24/11: risposte A.307, A.308, A.309, A.310, A.312 e le due revisioni approvate — «Scudi: protezione, penalità e Assalto Armato» e «Salti ordinari a fasce di Atletica». Registrate in docs/risposte-master.md; da applicare in un lotto a parte, perché toccano valori di combattimento e di movimento. Lotto 286: riscaricato per intero il 19/12 (regola 10; copia in Markdown, che è la forma che legge blocchiDelTesto). Nuovo rispetto alla copia del 05/12: i blocchi del 15/12 «Tiro Ravvicinato e Raffica ad Area» (§5.10) e «Accessori indossabili» (51 profili), già noti dai pacchetti e non applicati; il resto del diff era di sola forma."
   }
  ],
  "archiviati": [

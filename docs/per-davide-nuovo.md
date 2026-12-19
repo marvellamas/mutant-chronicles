@@ -1668,6 +1668,8 @@ Quando vuoi, apri il blocco 2\.
 
 > > ## **8\. Prove da fare**
 
+**Fatte dal Direttore il 17/12/2026 (Doc «Test e nuove Features per Davide»), da togliere alla prossima ricostruzione del Doc:** le prove 1 (Neverlost di Pablo), 2 (Scout di Lucas), 3 (soprabito di Botha) e 4 (i quattro mezzi) e il T10 (salita di Dimitri). Il T10 ha mostrato una differenza dalla procedura scritta, non un difetto dell'app: con 20/20 incantesimi e il resto in regola la finestrella «Procedi comunque» non compare; compare solo quando qualcosa non torna (lotto 286, `docs/risposte-master.md`).
+
 **Questa sezione contiene soltanto le cose che puoi fare tu, da solo, dal tuo PC**, sui tuoi file e sui tuoi manuali. Le prove dal tablet e quelle sulle copie le facciamo noi e restano nel nostro progetto — e le puoi fare anche tu, su una copia scrivibile dei sette (la procedura in cinque righe è nel progetto, nella guida rapida del Direttore).
 
 **Da dove vengono questi fatti:** quello che riguarda i file viene dalla nostra ultima copia in casa, l’**istantanea salvata il 30/11 alle 22:25 UTC**. Una cosa in più, che non blocca niente: le scene salvate **CIMITERO1** e **VIAGGIO DESERTO** hanno **13 pedine** di partecipanti che non sono più collegate a uno scontro — aprendo la scena l’app lo dice, e le ricolleghi o le togli tu. Sono quattro prove. **Prima di ciascuna che scrive: Mutant.bat → 3 «Salva la sessione»** (dieci secondi), così hai la copia a cui tornare. Gli strumenti da riga di comando si lanciano da un terminale aperto nella cartella di Mutant e leggono la cartella dei tuoi dati da soli. **Meglio prima che i tablet si colleghino.**

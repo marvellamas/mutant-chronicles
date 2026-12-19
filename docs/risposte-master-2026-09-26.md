@@ -3588,3 +3588,15 @@ Stato: specifica di interfaccia approvata e registrata per l’app. Questa regis
 
 5 dicembre 2026 — Colt Hammershot (Capitol) ed Equalizer (Bauhaus)  
 Colt Hammershot: VA da −1 a 0; danno invariato a 1d6+3. Equalizer: danno da 1d6+3 a 1d6+2; VA invariato a \+1. Entrambe conservano 4 colpi e le modalità S e TR. Restano invariati gli altri dati di profilo. Riferimento: Manuale degli Armamenti, edizione 0.95.
+
+## 15 dicembre 2026 — Tiro Ravvicinato e Raffica ad Area
+
+A 1 Q il bersaglio è adiacente e il Tiro Ravvicinato è obbligatorio, salvo il Tiro a Bruciapelo quando ne ricorrono i requisiti. La sola adiacenza non equivale al Contatto. La prima fascia del tiro ordinario va da 2 a 10 Q senza penalità di distanza.  
+Raffica ad Area (§5.10). Con 1 Azione Principale e un profilo dotato di Raffica Lunga, il personaggio sceglie un’Area di 3 × 3 Q entro gittata e linea di tiro. Consuma 10 munizioni ed effettua una sola Prova a −6 VA. Se fallisce, nessun colpo va a segno. Se riesce, ogni creatura nell’Area, alleati compresi, è raggiunta da un solo colpo, anche se occupa più Q. Con una creatura per Q si possono coinvolgere fino a nove bersagli. Ogni creatura risolve separatamente la propria Difesa e applica normalmente l’Armatura. L’effetto è istantaneo. Con Raffica Estesa, l’Artigliere può escludere a scelta una o più creature dall’Area. I colpi dei Q vuoti e dei bersagli esclusi non si ridistribuiscono. Resta il limite di un colpo per creatura.  
+Riferimenti aggiornati nel Manuale del Giocatore 0.71 e nel Manuale degli Armamenti 0.97.
+
+**15 dicembre 2026 · Accessori indossabili**
+
+Approvati 51 profili, inclusi 24 anelli delle Abilità e 4 amuleti. Equipaggiamento 0.49 §2.4.2, Giocatore 0.72 §2.9, Magia 1.21 §26.9 e Armamenti 0.98 §7.21.1. Oggetti di Park distrutti e riservati agli esempi.
+
+Per la stessa prova si applica il bonus maggiore fra oggetti dello stesso tipo. Tipi diversi si sommano salvo esclusioni espresse. Due Anelli della Percezione danno \+1, binocolo e anello danno \+2 quando pertinenti. Guanti da arrampicata e Anello dell’Agilità danno \+2 per una presa in salita. Restano unici il bonus degli strumenti, la protezione filtrante e il beneficio di Allerta, fascia neurostimolante o coordinamento di squadra per l’Iniziativa.
