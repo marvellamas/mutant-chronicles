@@ -2416,6 +2416,7 @@
     {
      "rif": "armi_distanza_corporative:mitragliatore-leggero-punisher",
      "dal_catalogo": true,
+     "natura": "Naturale",
      "operatore": "capomezzo/artigliere",
      "postazione": "Postazione comandata dall’interno",
      "arco": {
@@ -2548,6 +2549,7 @@
     {
      "rif": "armi_distanza_corporative:mitragliatore-leggero-punisher",
      "dal_catalogo": true,
+     "natura": "Naturale",
      "operatore": "capomezzo/artigliere",
      "postazione": "Postazione comandata dall’interno",
      "arco": {
@@ -2676,6 +2678,7 @@
     {
      "rif": "armi_distanza_corporative:mitragliatore-leggero-punisher",
      "dal_catalogo": true,
+     "natura": "Naturale",
      "operatore": "capomezzo/artigliere",
      "postazione": "Postazione comandata dall’interno",
      "arco": {

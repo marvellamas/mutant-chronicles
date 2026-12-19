@@ -1,0 +1,149 @@
+{
+ "asa-scout-mk4": [
+  [
+   "Arma di bordo",
+   "Abilità",
+   "Danno",
+   "Gittata",
+   "Modalità",
+   "Operatore",
+   "Arco di tiro"
+  ],
+  [
+   "Mitragliatore leggero Capitol M606",
+   "Armi pesanti",
+   "1d8+3",
+   "600 Q",
+   "Raffica Media, Raffica Lunga, Fuoco di Soppressione",
+   "artigliere, uno degli occupanti",
+   "arco frontale 180°"
+  ]
+ ],
+ "asa-scout-t4": [
+  [
+   "Arma di bordo",
+   "Abilità",
+   "Danno",
+   "Gittata",
+   "Modalità",
+   "Operatore",
+   "Arco di tiro"
+  ],
+  [
+   "Mitragliatore Leggero Punisher",
+   "Armi pesanti",
+   "1d8+3",
+   "600 Q",
+   "Raffica Media, Raffica Lunga, Fuoco di Soppressione",
+   "artigliere, uno degli occupanti",
+   "—"
+  ]
+ ],
+ "neverlost": [
+  [
+   "Arma di bordo",
+   "Abilità",
+   "Danno",
+   "Gittata",
+   "Modalità",
+   "Operatore",
+   "Arco di tiro"
+  ],
+  [
+   "Mitragliatore navale 1",
+   "Armi pesanti",
+   "1d10×10+20",
+   "12 / 24 Q Tattici",
+   "",
+   "postazione Armamenti (torretta indipendente)",
+   "360°, limitato dagli ostacoli reali"
+  ],
+  [
+   "Mitragliatore navale 2",
+   "Armi pesanti",
+   "1d10×10+20",
+   "12 / 24 Q Tattici",
+   "",
+   "postazione Armamenti (torretta indipendente)",
+   "360°, limitato dagli ostacoli reali"
+  ],
+  [
+   "Cannone energetico",
+   "Armi pesanti",
+   "3d10×10",
+   "24 / 48 Q Tattici",
+   "",
+   "postazione Armamenti",
+   "arco frontale 90°"
+  ],
+  [
+   "Lanciamissili antinave",
+   "Armi pesanti",
+   "5d10×10",
+   "36 / 72 Q Tattici",
+   "",
+   "postazione Armamenti",
+   "arco frontale 180°"
+  ]
+ ],
+ "vigilant-t4": [
+  [
+   "Arma di bordo",
+   "Abilità",
+   "Danno",
+   "Gittata",
+   "Modalità",
+   "Operatore",
+   "Arco di tiro"
+  ],
+  [
+   "Mitragliatore Leggero Punisher",
+   "Armi pesanti",
+   "1d8+3",
+   "600 Q",
+   "Raffica Media, Raffica Lunga, Fuoco di Soppressione",
+   "capomezzo/artigliere",
+   "360°, limitato dagli ostacoli reali"
+  ]
+ ],
+ "carrier-t6": [
+  [
+   "Arma di bordo",
+   "Abilità",
+   "Danno",
+   "Gittata",
+   "Modalità",
+   "Operatore",
+   "Arco di tiro"
+  ],
+  [
+   "Mitragliatore Leggero Punisher",
+   "Armi pesanti",
+   "1d8+3",
+   "600 Q",
+   "Raffica Media, Raffica Lunga, Fuoco di Soppressione",
+   "capomezzo/artigliere",
+   "360°, limitato dagli ostacoli reali"
+  ]
+ ],
+ "carrier-t8": [
+  [
+   "Arma di bordo",
+   "Abilità",
+   "Danno",
+   "Gittata",
+   "Modalità",
+   "Operatore",
+   "Arco di tiro"
+  ],
+  [
+   "Mitragliatore Leggero Punisher",
+   "Armi pesanti",
+   "1d8+3",
+   "600 Q",
+   "Raffica Media, Raffica Lunga, Fuoco di Soppressione",
+   "capomezzo/artigliere",
+   "360°, limitato dagli ostacoli reali"
+  ]
+ ]
+}

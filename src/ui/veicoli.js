@@ -661,13 +661,13 @@ function munizioniVeicolo(ctx, mezzo, v, aggiorna) {
   }));
 }
 
-function armiEProprieta(v) {
+export function armiEProprieta(v) {
   const p = v.profilo;
   if (!(p.armi ?? []).length && !(p.proprieta ?? []).length && !(p.sistemi ?? []).length) return null;
   return h('div', { class: 'armi-proprieta-veicolo' },
     (p.armi ?? []).length ? h('div', { class: 'tabella-scorre' }, h('table', { class: 'tabella compatta' },
-      h('thead', {}, h('tr', {}, ['Arma di bordo', 'Abilità', 'Danno', 'Gittata', 'Modalità', 'Operatore', 'Arco di tiro'].map((c) => h('th', {}, c)))),
-      h('tbody', {}, p.armi.map((a) => h('tr', {}, h('th', { scope: 'row' }, a.nome), h('td', {}, a.abilita), h('td', {}, a.danno), h('td', {}, a.gittata_testo ?? `${numero(a.gittata_q)} Q`),
+      h('thead', {}, h('tr', {}, ['Arma di bordo', 'Abilità', 'Danno', 'Natura', 'VA', 'Gittata', 'Modalità', 'Operatore', 'Arco di tiro'].map((c) => h('th', {}, c)))),
+      h('tbody', {}, p.armi.map((a) => h('tr', {}, h('th', { scope: 'row' }, a.nome), h('td', {}, a.abilita), h('td', {}, a.danno), h('td', { class: 'natura-arma' }, a.natura ?? '—'), h('td', { class: 'va-arma' }, segno(a.va_arma)), h('td', {}, a.gittata_testo ?? `${numero(a.gittata_q)} Q`),
         h('td', {}, (a.modalita ?? []).join(', ')), h('td', {}, a.operatore ?? '—'), h('td', { class: 'arco-di-tiro', title: a.schermo?.testo ?? null }, testoArco(a) ?? '—')))))) : null,
     [...(p.proprieta ?? []), ...(p.sistemi ?? [])].length ? h('ul', { class: 'proprieta-veicolo' }, [...(p.proprieta ?? []), ...(p.sistemi ?? [])].map((x) => h('li', {}, h('strong', {}, `${x.nome}: `), x.testo))) : null);
 }
