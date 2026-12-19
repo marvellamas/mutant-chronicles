@@ -72,6 +72,21 @@ if errorlevel 1 (
   call :avviso non-aggiornato "copia di sicurezza non riuscita"
   exit /b 1
 )
+rem 19/12/2026 (lotto 287): anche il CODICE di adesso si salva, in salvataggi\app-<versione>_<data>.zip (le ultime 5), prima
+rem di toccare qualcosa. Se la copia non riesce non si aggiorna. Una copia vecchia senza tools\salva-app.mjs va avanti: lo avra' dopo.
+if exist "tools\salva-app.mjs" (
+  echo  Metto al sicuro anche l'app ^(il codice di adesso^)...
+  node tools\salva-app.mjs salva
+  if errorlevel 1 (
+    echo.
+    echo  ==============================================================
+    echo   Non aggiorno: la copia di sicurezza dell'app non e' riuscita.
+    echo  ==============================================================
+    echo.
+    call :avviso non-aggiornato "copia di sicurezza dell'app non riuscita"
+    exit /b 1
+  )
+)
 echo.
 echo  Aggiorno Mutant da GitHub...
 echo.
@@ -155,7 +170,7 @@ rem cartella "mutant", dove l'ha messo l'installazione). Anche questa riga e' un
 rem questo file mentre gira.
 set "NOMEQUI="
 for %%A in ("%~dp0.") do set "NOMEQUI=%%~nxA"
-if /i "%NOMEQUI%"=="mutant" if exist "%~dp0..\1_scarica_o_aggiorna_app.bat" ((set "MUTANT_DA_AGGIORNA=1") & (set "MUTANT_DEST_ESPLICITA=%~dp0.") & (if exist "tools\esito-aggiornamento.mjs" node tools\esito-aggiornamento.mjs prima) & call "%~dp0..\1_scarica_o_aggiorna_app.bat" & (if exist "%~dp0tools\aggiorna-avviatori.mjs" node "%~dp0tools\aggiorna-avviatori.mjs" --radice="%~dp0." --fuori="%~dp0..") & (if exist "%~dp0tools\esito-aggiornamento.mjs" node "%~dp0tools\esito-aggiornamento.mjs" dopo --radice="%~dp0.") & echo. & pause & exit /b 0)
+if /i "%NOMEQUI%"=="mutant" if exist "%~dp0..\1_scarica_o_aggiorna_app.bat" ((set "MUTANT_DA_AGGIORNA=1") & (set "MUTANT_DEST_ESPLICITA=%~dp0.") & (if exist "tools\esito-aggiornamento.mjs" node tools\esito-aggiornamento.mjs prima) & (if exist "tools\salva-app.mjs" (node tools\salva-app.mjs salva & if errorlevel 1 (echo. & echo  Non aggiorno: la copia di sicurezza dell'app non e' riuscita. & pause & exit /b 1))) & call "%~dp0..\1_scarica_o_aggiorna_app.bat" & (if exist "%~dp0tools\aggiorna-avviatori.mjs" node "%~dp0tools\aggiorna-avviatori.mjs" --radice="%~dp0." --fuori="%~dp0..") & (if exist "%~dp0tools\esito-aggiornamento.mjs" node "%~dp0tools\esito-aggiornamento.mjs" dopo --radice="%~dp0.") & echo. & pause & exit /b 0)
 call :avviso non-aggiornato "cartella senza Git e senza il programma di aggiornamento dallo zip"
 echo.
 echo  Questa cartella non e' una copia con Git, e accanto non trovo 1_scarica_o_aggiorna_app.bat

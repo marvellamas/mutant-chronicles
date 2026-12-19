@@ -62,6 +62,7 @@ export function fermaSeSconosciuti(argv, ammessi, programma = '', { esci = (c) =
 export const ARGOMENTI = {
   'server.mjs': ['porta', 'solo-locale', 'rete', 'senza-avvisi', 'sostituisci', 'dati-reali', 'cartella', 'tavolo', 'scontri', 'nemici', 'veicoli', 'scene', 'mappe', 'musica', 'galleria', 'px', 'salvataggi', 'autosave', 'config-salvataggi'],
   'salva-sessione.mjs': ['radice', 'config'],
+  'salva-app.mjs': ['radice', 'salvataggi'],
   'migra-talenti.mjs': ['applica', 'ripristina', 'stato', 'cartella', 'porta', 'salvataggi', 'su'],
   'pulizia-personaggi.mjs': ['cartella', 'sposta', 'su'],
   'migra-parata.mjs': ['cartella', 'scrivi', 'backup', 'dati-reali'],

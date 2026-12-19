@@ -49,8 +49,9 @@ echo.
 node "%QUI%tools\console.mjs" menu --porta=%MUTANT_PORTA%
 for %%A in ("%QUI%") do echo  Cartella di Mutant: %%~A
 echo.
-choice /c 123456789PCR0 /n /m "  Scegli un numero (o P, C, R): "
-if errorlevel 13 goto esci
+choice /c 123456789PCRV0 /n /m "  Scegli un numero (o P, C, R, V): "
+if errorlevel 14 goto esci
+if errorlevel 13 goto app-indietro
 if errorlevel 12 goto talenti-nota
 if errorlevel 11 goto stato
 if errorlevel 10 goto cerca
@@ -141,6 +142,13 @@ goto menu
 
 :talenti-nota
 node "%QUI%toolsconsole.mjs" talenti-nota --porta=%MUTANT_PORTA%
+echo.
+pause
+goto menu
+
+:app-indietro
+rem "Torna alla versione precedente dell'app": elenca gli zip dell'app, salva la versione di adesso e rimette quella scelta (solo codice e cataloghi)
+node "%QUI%tools\console.mjs" app-indietro --porta=%MUTANT_PORTA%
 echo.
 pause
 goto menu

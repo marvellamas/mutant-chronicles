@@ -38,6 +38,7 @@ import { leggiVersione, leggiNovita, versioneInParole } from '../src/versione.js
 import { rapporto as rapportoTalenti, applica as applicaTalenti, ripristina as ripristinaTalenti, zipDelPassaggio, zipDaRipristinare, controllaSulServer, statoPassaggio, quandoDelloZip, pianoNota, righeNota, applicaNota } from './migra-talenti.mjs';
 import { rapporto as rapportoPulizia, testoRapporto as testoPulizia, sposta as spostaPulizia } from './pulizia-personaggi.mjs';
 import { fermaSeSconosciuti, ARGOMENTI } from './argomenti.mjs';
+import { elencoZipApp, rigaZipApp, ripristinaApp, controllaZipApp, versioneApp, ZIP_DA_TENERE } from './salva-app.mjs';
 
 const RADICE = fileURLToPath(new URL('..', import.meta.url));
 const arg = (k) => process.argv.find((x) => x.startsWith(`--${k}=`))?.slice(k.length + 3);
@@ -195,6 +196,53 @@ async function voceRipristina() {
     console.log(e.ok ? '\n Ripristino fatto. Riaccendi Mutant con la voce 1; se una scheda sul tablet chiede «Aggiorna» o «Tieni la mia», premi «Aggiorna».' : `\n Ripristino NON riuscito: ${e.motivo}`);
   } finally {
     rl.chiudi();
+  }
+}
+
+
+/**
+ * Voce V (lotto 287): «Torna alla versione precedente dell'app». Solo codice e cataloghi: personaggi, salvataggi, istantanee,
+ * veicoli, scene e impostazioni non si toccano mai (tools/salva-app.mjs). Ordine: server spento → scelta dello zip → controllo
+ * dello zip → conferma → copia della versione di adesso → ripristino → controllo finale. Mai un passo oltre uno che non è riuscito.
+ */
+export async function voceAppIndietro({ radice: r = radice, rl: esterno = null, porta: p = porta, salvataggi = join(dati(r), 'salvataggi'), serverAcceso = async () => (await statoServer(p)).acceso } = {}) {
+  const rl = esterno ?? lettore();
+  try {
+    console.log('\n Torna alla versione precedente dell\'app\n');
+    const attuale = versioneApp(r);
+    console.log(` Versione di adesso: ${attuale.versione}${attuale.data ? ` (${attuale.data})` : ''}`);
+    if (await serverAcceso()) {
+      console.log('\n Mutant e\' acceso: per cambiare il codice va spento (dal Tavolo del Master: "Spegni Mutant", oppure chiudi la finestra del server).');
+      console.log(' Non ho toccato niente. Spegni Mutant e riprova.');
+      return { ok: false, motivo: 'server acceso' };
+    }
+    const elenco = elencoZipApp(salvataggi);
+    if (!elenco.length) {
+      console.log(`\n Non ci sono copie dell'app in ${salvataggi}.`);
+      console.log(' Le fa la voce 2 (Aggiorna) prima di ogni aggiornamento: finche\' non ne fai uno, non c\'e\' una versione a cui tornare.');
+      return { ok: false, motivo: 'nessuno zip' };
+    }
+    console.log(` Copie dell'app (dalla piu' recente; se ne tengono ${ZIP_DA_TENERE} per genere):`);
+    elenco.forEach((z, i) => console.log(`  ${String(i + 1).padStart(2)}. ${rigaZipApp(z)}`));
+    const num = (await rl.chiedi('\n Numero della versione a cui tornare (Invio per tornare al menu): ')).trim();
+    const scelto = elenco[Number(num) - 1];
+    if (!num || !scelto) { console.log(num ? ' Numero non valido: non ho toccato niente.' : ' Annullato: non ho toccato niente.'); return { ok: false, motivo: 'annullato' }; }
+    let buf;
+    try { buf = readFileSync(scelto.percorso); } catch (e) { console.log(`\n Non riesco a leggere ${scelto.nome}: ${e.message}. Non ho toccato niente.`); return { ok: false, motivo: 'illeggibile' }; }
+    const c = controllaZipApp(buf, r);
+    if (!c.ok) { console.log(`\n Questa copia non si puo' usare: ${c.motivo}. Non ho toccato niente.`); return { ok: false, motivo: c.motivo }; }
+    console.log(`\n Tornero' alla versione ${c.manifesto.versione} (${c.manifesto.file} file di codice e cataloghi).`);
+    console.log(' Prima salvo la versione di adesso in un altro zip (con questa stessa voce si puo\' tornare indietro anche da questo ritorno).');
+    console.log(' NON si toccano: personaggi, salvataggi, istantanee, veicoli, scene, tavolo, scontri, impostazioni.');
+    if ((await rl.chiedi(' Scrivi SI per procedere (qualunque altra cosa annulla): ')).trim().toUpperCase() !== 'SI') { console.log(' Annullato: non ho toccato niente.'); return { ok: false, motivo: 'annullato' }; }
+    const e = await ripristinaApp({ radice: r, zip: scelto.percorso, salvataggi, serverAcceso });
+    if (e.copia?.ok) console.log(`\n Copia della versione di prima: ${e.copia.nome} (versione ${e.copia.versione})`);
+    if (!e.ok) { console.log(`\n NON riuscito: ${e.motivo}`); return e; }
+    console.log(`\n Fatto: e' tornata la versione ${e.rimessa.versione} (${e.scritti} file rimessi${e.tolti.length ? `, ${e.tolti.length} tolti perche' non c'erano in quella versione` : ''}).`);
+    console.log(' Riaccendi Mutant con la voce 1, apri l\'app e controlla la versione scritta in fondo alla pagina iniziale.');
+    return e;
+  } finally {
+    if (!esterno) rl.chiudi();
   }
 }
 
@@ -759,6 +807,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exitCode = (await statoServer(porta)).acceso ? 0 : 1;
   } else if (comando === 'ripristina') {
     await voceRipristina();
+  } else if (comando === 'app-indietro') {
+    await voceAppIndietro();
   } else if (comando === 'impostazioni') {
     await voceImpostazioni();
   } else if (comando === 'avvio') {
@@ -783,7 +833,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   } else if (comando === 'collegamento') {
     creaCollegamento();
   } else {
-    console.error('Comandi: menu, intestazione, stato, ripristina, impostazioni, avvio, controlla, talenti, talenti-nota, talenti-ripristina, stato-personaggi, cerca, ruolo, collegamento');
+    console.error('Comandi: menu, intestazione, stato, ripristina, app-indietro, impostazioni, avvio, controlla, talenti, talenti-nota, talenti-ripristina, stato-personaggi, cerca, ruolo, collegamento');
     process.exitCode = 2;
   }
 }

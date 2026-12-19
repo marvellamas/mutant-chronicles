@@ -4,6 +4,8 @@ Aggiornato al 19/12/2026 (lotto 286). Chi le ha chieste è Davide: il 18/12/2026
 
 ## Da fare, in quest'ordine
 
+**Prima di tutto, il lotto 287** (torna alla versione precedente dell'app: la voce V di `Mutant.bat`, la copia dell'app prima di ogni aggiornamento): viene **prima dei 51 accessori** e delle altre regole di combattimento, perché senza la rete di sicurezza dell'app ogni novità è un rischio che non si può annullare. Non cambia niente a schermo e nessuna regola.
+
 1. **Punisher nelle schede dei mezzi** — fatta nel lotto 286 (colonne «Natura» e «VA» nella tabella delle armi di bordo; nessun calcolo cambiato).
 2. **51 accessori indossabili** (E&L del 15/12; 24 anelli delle Abilità, 4 amuleti e gli altri) — letti, non caricati. **Prima solo come dati**, senza che entrino nei calcoli.
 3. **Tiro Ravvicinato** (E&L del 15/12) — adiacenza a 1 Q, obbligatorio salvo Bruciapelo; prima fascia del tiro ordinario da 2 a 10 Q. Cambia gli attacchi sulla mappa.

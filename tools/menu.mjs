@@ -19,6 +19,7 @@ export const VOCI = [
   { tasto: 'P', id: 'cerca', etichetta: 'Cerca i personaggi', descrizione: 'se dopo un aggiornamento mancano personaggi o PX: li cerca in tutte le cartelle e nei salvataggi, e ti fa scegliere quella giusta (chiede SI)', cambiaPersonaggi: true },
   { tasto: 'C', id: 'stato', etichetta: 'Controlla lo stato', descrizione: 'dice in parole semplici come stanno i personaggi (file, Talenti vecchi o nuovi, passaggio); da mandare a Marcello se qualcosa non torna' },
   { tasto: 'R', id: 'talenti-nota', etichetta: 'Ricostruisci la nota dei Talenti di prima', descrizione: 'rilegge la copia zip del passaggio e a ogni personaggio aggiunge la nota completa (livello per livello, categoria nuova); le scelte non cambiano (chiede SI)', cambiaPersonaggi: true },
+  { tasto: 'V', id: 'app-indietro', etichetta: 'Torna alla versione precedente dell\'app', descrizione: 'se un aggiornamento ha rotto qualcosa: rimette il codice di prima da uno zip (i personaggi e i salvataggi non si toccano; chiede conferma)' },
   { tasto: '0', id: 'esci', etichetta: 'Esci', descrizione: 'chiude questa finestra (se Mutant e\' acceso resta acceso)' },
 ];
 
