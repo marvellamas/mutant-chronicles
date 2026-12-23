@@ -63,5 +63,4 @@ Cosa manca
 
 - La voce 4 non elenca le istantanee mutant-stato_…. Proposta: aggiungerle all'elenco. Non è piccola: le istantanee hanno un formato diverso dagli zip di sessione.
 - L'istantanea non ha una voce in Mutant.bat. Proposta: farla anche con la voce 3.
-- La voce 5 apre salvataggi nella cartella dell'app, che può non essere quella dei dati (e gli zip dell'app stanno in quella dei dati). Proposta: aprire quella dei dati. È piccola: può entrare nel lotto dopo.
 - A Mutant spento la stampa perde l'impaginazione. Proposta: caricarla all'apertura dell'app.

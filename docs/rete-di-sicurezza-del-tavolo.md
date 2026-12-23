@@ -65,5 +65,4 @@ Lotto 285: passi provati il 14/12/2026 su una copia con personaggi finti. Lotto 
 
 - La voce 4 non elenca le istantanee `mutant-stato_…`. Proposta: aggiungerle all'elenco. **Non è piccola**: le istantanee hanno un formato diverso dagli zip di sessione e il ripristino va riscritto.
 - L'istantanea non ha una voce in `Mutant.bat`. Proposta: farla anche con la voce 3.
-- La voce 5 apre `salvataggi` nella cartella dell'app, che può non essere quella dei dati (e gli zip dell'app stanno in quella dei dati). Proposta: aprire quella dei dati. **È piccola** (una riga di `Mutant.bat` e una di `tools/console.mjs`): può entrare nel lotto dopo.
 - A Mutant spento la stampa perde l'impaginazione. Proposta: caricarla all'apertura dell'app.

@@ -205,6 +205,18 @@ async function voceRipristina() {
  * veicoli, scene e impostazioni non si toccano mai (tools/salva-app.mjs). Ordine: server spento → scelta dello zip → controllo
  * dello zip → conferma → copia della versione di adesso → ripristino → controllo finale. Mai un passo oltre uno che non è riuscito.
  */
+/**
+ * Voce 5: la cartella dei salvataggi e' quella che usa «Salva sessione», accanto ai personaggi
+ * (cartella dei dati di questo PC), non per forza quella dell'app. Stampa SOLO il percorso su stdout,
+ * se la cartella c'e' (lo legge Mutant.bat e la apre); altrimenti un messaggio chiaro su stderr e niente su stdout.
+ * Non crea niente e non lancia mai.
+ */
+export function cartellaSalvataggi(r = radice) {
+  const percorso = join(dati(r), 'salvataggi');
+  if (existsSync(percorso)) return { percorso, esiste: true, messaggio: null };
+  return { percorso, esiste: false, messaggio: ` Non c'e' ancora una cartella dei salvataggi:\n   ${perConsole(percorso)}\n Si crea da sola al primo "Salva sessione" (voce 3).` };
+}
+
 export async function voceAppIndietro({ radice: r = radice, rl: esterno = null, porta: p = porta, salvataggi = join(dati(r), 'salvataggi'), serverAcceso = async () => (await statoServer(p)).acceso } = {}) {
   const rl = esterno ?? lettore();
   try {
@@ -824,6 +836,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     await voceTalentiRipristina();
   } else if (comando === 'talenti-nota') {
     await voceNotaTalenti();
+  } else if (comando === 'cartella-salvataggi') {
+    const s = cartellaSalvataggi();
+    if (s.esiste) console.log(s.percorso); else console.error(s.messaggio);
   } else if (comando === 'cerca') {
     await voceCerca();
   } else if (comando === 'stato-personaggi') {
@@ -833,7 +848,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   } else if (comando === 'collegamento') {
     creaCollegamento();
   } else {
-    console.error('Comandi: menu, intestazione, stato, ripristina, app-indietro, impostazioni, avvio, controlla, talenti, talenti-nota, talenti-ripristina, stato-personaggi, cerca, ruolo, collegamento');
+    console.error('Comandi: menu, intestazione, stato, ripristina, app-indietro, cartella-salvataggi, impostazioni, avvio, controlla, talenti, talenti-nota, talenti-ripristina, stato-personaggi, cerca, ruolo, collegamento');
     process.exitCode = 2;
   }
 }

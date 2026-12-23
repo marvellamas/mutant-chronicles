@@ -114,11 +114,17 @@ goto menu
 
 :cartella
 rem solo da questa voce: niente altro nel programma apre finestre di Esplora risorse
-if not exist "%QUI%salvataggi\" mkdir "%QUI%salvataggi"
+rem la cartella e' quella di "Salva sessione" (accanto ai personaggi): la dice tools\console.mjs, qui si apre soltanto
+set "SALV="
+for /f "usebackq delims=" %%P in (`node "%QUI%tools\console.mjs" cartella-salvataggi`) do set "SALV=%%P"
 echo.
+if not defined SALV (
+  pause
+  goto menu
+)
 echo  Apro la cartella dei salvataggi in Esplora risorse:
-for %%A in ("%QUI%salvataggi") do echo    %%~A
-start "" explorer "%QUI%salvataggi"
+echo    %SALV%
+start "" explorer "%SALV%"
 timeout /t 2 /nobreak >nul
 goto menu
 
@@ -141,7 +147,7 @@ pause
 goto menu
 
 :talenti-nota
-node "%QUI%toolsconsole.mjs" talenti-nota --porta=%MUTANT_PORTA%
+node "%QUI%tools\console.mjs" talenti-nota --porta=%MUTANT_PORTA%
 echo.
 pause
 goto menu
