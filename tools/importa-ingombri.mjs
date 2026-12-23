@@ -584,7 +584,7 @@ export const CORREDI_PER_CATALOGO = {
 
 export const testoEquipaggiamento = () => {
   const v = voce('equipaggiamento');
-  return testoEdizione('equipaggiamento', v.recepimento_in_attesa?.versione ?? v.versione);
+  return testoEdizione('equipaggiamento', '0.46');
 };
 
 // Le intestazioni delle tabelle con l’ingombro, censite: una nuova compare nel referto, non si indovina.

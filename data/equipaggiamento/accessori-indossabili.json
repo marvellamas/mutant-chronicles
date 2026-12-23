@@ -1,0 +1,1663 @@
+{
+  "versione_manuale": "Equipaggiamento 0.53 §2.4.2",
+  "riscontri": "Riletti il 23/12/2026 sugli stessi paragrafi e coincidenti: Magia 1.21 §26.9 (le 28 carte di amuleti e anelli), Giocatore 0.74 (Dotazione corporativa e accessori, §2.16.1) e Armamenti 0.100 §7.21.1 (compatibilità).",
+  "fonte": "Lotto 289: i 51 accessori indossabili approvati il 15/12/2026 (E&L). Generato da tools/importa-accessori.mjs dal testo salvato dell'Equipaggiamento 0.53.",
+  "_nota": "DATI CARICATI, NON MOSTRATI. Questo file NON è elencato in data/equipaggiamento/index.json: nessuna lista dell'app (Inventario, «Aggiungi», catalogo, negozio, stampa) lo legge e nessun calcolo lo usa. Un campo null è un dato che la scheda non dà, non zero. «ing_fonte» dice se l'ingombro è scritto nella scheda o è il predefinito del manuale. Gli oggetti di Park (Anello Oscuro della Velocità, Amuleto di Park) sono distrutti: restano solo nel testo, non nel catalogo.",
+  "regole_comuni": [
+    "Accessori/Artefatti raccoglie gli oggetti indossati. Si possono portare una fascia sulla testa, un accessorio agli occhi, un paio di auricolari, una maschera sul viso, una collana, un pendente o un amuleto al collo, un braccialetto per polso e due anelli in tutto. Il respiratore occupa insieme viso e occhi. Gli orologi rientrano nei braccialetti.",
+    "Indossare o togliere costa 1 AzM, sostituire costa 1 AzP, anche per guanti e calzature. Recuperare un oggetto riposto è un’azione separata. Prevalgono i tempi specifici della scheda. Un oggetto con 0 PI perde i benefici.",
+    "Gli oggetti piccoli possono stare in tasca. Dopo averli estratti si possono consultare o presentare tessere, pendenti e archivi elettronici. Un artefatto riposto non dà benefici. Ornamenti e orologi comuni sono impliciti. I preziosi da scambiare rientrano in Valori e Documenti, con peso, ING e valore, senza occupare posizioni.",
+    "Per la stessa prova si applica il bonus maggiore fra oggetti dello stesso tipo. Tipi diversi si sommano salvo esclusioni espresse. Due Anelli della Percezione danno +1, binocolo e anello danno +2 quando pertinenti. Guanti da arrampicata e Anello dell’Agilità danno +2 per una presa in salita. Restano unici il bonus degli strumenti, la protezione filtrante e il beneficio di Allerta, fascia neurostimolante o coordinamento di squadra per l’Iniziativa.",
+    "Gli elmetti completi escludono gli accessori autonomi su occhi e viso, compreso il respiratore. Fasce e auricolari sono sempre compatibili con gli elmetti. Gli anelli sono compatibili con i guanti. Divise, corazze e corazze pesanti consentono di cambiare guanti e calzature salvo eccezioni espresse. Le parti integrate di esoscheletri e tute pressurizzate restano vincolate. Togliere prima il pezzo incompatibile.",
+    "Alla creazione, i PG di Capitol, Bauhaus, Mishima, Imperiali, Cybertronic e Fratellanza ricevono gratuitamente un Pendente identificativo della propria organizzazione. Freelance e Alleanza sono esclusi. Può essere indossato al collo o riposto in tasca e presentato dopo l’estrazione. I dati sanitari pertinenti concedono +1 VA a Medicina.",
+    "Le riserve mistiche pure non occupano posizioni anatomiche e hanno come unico limite la SnT disponibile. Vanno indossate anche a SnT 0. Se richiesto occorre il legame. Togliere un artefatto ne sospende gli effetti senza sciogliere il legame né liberare la SnT.",
+    "I quattro amuleti e i ventiquattro anelli delle Abilità sono artefatti passivi di Grado I, potenza Comune, SnT 0. Non richiedono legame, attivazione, PM o CM. Si usano cristalli ordinari infusi, con il bianco riservato ad altri usi. La pietra di luna segue la sua regola specifica.",
+    "Il +1 VA dell’anello si applica alle prove dell’Abilità dopo il limite personale. Lascia invariati Base, prerequisiti e danni. Non conferisce accesso alla magia né ulteriori bonus alle difese. Il Potere comprende la Focalizzazione, la Concentrazione richiede Volontà. Due anelli equivalenti danno un solo +1. Il prezzo di vendita è tre volte il costo di creazione.",
+    "L’Anello Oscuro della Velocità e l’Amuleto di Park sono stati distrutti. Le loro schede storiche servono solo come esempi."
+  ],
+  "lettura_delle_schede": "Prezzi in crediti, peso completo e AR 0. Salvo eccezioni, taglia piccola e 1 ING. Qualità e reperibilità sono indicate in quest’ordine (C comune, N non comune, R rara). PS Integrità 10 per qualità comune e 12 per non comune. NEC Verde incluso ove indicato, senza conteggio ordinario. Per gli auricolari i valori si riferiscono al paio. Il Rilevatore ambientale misura anche temperatura e pressione. La lampada frontale occupa la testa, i visori autonomi gli occhi, l’Hachimaki la testa e la collana di papiro il collo.",
+  "conti": {
+    "profili": 51,
+    "amuleti": 4,
+    "anelli_delle_abilita": 24,
+    "anelli_comuni": 3,
+    "accessori_di_uso_comune": 20
+  },
+  "oggetti": [
+    {
+      "id": "occhiali-protettivi",
+      "nome": "Occhiali protettivi",
+      "tipo": "accessorio",
+      "gruppo": "Occhiali",
+      "posizione": [
+        "occhi"
+      ],
+      "costo_cr": 50,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+2 alle PS Riflessi contro Accecamento da sabbia, polvere, detriti, schegge o schizzi. Esclusi luce e gas.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "occhiali-oscuranti",
+      "nome": "Occhiali oscuranti",
+      "tipo": "accessorio",
+      "gruppo": "Occhiali",
+      "posizione": [
+        "occhi"
+      ],
+      "costo_cr": 250,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Antibagliore 2. +2 alle PS già richieste contro Accecamento da lampi, esplosioni luminose o luce intensa. Nessuna penalità in penombra. Esclusi effetti mistici salvo indicazione.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "occhiali-telescopici",
+      "nome": "Occhiali telescopici",
+      "tipo": "accessorio",
+      "gruppo": "Occhiali",
+      "posizione": [
+        "occhi"
+      ],
+      "costo_cr": 750,
+      "peso_kg": 0.2,
+      "qualita": "Comune",
+      "reperibilita": "Non comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+1 VA Percezione visiva sui dettagli da 11 a 40 Q, a mani libere. Servono luce e visuale sufficienti. Non modifica attacchi o penalità e non si somma al binocolo.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "maschera-antipolvere",
+      "nome": "Maschera antipolvere",
+      "tipo": "accessorio",
+      "gruppo": "Maschere",
+      "posizione": [
+        "viso"
+      ],
+      "costo_cr": 100,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+1 PS Tempra contro inalazione di sabbia, polveri, ceneri e particelle solide. Esclusi gas, vapori, veleni e patogeni. Compatibile con occhiali.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "maschera-filtrante",
+      "nome": "Maschera filtrante",
+      "tipo": "accessorio",
+      "gruppo": "Maschere",
+      "posizione": [
+        "viso"
+      ],
+      "costo_cr": 700,
+      "peso_kg": 0.5,
+      "qualita": "Non comune",
+      "reperibilita": "Non comune",
+      "pi": 4,
+      "ps_integrita": 12,
+      "ing": 2,
+      "taglia": "Media",
+      "ing_fonte": "scheda",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+2 PS Tempra contro sabbia, polveri, ceneri, veleni, patogeni, gas e vapori inalati. Richiede ossigeno. Filtri compresi, protezioni filtranti non cumulabili. Non protegge la pelle. Compatibile con occhiali. Indossare con due mani in 1 AzP, togliere in 1 AzM.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "respiratore-autonomo",
+      "nome": "Respiratore autonomo",
+      "tipo": "accessorio",
+      "gruppo": "Maschere",
+      "posizione": [
+        "viso",
+        "occhi"
+      ],
+      "costo_cr": 2500,
+      "peso_kg": 4,
+      "qualita": "Non comune",
+      "reperibilita": "Non comune",
+      "pi": 6,
+      "ps_integrita": 12,
+      "ing": 5,
+      "taglia": "Media",
+      "ing_fonte": "scheda",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Aria indipendente per 2 ore. Evita soffocamento per assenza d’aria e contaminazioni solo per inalazione. Come gli occhiali protettivi, +2 PS Riflessi contro Accecamento da particelle e schizzi. Esclusi calore, vuoto e contatto cutaneo. Indossare e collegare in 1 minuto, avvio 1 AzP, arresto 1 AzM, rimozione 1 AzP. Bombola inclusa. Cambio in 1 minuto senza aria, ricambio 2 kg, 3 ING, medio, 100 cr.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "auricolari-protettivi",
+      "nome": "Auricolari protettivi",
+      "tipo": "accessorio",
+      "gruppo": "Auricolari",
+      "posizione": [
+        "orecchie"
+      ],
+      "costo_cr": 150,
+      "peso_kg": 0.05,
+      "qualita": "Comune",
+      "reperibilita": "Comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+2 alle PS previste contro assordamento, rumori dannosi ed effetti sonori. Nessuna riduzione dei danni o penalità all’ascolto.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "auricolari-amplificati",
+      "nome": "Auricolari amplificati",
+      "tipo": "accessorio",
+      "gruppo": "Auricolari",
+      "posizione": [
+        "orecchie"
+      ],
+      "costo_cr": 500,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Non comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+1 VA Percezione uditiva. Restano esclusi i suoni impercettibili.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "auricolari-tattici",
+      "nome": "Auricolari tattici",
+      "tipo": "accessorio",
+      "gruppo": "Auricolari",
+      "posizione": [
+        "orecchie"
+      ],
+      "costo_cr": 1500,
+      "peso_kg": 0.15,
+      "qualita": "Non comune",
+      "reperibilita": "Non comune",
+      "pi": 4,
+      "ps_integrita": 12,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Protezione e amplificazione simultanee. +2 alle PS contro assordamento e rumori nocivi, +1 VA Percezione uditiva sui suoni percepibili. Comunicatore esterno compatibile a mani libere, portata invariata.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "braccialetto-biometrico",
+      "nome": "Braccialetto biometrico",
+      "tipo": "accessorio",
+      "gruppo": "Braccialetti",
+      "posizione": [
+        "polso"
+      ],
+      "costo_cr": 300,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Monitora battito, respirazione, temperatura e anomalie. +1 VA Medicina a chi valuta il portatore. Nessuna diagnosi o cura automatica. Orologio, calendario, sveglia e cronometro adattabili al giorno locale (26 ore su Iris).",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "braccialetto-medico",
+      "nome": "Braccialetto medico",
+      "tipo": "accessorio",
+      "gruppo": "Braccialetti",
+      "posizione": [
+        "polso"
+      ],
+      "costo_cr": 1500,
+      "peso_kg": 0.2,
+      "qualita": "Non comune",
+      "reperibilita": "Non comune",
+      "pi": 4,
+      "ps_integrita": 12,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Include il biometrico. +2 VA Medicina per valutare il portatore al posto del +1. Segnala Avvelenato, Ammalato e Sanguinamento senza causa o trattamento. A 0 PV o incosciente avvisa i compagni in portata tramite comunicatore. Orologio, calendario, sveglia e cronometro adattabili al giorno locale (26 ore su Iris).",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "braccialetto-ambientale",
+      "nome": "Braccialetto ambientale",
+      "tipo": "accessorio",
+      "gruppo": "Braccialetti",
+      "posizione": [
+        "polso"
+      ],
+      "costo_cr": 1000,
+      "peso_kg": 0.15,
+      "qualita": "Non comune",
+      "reperibilita": "Non comune",
+      "pi": 4,
+      "ps_integrita": 12,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Sorveglia temperatura, pressione, ossigeno e gas noti con luce e vibrazione. Bussola, altimetro, barometro. +1 VA Sopravvivenza per previsioni meteo. Esclusi radiazioni, patogeni, gas ignoti, magia e CROS. Orologio, calendario, sveglia e cronometro adattabili al giorno locale (26 ore su Iris).",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "braccialetto-localizzatore",
+      "nome": "Braccialetto localizzatore",
+      "tipo": "accessorio",
+      "gruppo": "Braccialetti",
+      "posizione": [
+        "polso"
+      ],
+      "costo_cr": 500,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Non comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Posizione, direzione e distanza fra unità associate entro 10 km senza satelliti, salvo ostacoli e interferenze. Traccia percorsi, mappa su terminale, SOS in 1 AzM, niente voce. +1 VA Sopravvivenza per orientarsi. Solo con centrale del Sistema di Coordinamento Tattico di Squadra collegata, +1 Iniziativa ai membri connessi, non cumulabile con Allerta o fascia. Orologio, calendario, sveglia e cronometro adattabili al giorno locale (26 ore su Iris).",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "braccialetto-tecnologico",
+      "nome": "Braccialetto tecnologico",
+      "tipo": "accessorio",
+      "gruppo": "Braccialetti",
+      "posizione": [
+        "polso"
+      ],
+      "costo_cr": 2000,
+      "peso_kg": 0.25,
+      "qualita": "Non comune",
+      "reperibilita": "Non comune",
+      "pi": 4,
+      "ps_integrita": 12,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+1 VA Tecnologia per diagnostica, programmazione e configurazione di dispositivi compatibili. Terminale per dati, mappe, navigazione, percorsi, sensori e braccialetti. Restano necessari strumenti e autorizzazioni. Orologio, calendario, sveglia e cronometro adattabili al giorno locale (26 ore su Iris).",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "fascia-termoregolatrice",
+      "nome": "Fascia termoregolatrice",
+      "tipo": "accessorio",
+      "gruppo": "Fasce",
+      "posizione": [
+        "testa"
+      ],
+      "costo_cr": 500,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Non comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+1 PS Tempra contro caldo e freddo ambientali. Esclusi gli attacchi.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "fascia-di-concentrazione",
+      "nome": "Fascia di concentrazione",
+      "tipo": "accessorio",
+      "gruppo": "Fasce",
+      "posizione": [
+        "testa"
+      ],
+      "costo_cr": 1500,
+      "peso_kg": 0.1,
+      "qualita": "Non comune",
+      "reperibilita": "Non comune",
+      "pi": 3,
+      "ps_integrita": 12,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+1 PS Volontà per mantenere la Concentrazione, cumulabile con Concentrazione Migliorata (+4 totale). +1 alla prova di Potere per conservare la Focalizzazione. Nessun bonus al lancio.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "fascia-neurostimolante",
+      "nome": "Fascia neurostimolante",
+      "tipo": "accessorio",
+      "gruppo": "Fasce",
+      "posizione": [
+        "testa"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.15,
+      "qualita": "Non comune",
+      "reperibilita": "Rara",
+      "pi": 4,
+      "ps_integrita": 12,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+1 Iniziativa. Non cumulabile con Allerta tattica o coordinamento di squadra. Nessun effetto su MOV, azioni, Difese o Riflessi.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "pendente-identificativo",
+      "nome": "Pendente identificativo",
+      "tipo": "accessorio",
+      "gruppo": "Pendenti e collane",
+      "posizione": [
+        "collo"
+      ],
+      "costo_cr": 100,
+      "peso_kg": 0.05,
+      "qualita": "Comune",
+      "reperibilita": "Comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Identità, credenziali autorizzate e dati sanitari leggibili anche se incosciente. +1 VA Medicina se i dati sono pertinenti. Elettronica passiva. In dotazione iniziale ai PG di origine corporativa.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "pendente-di-emergenza",
+      "nome": "Pendente di emergenza",
+      "tipo": "accessorio",
+      "gruppo": "Pendenti e collane",
+      "posizione": [
+        "collo"
+      ],
+      "costo_cr": 300,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Invia identità e posizione alle radio entro 5 km senza comunicatore. SOS automatico se indossato a 0 PV o incosciente, manuale in 1 AzM anche dopo estrazione. Nessuna voce o tracciamento.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "collana-di-schermatura",
+      "nome": "Collana di schermatura",
+      "tipo": "accessorio",
+      "gruppo": "Pendenti e collane",
+      "posizione": [
+        "collo"
+      ],
+      "costo_cr": 2000,
+      "peso_kg": 0.3,
+      "qualita": "Non comune",
+      "reperibilita": "Non comune",
+      "pi": 4,
+      "ps_integrita": 12,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 3
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "+2 PS Integrità dell’elettronica indossata o trasportata contro interferenze elettromagnetiche ed Elettricità. Riduce di 2 le penalità al VA da interferenza fino a zero. Non riduce danni, non protegge PG o veicoli, non garantisce il segnale. Esclusi CROS e magia.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "amuleto-della-resistenza",
+      "nome": "Amuleto della Resistenza",
+      "tipo": "amuleto",
+      "gruppo": "Amuleti",
+      "posizione": [
+        "collo"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 3,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 a tutte le PS Tempra.",
+      "bonus": {
+        "tipo": "PS",
+        "valore": 1,
+        "su": "Tempra",
+        "nota": null
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "amuleto-della-determinazione",
+      "nome": "Amuleto della Determinazione",
+      "tipo": "amuleto",
+      "gruppo": "Amuleti",
+      "posizione": [
+        "collo"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 3,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Blu",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 a tutte le PS Volontà, compresa la Concentrazione.",
+      "bonus": {
+        "tipo": "PS",
+        "valore": 1,
+        "su": "Volontà",
+        "nota": "compresa la Concentrazione"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "amuleto-della-reattivita",
+      "nome": "Amuleto della Reattività",
+      "tipo": "amuleto",
+      "gruppo": "Amuleti",
+      "posizione": [
+        "collo"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 3,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 a tutte le PS Riflessi.",
+      "bonus": {
+        "tipo": "PS",
+        "valore": 1,
+        "su": "Riflessi",
+        "nota": null
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "amuleto-della-protezione-mistica",
+      "nome": "Amuleto della Protezione Mistica",
+      "tipo": "amuleto",
+      "gruppo": "Amuleti",
+      "posizione": [
+        "collo"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.1,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 3,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 a tutte le PS Magia.",
+      "bonus": {
+        "tipo": "PS",
+        "valore": 1,
+        "su": "Magia",
+        "nota": null
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-identificativo",
+      "nome": "Anello identificativo",
+      "tipo": "anello_comune",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 200,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Elettronica passiva. Identità, firma elettronica e credenziali di accesso per dispositivi e veicoli autorizzati. Nessun dato sanitario.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-di-memoria",
+      "nome": "Anello di memoria",
+      "tipo": "anello_comune",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 300,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Archivio passivo protetto da codice, trasferimento per contatto su terminale compatibile. Annotare i file in Contenuto. Nessun limite numerico per archivi ordinari, eccezioni al Direttore.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-di-comunicazione",
+      "nome": "Anello di comunicazione",
+      "tipo": "anello_comune",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 500,
+      "peso_kg": 0.03,
+      "qualita": "Comune",
+      "reperibilita": "Non comune",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": {
+        "colore": "Verde",
+        "capacita": 1
+      },
+      "cristallo": null,
+      "costo_creazione_cr": null,
+      "prezzo_gruppo_cr": null,
+      "effetto": "Voce bidirezionale entro 500 m, mano vicino al viso o auricolari tattici a mani libere. Nessuna cifratura. Accendere, spegnere o cambiare canale in 1 AzP, frasi brevi gratuite.",
+      "bonus": null,
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-lanciatore",
+      "nome": "Anello del Lanciatore",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 4500,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1500,
+      "prezzo_gruppo_cr": 4500,
+      "effetto": "+1 VA Armi da lancio",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Armi da lancio"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-pistolero",
+      "nome": "Anello del Pistolero",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 4500,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1500,
+      "prezzo_gruppo_cr": 4500,
+      "effetto": "+1 VA Armi leggere",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Armi leggere"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-tiratore",
+      "nome": "Anello del Tiratore",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 4500,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1500,
+      "prezzo_gruppo_cr": 4500,
+      "effetto": "+1 VA Armi medie",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Armi medie"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dell-artigliere",
+      "nome": "Anello dell’Artigliere",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 4500,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1500,
+      "prezzo_gruppo_cr": 4500,
+      "effetto": "+1 VA Armi pesanti",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Armi pesanti"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-bombardiere",
+      "nome": "Anello del Bombardiere",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 4500,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1500,
+      "prezzo_gruppo_cr": 4500,
+      "effetto": "+1 VA Armi da guerra",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Armi da guerra"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-duellante",
+      "nome": "Anello del Duellante",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 4500,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1500,
+      "prezzo_gruppo_cr": 4500,
+      "effetto": "+1 VA Armi da mischia",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Armi da mischia"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-lottatore",
+      "nome": "Anello del Lottatore",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 4500,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1500,
+      "prezzo_gruppo_cr": 4500,
+      "effetto": "+1 VA Corpo a corpo",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Corpo a corpo"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-della-difesa",
+      "nome": "Anello della Difesa",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 6000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 2000,
+      "prezzo_gruppo_cr": 6000,
+      "effetto": "+1 VA Difese",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Difese"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-potere",
+      "nome": "Anello del Potere",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 6000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 2000,
+      "prezzo_gruppo_cr": 6000,
+      "effetto": "+1 VA Potere",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Potere"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dell-agilita",
+      "nome": "Anello dell’Agilità",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Atletica",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Atletica"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dell-ombra",
+      "nome": "Anello dell’Ombra",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Furtività",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Furtività"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-pilota",
+      "nome": "Anello del Pilota",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Rosso",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Pilotare",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Pilotare"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dell-eloquenza",
+      "nome": "Anello dell’Eloquenza",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Blu",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Oratoria",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Oratoria"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dell-artista",
+      "nome": "Anello dell’Artista",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Blu",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Intrattenere",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Intrattenere"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dell-inganno",
+      "nome": "Anello dell’Inganno",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Blu",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Raggirare",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Raggirare"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-della-percezione",
+      "nome": "Anello della Percezione",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Percezione",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Percezione"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-della-conoscenza",
+      "nome": "Anello della Conoscenza",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Cultura",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Cultura"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dell-artefice",
+      "nome": "Anello dell’Artefice",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Artefatti",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Artefatti"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dell-occultista",
+      "nome": "Anello dell’Occultista",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Occultismo",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Occultismo"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-ritualista",
+      "nome": "Anello del Ritualista",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Rituali",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Rituali"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dell-esploratore",
+      "nome": "Anello dell’Esploratore",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Sopravvivenza",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Sopravvivenza"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-guaritore",
+      "nome": "Anello del Guaritore",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Medicina",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Medicina"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-dello-scienziato",
+      "nome": "Anello dello Scienziato",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Scienza",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Scienza"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    },
+    {
+      "id": "anello-del-tecnico",
+      "nome": "Anello del Tecnico",
+      "tipo": "anello_abilita",
+      "gruppo": "Anelli",
+      "posizione": [
+        "dita"
+      ],
+      "costo_cr": 3000,
+      "peso_kg": 0.02,
+      "qualita": "Comune",
+      "reperibilita": "Rara",
+      "pi": 2,
+      "ps_integrita": 10,
+      "ing": 1,
+      "taglia": "Piccola",
+      "ing_fonte": "predefinito («Salvo eccezioni, taglia piccola e 1 ING», Lettura delle schede)",
+      "nec": null,
+      "cristallo": "Verde",
+      "costo_creazione_cr": 1000,
+      "prezzo_gruppo_cr": 3000,
+      "effetto": "+1 VA Tecnologia",
+      "bonus": {
+        "tipo": "VA",
+        "valore": 1,
+        "su": "Tecnologia"
+      },
+      "fonte": {
+        "manuale": "Equipaggiamento",
+        "edizione": "0.53",
+        "paragrafo": "§2.4.2"
+      }
+    }
+  ]
+}

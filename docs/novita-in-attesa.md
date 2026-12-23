@@ -1,13 +1,13 @@
 # Novità in attesa
 
-Aggiornato al 19/12/2026 (lotto 286). Chi le ha chieste è Davide: il 18/12/2026 ha scritto nel Doc «Test e nuove Features per Davide» «procedere con le novità della sezione 3, una alla volta, indicandomi per ciascuna cosa cambia a schermo e come provarla». La richiesta è **registrata e non ancora applicata**: ogni novità si fa in un lotto suo, e a fine lotto si dice a Davide che cosa cambia a schermo e come provarla. Nessuna meccanica nuova finché la novità precedente non è provata.
+Aggiornato al 23/12/2026 (lotto 289). Chi le ha chieste è Davide: il 18/12/2026 ha scritto nel Doc «Test e nuove Features per Davide» «procedere con le novità della sezione 3, una alla volta, indicandomi per ciascuna cosa cambia a schermo e come provarla». La richiesta è **registrata e non ancora applicata**: ogni novità si fa in un lotto suo, e a fine lotto si dice a Davide che cosa cambia a schermo e come provarla. Nessuna meccanica nuova finché la novità precedente non è provata.
 
 ## Da fare, in quest'ordine
 
 **Prima di tutto, il lotto 287** (torna alla versione precedente dell'app: la voce V di `Mutant.bat`, la copia dell'app prima di ogni aggiornamento): viene **prima dei 51 accessori** e delle altre regole di combattimento, perché senza la rete di sicurezza dell'app ogni novità è un rischio che non si può annullare. Non cambia niente a schermo e nessuna regola.
 
 1. **Punisher nelle schede dei mezzi** — fatta nel lotto 286 (colonne «Natura» e «VA» nella tabella delle armi di bordo; nessun calcolo cambiato).
-2. **51 accessori indossabili** (E&L del 15/12; 24 anelli delle Abilità, 4 amuleti e gli altri) — letti, non caricati. **Prima solo come dati**, senza che entrino nei calcoli.
+2. **51 accessori indossabili** (E&L del 15/12; 24 anelli delle Abilità, 4 amuleti e gli altri) — **dati caricati, non mostrati** (lotto 289: `data/equipaggiamento/accessori-indossabili.json`, fuori dall'indice del catalogo, nessuna lista e nessun calcolo li usa). **Per mostrarli** servono: la risposta di Davide su collo e polsi (**A.344**: un solo oggetto al collo o uno per tipo? **A.345**: due braccialetti in tutto?), il collegamento dei due duplicati già nel catalogo (Respiratore autonomo, Maschera filtrante) e la decisione sugli ING di tasche e vani (A.333–A.335, ogni accessorio occupa 1 ING Piccola salvo la Maschera filtrante 2 e il Respiratore 5). «Cosa cambierebbe a schermo» in `docs/diff-lotto289-2026-12-23.md`.
 3. **Tiro Ravvicinato** (E&L del 15/12) — adiacenza a 1 Q, obbligatorio salvo Bruciapelo; prima fascia del tiro ordinario da 2 a 10 Q. Cambia gli attacchi sulla mappa.
 4. **Raffica ad Area** (E&L del 15/12, §5.10) — area 3 × 3, 10 munizioni, una sola Prova a −6 VA, un colpo per creatura. Cambia gli attacchi sulla mappa.
 

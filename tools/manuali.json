@@ -89,12 +89,12 @@
     "documento": "docs/diff-lotto212-2026-11-17.md"
    },
    "recepimento_in_attesa": {
-    "versione": "0.46",
-    "modificato": "2026-12-06T18:49:48Z",
-    "impronta": "1d7d165ac2f5",
-    "testo": "equipaggiamento-0.46.md",
-    "motivo": "Lotto 280 (parte di soli documenti): letta contro la 0.42, non recepita. Sistema degli ingombri (§2.2 e blocchi per capitolo), contenitori nuovi, e il §6.6 della 0.43 che aspetta il playtest (A.312). I dati restano alla edizione di prima.",
-    "documento": "docs/diff-manuali-0-70-0-95-0-46.md"
+    "versione": "0.53",
+    "modificato": "2026-12-16T11:11:59Z",
+    "impronta": "d8c5a513d237",
+    "testo": "equipaggiamento-0.53.md",
+    "motivo": "Lotto 289: la 0.53 (Drive 16/12) è salvata e letta SOLO per i 51 accessori indossabili del §2.4.2 (dati caricati, non mostrati: data/equipaggiamento/accessori-indossabili.json). Il resto della 0.53 non è stato confrontato con la 0.42: le edizioni 0.43–0.52 non sono mai state viste. Resta valido il motivo del lotto 280: ingombri, contenitori nuovi e §6.6 che aspetta il playtest (A.312). Gli ingombri restano scritti dalla 0.46 (importa-ingombri.mjs la legge per nome).",
+    "documento": "docs/diff-lotto289-2026-12-23.md"
    }
   },
   {
@@ -289,6 +289,14 @@
  ],
  "_edizioni_in_attesa": "Lotto 189: i file di `data/` che restano a un'edizione precedente perché il manuale nuovo cambia una regola ancora da decidere. Si scrive { \"data/x.json\": { \"<manuale>\": { \"motivo\": \"…\", \"domanda\": \"A.n\" } } }, e `tools/edizioni-dati.mjs` non li segnala più. Un'eccezione senza motivo non è un'eccezione: è un file dimenticato. Oggi è vuoto — tutti e 40 i file dichiarano l'edizione corrente.",
  "edizioni_in_attesa": {
+  "data/equipaggiamento/accessori-indossabili.json": {
+   "equipaggiamento": {
+    "edizione": "0.53",
+    "motivo": "Lotto 289: file nuovo, scritto dalla 0.53 (§2.4.2, Drive 16/12) quando il registro tiene ancora la 0.42 perché il resto della 0.53 non è stato confrontato (le edizioni 0.43–0.52 non sono mai state viste). Dati caricati e non mostrati: nessun calcolo dipende dall'edizione.",
+    "lotto": "289",
+    "documento": "docs/diff-lotto289-2026-12-23.md"
+   }
+  },
   "data/veicoli.json": {
    "veicoli": {
     "edizione": "0.19",
@@ -474,6 +482,8 @@
   "mostri-0.67.md": "l’edizione del JSON dei PNG generici (`dati` → png-abilita, `sha256_manuale`): i venticinque modelli di `data/png_generici.json` vengono da lì e restano dichiarati alla 0.67 (`edizioni_in_attesa`, lotto 203)",
   "armamenti-0.83.md": "l'edizione da cui vengono le tre voci della CyberArma di `data/equipaggiamento/armi.json` (lotto 195, §§7.25–7.25.4): il corpo della 0.86 è identico, ma la voce dichiara l'edizione su cui è stata scritta",
   "magia-1.17.md": "l’edizione da cui vengono le etichette «Magia 1.17 §…» di tre voci del catalogo degli Artefatti (lotto 195: Anello §25.4, Consumabili §27, configurazione di Dimitri); la 1.19 ha le stesse pagine, parola per parola (lotto 211)",
+  "equipaggiamento-0.53.md": "l’edizione da cui viene data/equipaggiamento/accessori-indossabili.json (`edizioni_in_attesa`, lotto 289: §2.4.2, i 51 accessori indossabili); è anche il testo dichiarato `recepimento_in_attesa`",
+  "equipaggiamento-0.46.md": "l’edizione da cui vengono i campi ing/taglia/aggancio scritti da tools/importa-ingombri.mjs (lotti 281–284): lo strumento la legge per nome, non più come edizione in attesa (lotto 289)",
   "equipaggiamento-0.41.md": "l’edizione da cui viene il blocco `prezzi_artefatti` di `regole.json` (lotto 195, etichetta «Equipaggiamento 0.41»); la 0.42 ha le stesse pagine (lotto 212)",
   "veicoli-0.10.md": "l’edizione da cui vengono i dati di `data/veicoli.json` prima del lotto 213 (rete del lettore `tools/importa-veicoli.mjs`: la 0.10 e la 0.19 hanno gli stessi numeri di scheda)",
   "armamenti-0.90.md": "la rete all’indietro del lettore degli scudi (lotto 255): «node tools/importa-scudi.mjs --edizione=0.90» rilegge il §7.4 dell’edizione da cui venivano i valori di prima e deve trovare le differenze inverse (MOV −1 → 0, −2 → −1). Senza il testo, la rete non c’è.",
