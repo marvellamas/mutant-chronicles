@@ -511,11 +511,15 @@ function corpoDistanza(ctx, a, intestazione) {
         : 'Nessun mirino montato sull’arma (inventario).'),
     ],
     [
+      // lotto 290: a 1 Q il bersaglio è adiacente e il Tiro Ravvicinato è obbligatorio (si applica da sé, salvo Bruciapelo);
+      // togliere la spunta dichiara un tiro ordinario a 1 Q: l'app avvisa, scrive nel diario e lascia procedere
       d.distanza <= M.ravvicinato.distanza_max_q
-        ? interruttore(`${M.ravvicinato.nome} (≤ ${M.ravvicinato.distanza_max_q} Q)`, d.ravvicinato || d.bersaglio.tiImpegna, (x) => imposta({ ravvicinato: x }),
+        ? interruttore(`${M.ravvicinato.nome} (${M.ravvicinato.distanza_max_q === 1 ? 'a 1 Q, obbligatorio' : `≤ ${M.ravvicinato.distanza_max_q} Q`})`,
+          d.ravvicinato || d.bersaglio.tiImpegna || (!d.ordinarioA1Q && !d.bruciapelo && !v.ravvicinato),
+          (x) => imposta({ ravvicinato: x, ordinarioA1Q: !x }),
           { motivo: d.bersaglio.tiImpegna ? 'obbligatorio: il bersaglio ti impegna' : v.ravvicinato, mod: man('ravvicinato').riga, info: man('ravvicinato').info }) : null,
       d.distanza <= M.bruciapelo.distanza_max_q
-        ? interruttore(`${M.bruciapelo.nome} (Contatto)`, d.bruciapelo, (x) => imposta({ bruciapelo: x }), { motivo: v.bruciapelo, mod: man('bruciapelo').riga, info: man('bruciapelo').info }) : null,
+        ? interruttore(`${M.bruciapelo.nome} (Contatto, non la sola adiacenza)`, d.bruciapelo, (x) => imposta({ bruciapelo: x }), { motivo: v.bruciapelo, mod: man('bruciapelo').riga, info: man('bruciapelo').info }) : null,
       // A.38: già imbracciata (non si paga di nuovo), imbracciata in questo Round (1 AzM) o senza Imbracciatura (−4)
       richiedeImbracciatura(a, ctx.dati) ? rigaScelte('Imbracciatura', [
         { valore: 'gia', etichetta: 'Già imbracciata' }, { valore: 'ora', etichetta: 'Imbraccio ora (1 AzM)' }, { valore: 'no', etichetta: `Senza ${numero(R.imbracciatura.va)}` },

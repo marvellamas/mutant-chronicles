@@ -145,6 +145,9 @@ export function dichiarazioneDistanza(d = {}) {
     modalita: typeof d.modalita === 'string' ? d.modalita : 'S',
     mirato: !!d.mirato,
     ravvicinato: !!d.ravvicinato,
+    // lotto 290: a 1 Q il Tiro Ravvicinato si applica da sé; chi toglie la spunta dichiara un tiro ordinario a 1 Q
+    // (contro la regola: l'app avvisa, scrive nel diario e lascia procedere)
+    ordinarioA1Q: !!d.ordinarioA1Q,
     bruciapelo: !!d.bruciapelo,
     imbracciata: d.imbracciata !== false,
     imbracciaOra: !!d.imbracciaOra, // A.38: imbracciare in questo Round costa 1 AzM
@@ -265,13 +268,13 @@ export function vincoliDistanza(personaggio, arma, dichiarazione, dati) {
   })();
   const ravvicinato = (() => {
     const R = A.manovre.ravvicinato;
-    if (d.distanza > R.distanza_max_q) return `bersaglio oltre ${R.distanza_max_q} Q`;
+    if (d.distanza > R.distanza_max_q) return `serve un bersaglio adiacente (${R.distanza_max_q} Q)`;
     if (R.va_per_abilita[arma.abilita] === undefined) return 'serve un’Arma leggera o media';
     return manovra('ravvicinato');
   })();
   const bruciapelo = (() => {
     const B = A.manovre.bruciapelo;
-    if (d.distanza > B.distanza_max_q) return 'serve il Contatto (1 Q)';
+    if (d.distanza > B.distanza_max_q) return 'serve il Contatto (a 1 Q: la sola adiacenza non basta)';
     if (!B.abilita.includes(arma.abilita)) return 'serve un’Arma leggera o media';
     if (!d.bersaglio.ignaro && !T.some((t) => t.e.bruciapelo?.consapevole)) return 'il bersaglio deve essere ignaro, immobilizzato o incapace di reagire (Tiro a Bruciapelo Migliorato: anche consapevole)';
     return manovra('bruciapelo');
@@ -398,7 +401,8 @@ export function descriviManovraDistanza(id, arma, dati, T = []) {
       sottotitolo: M.paragrafo,
       sezioni: [
         { etichetta: 'Effetto', testo: riga },
-        M.distanza_max_q ? { etichetta: 'Distanza', testo: `entro ${M.distanza_max_q} Q` } : null,
+        M.distanza_max_q ? { etichetta: 'Distanza', testo: M.distanza_max_q === 1 ? 'a 1 Q (adiacente)' : `entro ${M.distanza_max_q} Q` } : null,
+        id === 'ravvicinato' ? { etichetta: 'A 1 Q', testo: 'obbligatorio, salvo il Tiro a Bruciapelo quando ne ricorrono i requisiti. La sola adiacenza non equivale al Contatto.' } : null,
         { etichetta: 'Modalità', testo: modalita.join(', ') },
         (M.incompatibili ?? []).length ? { etichetta: 'Non si combina con', testo: M.incompatibili.map((x) => A.manovre[x].nome).join(', ') } : null,
         ...(M.frasi ?? []).map((f) => ({ testo: pulisciRiga(f) })),
@@ -432,6 +436,22 @@ export function calcolaAttaccoDistanza(personaggio, arma, dichiarazione, dati) {
   const blocca = (motivo, proposta = null) => { impossibile ??= { motivo, ...(proposta ? { proposta } : {}) }; };
   const aggiungi = (etichetta, valore, fonte, paragrafo) => { if (valore) scomposizione.push(voce(etichetta, valore, fonte, paragrafo)); };
 
+  // Lotto 290 (E&L del 15/12/2026, Giocatore §5.10; Armamenti §7.1): a 1 Q il bersaglio è adiacente e il Tiro Ravvicinato
+  // è obbligatorio, salvo il Tiro a Bruciapelo quando ne ricorrono i requisiti. La sola adiacenza non equivale al Contatto.
+  // Si applica da sé quando l'arma e la modalità lo ammettono; se non si può (arma pesante, Raffica Media, Tiro Mirato) o se
+  // chi spara dichiara un tiro ordinario, l'app avvisa — e lascia procedere, con la riga nel diario del Direttore.
+  const adiacente = d.distanza <= A.manovre.ravvicinato.distanza_max_q;
+  const dellaManovra = A.manovre.ravvicinato.va_per_abilita[arma.abilita] !== undefined; // il manuale dà il Tiro Ravvicinato per le Armi leggere e medie
+  if (adiacente && !dellaManovra && !d.bruciapelo) {
+    promemoria.push(`A ${d.distanza} Q il bersaglio è adiacente, ma il Tiro Ravvicinato è scritto per le Armi leggere e medie: per questa arma il manuale non dà una regola, decide il Direttore.`);
+  } else if (adiacente && !d.ravvicinato && !d.bruciapelo && !d.bersaglio.tiImpegna) {
+    if (!d.ordinarioA1Q && !vincoli.ravvicinato) {
+      d.ravvicinato = true;
+      promemoria.push(`A ${d.distanza} Q il bersaglio è adiacente: il Tiro Ravvicinato è obbligatorio (${A.manovre.ravvicinato.paragrafo}) e l’app lo applica. Il Tiro a Bruciapelo vale solo con il Contatto, e la sola adiacenza non equivale al Contatto.`);
+    } else {
+      blocca(`A ${d.distanza} Q il bersaglio è adiacente e il Tiro Ravvicinato è obbligatorio (${A.manovre.ravvicinato.paragrafo}, salvo il Tiro a Bruciapelo con il Contatto)${vincoli.ravvicinato ? `, ma qui non è ammesso: ${vincoli.ravvicinato}` : ''}. Si procede con un tiro ordinario solo se il Direttore lo decide`);
+    }
+  }
   // Tiro Ravvicinato obbligatorio se il tiratore è impegnato dal bersaglio (§5.10)
   if (d.bersaglio.tiImpegna && !d.ravvicinato) {
     d.ravvicinato = true;

@@ -93,14 +93,14 @@ test('Raffica Breve: +2, con Raffica Breve Migliorata +4; munizioni e colpi a se
 
 test('Tiro Ravvicinato obbligatorio se il bersaglio ti impegna; impossibile con un’Arma pesante', () => {
   const pistola = arma({ abilita: 'Armi leggere', rif: 'armi_distanza:pistola-semiautomatica', mani: 1, danno: { una_mano: '1d6', due_mani: null } });
-  const r = attacca(pg(), pistola, { distanza: 2, bersaglio: { tiImpegna: true } });
+  const r = attacca(pg(), pistola, { distanza: 1, bersaglio: { tiImpegna: true } });
   assert.equal(r.va_finale, 16); // −2 con Armi leggere
   assert.equal(r.danno_per_colpo, '1d6+3');
   assert.ok(r.promemoria[0].includes('devi usare il Tiro Ravvicinato'));
   // Istintivo −2 di penalità, Migliorato +5 danni
-  const t = attacca(pg({ liberi: ['tiro-ravvicinato-istintivo', 'tiro-ravvicinato-migliorato'] }), pistola, { distanza: 2, bersaglio: { tiImpegna: true } });
+  const t = attacca(pg({ liberi: ['tiro-ravvicinato-istintivo', 'tiro-ravvicinato-migliorato'] }), pistola, { distanza: 1, bersaglio: { tiImpegna: true } });
   assert.deepEqual([t.va_finale, t.danno_per_colpo], [18, '1d6+5']);
-  const pesante = attacca(pg(), arma({ abilita: 'Armi pesanti' }), { distanza: 2, bersaglio: { tiImpegna: true } });
+  const pesante = attacca(pg(), arma({ abilita: 'Armi pesanti' }), { distanza: 1, bersaglio: { tiImpegna: true } });
   assert.match(pesante.impossibile.motivo, /Tiro Ravvicinato non possibile: serve un’Arma leggera o media/);
 });
 

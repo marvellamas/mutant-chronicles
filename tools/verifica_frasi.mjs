@@ -121,12 +121,15 @@ export function frasiEffetti() {
     for (const k of ['manovre_forza', 'carica']) if (A[k]?.frase) out.push({ dove: `tecniche:${t.id} effetti.attacco.${k}`, frase: A[k].frase });
   }
   // regole.json → attacco_distanza: ogni «frasi» del blocco, a ogni profondità
-  const visita = (v, dove) => {
-    if (Array.isArray(v)) v.forEach((x, i) => visita(x, `${dove}[${i}]`));
+  // lotto 290: un blocco può dichiarare `fonte_edizione` (come le voci superate dei Talenti): le sue frasi si cercano
+  // nell'edizione dichiarata, non nella corrente, e la distanza resta scritta nel dato
+  const visita = (v, dove, edizione = null) => {
+    if (Array.isArray(v)) v.forEach((x, i) => visita(x, `${dove}[${i}]`, edizione));
     else if (v && typeof v === 'object') {
+      const ed = typeof v.fonte_edizione === 'string' ? v.fonte_edizione : edizione;
       for (const [k, x] of Object.entries(v)) {
-        if (k === 'frasi' && Array.isArray(x)) x.forEach((f, i) => out.push({ dove: `${dove}.frasi[${i}]`, frase: f }));
-        else visita(x, `${dove}.${k}`);
+        if (k === 'frasi' && Array.isArray(x)) x.forEach((f, i) => out.push({ dove: `${dove}.frasi[${i}]`, frase: f, ...(ed ? { edizione: ed } : {}) }));
+        else visita(x, `${dove}.${k}`, ed);
       }
     }
   };

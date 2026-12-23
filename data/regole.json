@@ -954,8 +954,10 @@
     },
     "distanza": {
       "paragrafo": "Giocatore §5.11",
+      "fonte_edizione": "Giocatore 0.74",
+      "prima_fascia_da_q": 2,
       "frasi": [
-        "| 1–10 Q | 0 |",
+        "| 2–10 Q | 0 |",
         "| 11–20 Q | −2 |",
         "| 21–40 Q | −4 |",
         "| 41–80 Q | −6 |",
@@ -1136,19 +1138,22 @@
       "ravvicinato": {
         "nome": "Tiro Ravvicinato",
         "paragrafo": "Giocatore §5.10",
-        "distanza_max_q": 3,
+        "distanza_max_q": 1,
+        "fonte_edizione": "Giocatore 0.74",
+        "_nota": "Lotto 290 (E&L del 15/12/2026, Giocatore §5.10 e Armamenti §7.1): a 1 Q il bersaglio è adiacente e il Tiro Ravvicinato è obbligatorio, salvo il Tiro a Bruciapelo quando ne ricorrono i requisiti; prima era «entro 3 Q». I numeri (−2 / −4 VA, +3 danni) sono quelli di sempre. Il «Tiro Ravvicinato Istintivo» della frase di prima è confluito nel Migliorato (0 / −2 VA, +5 danni): i Talenti restano come sono, vedi A.346.",
         "va_per_abilita": {
           "Armi leggere": -2,
           "Armi medie": -4
         },
         "danno": 3,
         "frasi": [
-          "| Tiro Ravvicinato | Bersaglio entro 3 Q; Arma leggera o media; Tiro Singolo o Raffica Breve | −2 VA con Armi leggere o −4 VA con Armi medie; +3 danni a ogni colpo prima dell’Armatura. Se il tiratore è impegnato direttamente dal bersaglio deve usare questa manovra. Tiro Ravvicinato Istintivo riduce la penalità di 2. |"
+          "| Tiro Ravvicinato | Bersaglio adiacente (1 Q); Arma leggera o media; Tiro Singolo o Raffica Breve | −2 VA con Armi leggere o −4 VA con Armi medie; +3 danni a ogni colpo prima dell’Armatura. A 1 Q la manovra è obbligatoria, salvo il Tiro a Bruciapelo quando consentito. Con Tiro Ravvicinato Migliorato: 0 VA con Armi leggere, −2 VA con Armi medie e +5 danni per colpo. |",
+          "La sola adiacenza non equivale al Contatto."
         ],
         "incompatibili": [
           "mirato"
         ],
-        "obbligatorio_se_impegnato_dal_bersaglio": true
+        "obbligatorio_a_q": 1
       },
       "bruciapelo": {
         "nome": "Tiro a Bruciapelo",

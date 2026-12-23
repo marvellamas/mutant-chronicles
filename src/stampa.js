@@ -894,8 +894,8 @@ export function azioniCombattimento(dati, armi = []) {
     const T = D.manovre ?? {};
     const righe = [];
     if (T.mirato) righe.push([T.mirato.nome, `+${T.mirato.azioni_principali}`, valoreAzione(T.mirato.va), valoreAzione(T.mirato.danno), '—']);
-    if (T.ravvicinato) righe.push([T.ravvicinato.nome, '—', Object.entries(T.ravvicinato.va_per_abilita ?? {}).map(([ab, v]) => `${valoreAzione(v)} ${ab}`).join(' / '), valoreAzione(T.ravvicinato.danno), `≤ ${T.ravvicinato.distanza_max_q} Q`]);
-    if (T.bruciapelo) righe.push([T.bruciapelo.nome, '—', '0', `×${T.bruciapelo.moltiplicatore}`, `≤ ${T.bruciapelo.distanza_max_q} Q`]);
+    if (T.ravvicinato) righe.push([T.ravvicinato.nome, '—', Object.entries(T.ravvicinato.va_per_abilita ?? {}).map(([ab, v]) => `${valoreAzione(v)} ${ab}`).join(' / '), valoreAzione(T.ravvicinato.danno), T.ravvicinato.distanza_max_q === 1 ? 'a 1 Q (obbligatorio)' : `≤ ${T.ravvicinato.distanza_max_q} Q`]);
+    if (T.bruciapelo) righe.push([T.bruciapelo.nome, '—', '0', `×${T.bruciapelo.moltiplicatore}`, T.bruciapelo.distanza_max_q === 1 ? 'Contatto (1 Q)' : `≤ ${T.bruciapelo.distanza_max_q} Q`]);
     if (D.imbracciatura) righe.push(['Senza Imbracciatura', '—', valoreAzione(D.imbracciatura.va), '—', D.imbracciatura.abilita?.join(', ') ?? '—']);
     if (righe.length) gruppi.distanza.push({ id: 'manovre-tiro', titolo: 'Manovre di tiro (§5.10)', colonne: ['Manovra', 'AzP', 'VA', 'Danno', 'Distanza'], righe });
   }

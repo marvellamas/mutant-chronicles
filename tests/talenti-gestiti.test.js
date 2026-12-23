@@ -74,7 +74,7 @@ const CASI = [
   ['Copertura Tattica', L('copertura-tattica'), (t) => va(D(t, { coperturaPropria: 'leggera', movimento: 'passo' })), 16, 18],
   ['Tiratore Imboscato', L('tiratore-imboscato'), (t) => { const r = D(t, { nascosto: true, bersaglio: { ignaro: true, copertura: 'leggera' } }); return [r.va_finale, r.danno_per_colpo]; }, [16, '1d8+1'], [18, '1d8+3']],
   ['Pistolero', L('pistolero'), (t) => D(t, { dueArmi: true }, PISTOLA('f', 'Pistola'), [PISTOLA('p', 'Pistola 2')]).attacchi.map((x) => x.va), [10, 10], [12, 12]],
-  ['Duellante', L('duellante'), (t) => D(t, { dueArmi: true, distanza: 1 }, PISTOLA('f', 'Pistola'), [armaR()]).attacchi.map((x) => x.va), [10, 6], [12, 8]],
+  ['Duellante', L('duellante'), (t) => D(t, { dueArmi: true, distanza: 5 }, PISTOLA('f', 'Pistola'), [armaR()]).attacchi.map((x) => x.va), [10, 6], [12, 8]],
   ['Ambidestro', L('ambidestro'), (t) => [va(D(t, { manoNonDominante: true }, PISTOLA('f', 'Pistola'))), va(R(t, { manoNonDominante: true }))], [10, 6], [14, 10]],
   ['Fuoco Controllato', C('Agente', 'Fuoco Controllato'), (t) => { const r = D(t, { bersaglio: { impegnato: true } }); return [r.va_finale, r.seconda_prova?.modificatore ?? null]; }, [14, -4], [18, null]],
   ['Mira Selettiva', C('Agente', 'Mira Selettiva'), (t) => va(D(t, { mirato: true, bersaglio: { copertura: 'leggera' } })), 18, 20],

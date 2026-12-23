@@ -213,9 +213,9 @@ test('modalità non ammessa: resta visibile e toccabile, con ⚠ («procedi comu
 test('distanza a pulsanti: le fasce dei dati fino alla gittata dell’arma, con i Q e la penalità', () => {
   const F = dati.regole.attacco_distanza.distanza.fasce;
   const pistola = fasceDistanza({ gittataQ: 30 }, dati);
-  assert.deepEqual(pistola.map((f) => [f.etichetta, f.va, f.q]), [['1–10 Q', F[0].va, 10], ['11–20 Q', F[1].va, 20], ['21–30 Q', F[2].va, 30]], 'l’ultima fascia si ferma alla gittata');
-  assert.deepEqual(fasceDistanza({ gittataQ: 160 }, dati).map((f) => f.q), [10, 20, 40, 80, 160]);
-  assert.equal(fasceDistanza({}, dati).length, F.length, 'senza gittata nota: tutte le fasce dei dati');
+  assert.deepEqual(pistola.map((f) => [f.etichetta, f.va, f.q]), [['1 Q', 0, 1], ['2–10 Q', F[0].va, 10], ['11–20 Q', F[1].va, 20], ['21–30 Q', F[2].va, 30]], 'a 1 Q il bersaglio è adiacente (lotto 290); l’ultima fascia si ferma alla gittata');
+  assert.deepEqual(fasceDistanza({ gittataQ: 160 }, dati).map((f) => f.q), [1, 10, 20, 40, 80, 160]);
+  assert.equal(fasceDistanza({}, dati).length, F.length + 1, 'senza gittata nota: 1 Q e tutte le fasce dei dati');
   // ogni pulsante dà la penalità che il motore calcola per quella distanza
   for (const f of fasceDistanza({ gittataQ: 1500 }, dati)) {
     assert.equal(fasciaDistanza(f.q, dati).va, f.va, f.etichetta);
@@ -228,9 +228,9 @@ test('distanza a pulsanti: le fasce dei dati fino alla gittata dell’arma, con 
   const p = pannello(ctx);
   const bottoni = p.sezione('Distanza').tutti().filter((b) => b.tagName === 'BUTTON');
   assert.deepEqual(testi(bottoni), fasceDistanza(arma(ctx), dati).map((f) => f.etichetta));
-  assert.equal(bottoni[0].getAttribute('aria-pressed'), 'true', 'la prima fascia di partenza (10 Q)');
+  assert.equal(bottoni[1].getAttribute('aria-pressed'), 'true', 'la fascia di partenza è 2–10 Q (10 Q); il primo pulsante è 1 Q, adiacente');
   assert.equal(p.sezione('Distanza').tutti().filter((x) => x.tagName === 'INPUT').length, 0, 'il campo della distanza esatta sta in «Altro»');
-  clic(bottoni[1]);
+  clic(bottoni[2]);
   assert.equal(ctx.sessione.attacchi['arma-1'].distanza, 20);
   const r = calcolaAttaccoDistanza({ scheda: ctx.tab.scheda, sessione: ctx.sessione }, arma(ctx), dichiarazioneDistanza({ distanza: 20 }), dati);
   assert.equal(pannello(ctx).sezione('Risultato').querySelectorAll('.pillola-attacco')[0].textContent, String(r.va_finale));
@@ -338,21 +338,21 @@ test('memoria: per ogni arma si ricordano modalità e distanza finché non cambi
   const modi = arma(ctx).modalita.filter((x) => x !== 'TM' && MF[x]);
   const scelte = (x, nome) => x.sezione(nome).tutti().filter((b) => b.tagName === 'BUTTON' && b.className.includes('scelta-btn'));
   clic(scelte(p, 'Modalità')[1]);
-  clic(scelte(pannello(ctx), 'Distanza')[2]);
+  clic(scelte(pannello(ctx), 'Distanza')[3]);
   assert.deepEqual([ctx.sessione.attacchi['arma-1'].modalita, ctx.sessione.attacchi['arma-1'].distanza, ctx.sessione.attacchi['arma-1'].scontro], [modi[1], 40, 's1']);
   ctx.ui.attacco = null;
   p = pannello(ctx);
   assert.equal(scelte(p, 'Modalità')[1].getAttribute('aria-pressed'), 'true', 'la modalità è quella di prima');
-  assert.equal(scelte(p, 'Distanza')[2].getAttribute('aria-pressed'), 'true', 'la distanza pure');
+  assert.equal(scelte(p, 'Distanza')[3].getAttribute('aria-pressed'), 'true', 'la distanza pure');
   // l'altra arma ha la sua memoria
   ctx.ui.attacco = null;
-  assert.equal(scelte(pannello(ctx, 2), 'Distanza')[0].getAttribute('aria-pressed'), 'true');
+  assert.equal(scelte(pannello(ctx, 2), 'Distanza')[1].getAttribute('aria-pressed'), 'true');
   // cambia lo scontro: si riparte dai valori di partenza
   ctx.roundScontro = { id: 's2', nome: 'Altro scontro' };
   ctx.ui.attacco = null;
   p = pannello(ctx);
   assert.equal(scelte(p, 'Modalità')[0].getAttribute('aria-pressed'), 'true');
-  assert.equal(scelte(p, 'Distanza')[0].getAttribute('aria-pressed'), 'true');
+  assert.equal(scelte(p, 'Distanza')[1].getAttribute('aria-pressed'), 'true');
   // le funzioni pure
   const salvate = { modalita: 'RB', distanza: 40, scontro: 's1', ultima: { manovra: 'normale', nome: 'Attacco normale' } };
   assert.equal(sceltePerScontro(salvate, 's1'), salvate);

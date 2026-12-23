@@ -42,7 +42,10 @@ export function fasceDistanza(arma, dati) {
   const fasce = dati.regole.attacco_distanza.distanza.fasce;
   const gittata = Number.isFinite(arma?.gittataQ) && arma.gittataQ > 0 ? arma.gittataQ : null;
   const out = [];
-  let da = 1;
+  // lotto 290: a 1 Q il bersaglio è adiacente (Tiro Ravvicinato); la prima fascia del tiro ordinario va da 2 a 10 Q
+  const unQ = dati.regole.attacco_distanza.manovre.ravvicinato.distanza_max_q;
+  if (unQ === 1) out.push({ da: 1, a: 1, va: 0, q: 1, etichetta: '1 Q', riga: 'adiacente: Tiro Ravvicinato' });
+  let da = unQ === 1 ? 2 : 1;
   for (const f of fasce) {
     if (gittata !== null && da > gittata) break;
     const a = gittata !== null ? Math.min(f.fino_a, gittata) : f.fino_a;
@@ -105,6 +108,7 @@ export function vociAttive(tipo, d, { nomiManovre = {}, nomiOggetti = {}, luce =
     if (d.analisiRapida) voce('analisiRapida', 'Analisi Rapida', { analisiRapida: false });
     if (d.nascosto) voce('nascosto', 'Sei nascosto', { nascosto: false });
     if (d.preparazione) voce('preparazione', `Preparazione: ${d.preparazione} AzP`, { preparazione: 0 });
+    if (d.ordinarioA1Q && d.distanza <= (dati?.regole.attacco_distanza.manovre.ravvicinato.distanza_max_q ?? 1) && !d.bruciapelo) voce('ordinarioA1Q', 'Tiro ordinario a 1 Q', { ordinarioA1Q: false });
     if (d.ravvicinato) voce('ravvicinato', dati?.regole.attacco_distanza.manovre.ravvicinato.nome ?? 'Tiro Ravvicinato', { ravvicinato: false });
     if (d.bruciapelo) voce('bruciapelo', dati?.regole.attacco_distanza.manovre.bruciapelo.nome ?? 'Tiro a Bruciapelo', { bruciapelo: false });
     if (d.imbracciata === false) voce('imbracciata', 'Senza Imbracciatura', { imbracciata: true, imbracciaOra: false });

@@ -29,12 +29,12 @@
    },
    "nota": "Lotto 255: recepita la 0.69 (Drive 25/11 15:36). Porta le due regole approvate il 24/11 nell’E&L — Scudi (§§2.16.8, 2.16.27, 3.5.4, 5.9) e Salti a fasce di Atletica (§5.2.8, tabella nativa) — più il Fallimento Maldestro in Difesa allineato alla tabella dei Maldestri (§5.17, niente −2 VA fisso) e gli Stati da undici a dodici con Avvelenato e Ammalato a fasi (§5.18, A.312).",
    "recepimento_in_attesa": {
-    "versione": "0.70",
-    "modificato": "2026-12-03T16:15:28Z",
-    "impronta": "5dd0bf97e406",
-    "testo": "giocatore-0.70.md",
-    "motivo": "Lotto 280 (parte di soli documenti): letta contro la 0.69, non recepita. Nomi nuovi di zaino e cintura e le due tasche da 2 ING; si applica col lotto dei contenitori.",
-    "documento": "docs/diff-manuali-0-70-0-95-0-46.md"
+    "versione": "0.74",
+    "modificato": "2026-12-19T12:46:57Z",
+    "impronta": "291f9905d873",
+    "testo": "giocatore-0.74.md",
+    "motivo": "Lotto 290: la 0.74 (Drive 19/12) è salvata e letta SOLO per il Tiro Ravvicinato a 1 Q e la prima fascia di distanza 2–10 Q (§5.10, §5.11; E&L del 15/12). Il resto non è confrontato con la 0.69: restano gli ingombri e i contenitori già letti nella 0.70 (nomi nuovi di zaino e cintura, due tasche da 2 ING: lotto dei contenitori) e le edizioni 0.71–0.73 mai viste.",
+    "documento": "docs/diff-lotto290-2026-12-23.md"
    }
   },
   {
